@@ -22,6 +22,7 @@ def register_device(cls):
     Returns:
         传入的设备控制器类
     """
+    _LOGGER.info("Register_device: %s", cls.TYPE)
     _registry[cls.TYPE] = cls
     return cls
 
@@ -36,8 +37,8 @@ def create_device(device_type: str, *args, **kwargs) -> Optional[DeviceControlle
     Returns:
         初始化后的设备控制器实例，若设备类型不存在则返回 None
     """
+    _LOGGER.info("Create Device Controller: %s", device_type)
     device_class = _registry.get(device_type)
-    _LOGGER.info("_registry.length: %d", len(_registry))
     if device_class is None:
         _LOGGER.info("Unknown device type: %s", device_type)
         return None
