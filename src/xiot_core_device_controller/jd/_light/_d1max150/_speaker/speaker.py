@@ -12,7 +12,7 @@ class Speaker(ServiceController):
     TYPE: str = "urn:jd-spec:service:speaker:0000781c:jd:d1-max-150:1"
 
     def __init__(self):
-        super().__init__(self.IID, ServiceType(self.TYPE))
+        super().__init__(self.IID, ServiceType(string = self.TYPE))
 
         self.description["en-US"] = "speaker"
         self.description["zh-CN"] = "扬声器"

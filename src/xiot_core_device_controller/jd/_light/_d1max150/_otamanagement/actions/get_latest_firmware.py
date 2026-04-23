@@ -20,7 +20,7 @@ class GetLatestFirmware(ActionController):
     TYPE: str = "urn:jd-spec:action:get-latest-firmware:00000d49:jd:d1-max-150:1"
 
     def __init__(self):
-        super().__init__(self.IID, ActionType(self.TYPE))
+        super().__init__(self.IID, ActionType(string = self.TYPE))
         self.description["en-US"] = "get-latest-firmware"
         self.description["zh-CN"] = "获取最新固件"
 

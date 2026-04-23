@@ -20,7 +20,7 @@ class Jdznxtd02sy(DeviceController):
     TYPE: str = "urn:jd-spec:device:light:00000012:jd:jdznxtd02sy:1"
 
     def __init__(self):
-        super().__init__(DeviceType(self.TYPE))
+        super().__init__(DeviceType(string = self.TYPE))
 
         self.description["en-US"] = "Magnetic track grille lights"
         self.description["zh-CN"] = "磁吸轨道格栅灯"

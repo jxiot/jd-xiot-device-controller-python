@@ -11,7 +11,7 @@ class Repeater(ServiceController):
     TYPE: str = "urn:jd-spec:service:repeater:000009ca:jd:jdzn2kg05lf:1"
 
     def __init__(self):
-        super().__init__(self.IID, ServiceType(self.TYPE))
+        super().__init__(self.IID, ServiceType(string = self.TYPE))
 
         self.description["en-US"] = "Repeater"
         self.description["zh-CN"] = "中继"

@@ -17,7 +17,7 @@ class Toggle(ActionController):
     TYPE: str = "urn:jd-spec:action:toggle:000007d2:jd:jdznsd01sy:1"
 
     def __init__(self):
-        super().__init__(self.IID, ActionType(self.TYPE))
+        super().__init__(self.IID, ActionType(string = self.TYPE))
         self.description["en-US"] = "Switch"
         self.description["zh-CN"] = "开关切換"
 

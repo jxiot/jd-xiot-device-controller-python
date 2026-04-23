@@ -20,7 +20,7 @@ class DeviceInformation(ServiceController):
     TYPE: str = "urn:jd-spec:service:device-information:00000001:jd:jdznsd02sy:1"
 
     def __init__(self):
-        super().__init__(self.IID, ServiceType(self.TYPE))
+        super().__init__(self.IID, ServiceType(string = self.TYPE))
 
         self.description["en-US"] = "Device Information"
         self.description["zh-CN"] = "设备信息"

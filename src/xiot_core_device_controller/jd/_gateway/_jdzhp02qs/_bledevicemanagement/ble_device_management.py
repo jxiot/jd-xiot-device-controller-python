@@ -27,7 +27,7 @@ class BleDeviceManagement(ServiceController):
     TYPE: str = "urn:jd-spec:service:ble-device-management:00000e76:jd:jdzhp02qs:1"
 
     def __init__(self):
-        super().__init__(self.IID, ServiceType(self.TYPE))
+        super().__init__(self.IID, ServiceType(string = self.TYPE))
 
         self.description["en-US"] = "ble-device-management"
         self.description["zh-CN"] = "蓝牙设备管理服务"

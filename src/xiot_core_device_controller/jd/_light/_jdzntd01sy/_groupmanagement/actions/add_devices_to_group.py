@@ -19,7 +19,7 @@ class AddDevicesToGroup(ActionController):
     TYPE: str = "urn:jd-spec:action:add-devices-to-group:00000bb9:jd:jdzntd01sy:1"
 
     def __init__(self):
-        super().__init__(self.IID, ActionType(self.TYPE))
+        super().__init__(self.IID, ActionType(string = self.TYPE))
         self.description["en-US"] = "Add Devices to Group"
         self.description["zh-CN"] = "将设备添加到群组"
 

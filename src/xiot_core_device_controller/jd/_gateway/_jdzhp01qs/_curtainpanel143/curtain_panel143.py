@@ -15,7 +15,7 @@ class CurtainPanel143(ServiceController):
     TYPE: str = "urn:jd-spec:service:curtain-panel:00000001:jd:jdzhp01qs:1"
 
     def __init__(self):
-        super().__init__(self.IID, ServiceType(self.TYPE))
+        super().__init__(self.IID, ServiceType(string = self.TYPE))
 
         self.description["en-US"] = "Curtain Panel"
         self.description["zh-TW"] = ""

@@ -17,7 +17,7 @@ class OpenAllSwitches(ActionController):
     TYPE: str = "urn:jd-spec:action:open-all-switches:00000e5b:jd:jdzn2kg05lf:1"
 
     def __init__(self):
-        super().__init__(self.IID, ActionType(self.TYPE))
+        super().__init__(self.IID, ActionType(string = self.TYPE))
         self.description["en-US"] = "Open All Switches"
         self.description["zh-TW"] = ""
         self.description["zh-CN"] = "全开"

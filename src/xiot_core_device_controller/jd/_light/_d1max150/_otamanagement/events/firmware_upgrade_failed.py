@@ -14,7 +14,7 @@ class FirmwareUpgradeFailed(EventController):
     TYPE: str = "urn:jd-spec:event:firmware-upgrade-failed:00000a2a:jd:d1-max-150:1"
 
     def __init__(self):
-        super().__init__(self.IID, EventType(self.TYPE))
+        super().__init__(self.IID, EventType(string = self.TYPE))
 
         self.description["en-US"] = "firmware-upgrade-failed"
         self.description["zh-CN"] = "固件升级失败"

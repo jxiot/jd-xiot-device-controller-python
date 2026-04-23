@@ -12,7 +12,7 @@ class CurtainStopped(EventController):
     TYPE: str = "urn:jd-spec:event:curtain-stopped:00000b58:jd:jdzncl01dy:1"
 
     def __init__(self):
-        super().__init__(self.IID, EventType(self.TYPE))
+        super().__init__(self.IID, EventType(string = self.TYPE))
 
         self.description["en-US"] = "Curtain Stopped"
         self.description["zh-CN"] = "窗帘暂停"

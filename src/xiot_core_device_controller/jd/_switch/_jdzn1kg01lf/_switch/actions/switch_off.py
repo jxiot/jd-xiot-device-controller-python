@@ -17,7 +17,7 @@ class SwitchOff(ActionController):
     TYPE: str = "urn:jd-spec:action:switch-off:00000b56:jd:jdzn1kg01lf:1"
 
     def __init__(self):
-        super().__init__(self.IID, ActionType(self.TYPE))
+        super().__init__(self.IID, ActionType(string = self.TYPE))
         self.description["en-US"] = "Switch Off"
         self.description["zh-CN"] = "关闭开关"
 

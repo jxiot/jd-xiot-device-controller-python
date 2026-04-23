@@ -20,7 +20,7 @@ class Switch7(ServiceController):
     TYPE: str = "urn:jd-spec:service:switch:00000002:jd:jdzn3kg03lf:1"
 
     def __init__(self):
-        super().__init__(self.IID, ServiceType(self.TYPE))
+        super().__init__(self.IID, ServiceType(string = self.TYPE))
 
         self.description["en-US"] = "Middle Switch"
         self.description["zh-CN"] = "中开关"

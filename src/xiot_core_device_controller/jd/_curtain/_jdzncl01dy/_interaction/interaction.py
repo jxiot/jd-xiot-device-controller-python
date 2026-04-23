@@ -12,7 +12,7 @@ class Interaction(ServiceController):
     TYPE: str = "urn:jd-spec:service:interaction:00000d49:jd:jdzncl01dy:1"
 
     def __init__(self):
-        super().__init__(self.IID, ServiceType(self.TYPE))
+        super().__init__(self.IID, ServiceType(string = self.TYPE))
 
         self.description["en-US"] = "Interaction"
         self.description["zh-CN"] = "本地自动化设置"

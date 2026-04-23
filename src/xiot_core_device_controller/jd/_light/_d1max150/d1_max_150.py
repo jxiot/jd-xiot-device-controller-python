@@ -16,7 +16,7 @@ class D1Max150(DeviceController):
     TYPE: str = "urn:jd-spec:device:light:00000012:jd:d1-max-150:1"
 
     def __init__(self):
-        super().__init__(DeviceType(self.TYPE))
+        super().__init__(DeviceType(string = self.TYPE))
 
         self.description["en-US"] = "joyInside light"
         self.description["zh-CN"] = "joyInside light"

@@ -38,7 +38,7 @@ class Jdzhp02qs(DeviceController):
     TYPE: str = "urn:jd-spec:device:gateway:0000012d:jd:jdzhp02qs:1"
 
     def __init__(self):
-        super().__init__(DeviceType(self.TYPE))
+        super().__init__(DeviceType(string = self.TYPE))
 
         self.description["en-US"] = "Smart Screen 12 inch"
         self.description["zh-CN"] = "智慧屏12英寸"

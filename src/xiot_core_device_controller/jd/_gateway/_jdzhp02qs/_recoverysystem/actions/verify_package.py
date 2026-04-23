@@ -18,7 +18,7 @@ class VerifyPackage(ActionController):
     TYPE: str = "urn:jd-spec:action:verify-package:00000001:jd:jdzhp02qs:1"
 
     def __init__(self):
-        super().__init__(self.IID, ActionType(self.TYPE))
+        super().__init__(self.IID, ActionType(string = self.TYPE))
         self.description["en-US"] = "Verify Package"
         self.description["zh-CN"] = "验证固件包"
 

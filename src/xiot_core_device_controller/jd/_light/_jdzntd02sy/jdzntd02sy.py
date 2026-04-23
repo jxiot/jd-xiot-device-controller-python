@@ -20,7 +20,7 @@ class Jdzntd02sy(DeviceController):
     TYPE: str = "urn:jd-spec:device:light:00000012:jd:jdzntd02sy:1"
 
     def __init__(self):
-        super().__init__(DeviceType(self.TYPE))
+        super().__init__(DeviceType(string = self.TYPE))
 
         self.description["en-US"] = "Surface-mounted downlights"
         self.description["zh-CN"] = "明装筒灯"

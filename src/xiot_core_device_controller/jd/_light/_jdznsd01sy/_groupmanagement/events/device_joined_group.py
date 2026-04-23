@@ -14,7 +14,7 @@ class DeviceJoinedGroup(EventController):
     TYPE: str = "urn:jd-spec:event:device-joined-group:0000089a:jd:jdznsd01sy:1"
 
     def __init__(self):
-        super().__init__(self.IID, EventType(self.TYPE))
+        super().__init__(self.IID, EventType(string = self.TYPE))
 
         self.description["en-US"] = "Device Joined Group"
         self.description["zh-CN"] = "设备加入了组"

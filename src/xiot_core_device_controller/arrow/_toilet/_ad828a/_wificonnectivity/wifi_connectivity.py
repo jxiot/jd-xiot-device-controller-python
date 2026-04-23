@@ -14,7 +14,7 @@ class WifiConnectivity(ServiceController):
     TYPE: str = "urn:jd-spec:service:wifi-connectivity:00000002:arrow:ad828a:1"
 
     def __init__(self):
-        super().__init__(self.IID, ServiceType(self.TYPE))
+        super().__init__(self.IID, ServiceType(string = self.TYPE))
 
         self.description["en-US"] = "Wi-Fi Connectivity"
         self.description["zh-CN"] = "无线网络连接"

@@ -26,7 +26,7 @@ class AddRule(ActionController):
     TYPE: str = "urn:jd-spec:action:add-rule:00000d50:jd:jdzhp02qs:1"
 
     def __init__(self):
-        super().__init__(self.IID, ActionType(self.TYPE))
+        super().__init__(self.IID, ActionType(string = self.TYPE))
         self.description["en-US"] = "add-rule"
         self.description["zh-CN"] = "添加场景"
 

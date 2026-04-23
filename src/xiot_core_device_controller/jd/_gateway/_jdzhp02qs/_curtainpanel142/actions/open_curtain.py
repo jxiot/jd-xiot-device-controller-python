@@ -17,7 +17,7 @@ class OpenCurtain(ActionController):
     TYPE: str = "urn:jd-spec:action:open-curtain:00000e12:jd:jdzhp02qs:1"
 
     def __init__(self):
-        super().__init__(self.IID, ActionType(self.TYPE))
+        super().__init__(self.IID, ActionType(string = self.TYPE))
         self.description["en-US"] = "Open Curtain"
         self.description["zh-CN"] = "打开窗帘"
 

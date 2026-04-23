@@ -14,7 +14,7 @@ class RecoverySystem(ServiceController):
     TYPE: str = "urn:jd-spec:service:recovery-system:000000f1:jd:jdzhp01qs:1"
 
     def __init__(self):
-        super().__init__(self.IID, ServiceType(self.TYPE))
+        super().__init__(self.IID, ServiceType(string = self.TYPE))
 
         self.description["en-US"] = "Recovery System"
         self.description["zh-TW"] = ""

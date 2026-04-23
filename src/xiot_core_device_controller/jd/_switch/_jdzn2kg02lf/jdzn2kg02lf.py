@@ -21,7 +21,7 @@ class Jdzn2kg02lf(DeviceController):
     TYPE: str = "urn:jd-spec:device:switch:0000000a:jd:jdzn2kg02lf:1"
 
     def __init__(self):
-        super().__init__(DeviceType(self.TYPE))
+        super().__init__(DeviceType(string = self.TYPE))
 
         self.description["en-US"] = "Switch02"
         self.description["zh-CN"] = "开关双开"

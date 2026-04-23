@@ -17,7 +17,7 @@ class EraseNetwork(ActionController):
     TYPE: str = "urn:jd-spec:action:erase-network:00000cea:jd:jdznsd02sy:1"
 
     def __init__(self):
-        super().__init__(self.IID, ActionType(self.TYPE))
+        super().__init__(self.IID, ActionType(string = self.TYPE))
         self.description["en-US"] = "Erase Network"
         self.description["zh-CN"] = "删除网络信息"
 

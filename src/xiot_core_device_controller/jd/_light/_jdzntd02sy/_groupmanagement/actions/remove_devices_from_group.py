@@ -19,7 +19,7 @@ class RemoveDevicesFromGroup(ActionController):
     TYPE: str = "urn:jd-spec:action:remove-devices-from-group:00000bbb:jd:jdzntd02sy:1"
 
     def __init__(self):
-        super().__init__(self.IID, ActionType(self.TYPE))
+        super().__init__(self.IID, ActionType(string = self.TYPE))
         self.description["en-US"] = "Remove Devices from Group"
         self.description["zh-CN"] = "从组中移除设备"
 

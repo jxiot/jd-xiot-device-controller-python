@@ -16,7 +16,7 @@ class RuleAdded(EventController):
     TYPE: str = "urn:jd-spec:event:rule-added:00000a35:jd:jdzhp02qs:1"
 
     def __init__(self):
-        super().__init__(self.IID, EventType(self.TYPE))
+        super().__init__(self.IID, EventType(string = self.TYPE))
 
         self.description["en-US"] = "rule-added"
         self.description["zh-CN"] = "场景创建"

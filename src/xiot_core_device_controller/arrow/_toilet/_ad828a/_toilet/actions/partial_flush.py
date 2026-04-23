@@ -17,7 +17,7 @@ class PartialFlush(ActionController):
     TYPE: str = "urn:jd-spec:action:partial-flush:00000d49:arrow:ad828a:1"
 
     def __init__(self):
-        super().__init__(self.IID, ActionType(self.TYPE))
+        super().__init__(self.IID, ActionType(string = self.TYPE))
         self.description["en-US"] = "Partial Flush"
         self.description["zh-CN"] = "小冲"
 

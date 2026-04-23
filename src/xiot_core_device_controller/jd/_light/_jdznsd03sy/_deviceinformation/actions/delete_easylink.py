@@ -17,7 +17,7 @@ class DeleteEasylink(ActionController):
     TYPE: str = "urn:jd-spec:action:delete-easylink:00000e4e:jd:jdznsd03sy:1"
 
     def __init__(self):
-        super().__init__(self.IID, ActionType(self.TYPE))
+        super().__init__(self.IID, ActionType(string = self.TYPE))
         self.description["en-US"] = "Delete EasyLink"
         self.description["zh-TW"] = ""
         self.description["zh-CN"] = "删除爽连"

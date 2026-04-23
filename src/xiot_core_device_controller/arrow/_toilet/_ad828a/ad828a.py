@@ -15,7 +15,7 @@ class Ad828a(DeviceController):
     TYPE: str = "urn:jd-spec:device:toilet:0000a02e:arrow:ad828a:1"
 
     def __init__(self):
-        super().__init__(DeviceType(self.TYPE))
+        super().__init__(DeviceType(string = self.TYPE))
 
         self.description["en-US"] = "Arrow Toilet"
         self.description["zh-CN"] = "箭牌马桶"

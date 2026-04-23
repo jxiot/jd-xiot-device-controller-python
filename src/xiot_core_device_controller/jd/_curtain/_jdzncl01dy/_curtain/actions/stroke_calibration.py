@@ -17,7 +17,7 @@ class StrokeCalibration(ActionController):
     TYPE: str = "urn:jd:action:stroke-calibration:00030400:jd:jdzncl01dy:1"
 
     def __init__(self):
-        super().__init__(self.IID, ActionType(self.TYPE))
+        super().__init__(self.IID, ActionType(string = self.TYPE))
         self.description["en-US"] = "Stroke Calibration"
         self.description["zh-TW"] = ""
         self.description["zh-CN"] = "行程校准"

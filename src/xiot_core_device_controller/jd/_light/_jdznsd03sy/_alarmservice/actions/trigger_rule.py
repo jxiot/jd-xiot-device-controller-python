@@ -19,7 +19,7 @@ class TriggerRule(ActionController):
     TYPE: str = "urn:jd-spec:action:trigger-rule:00000d53:jd:jdznsd03sy:1"
 
     def __init__(self):
-        super().__init__(self.IID, ActionType(self.TYPE))
+        super().__init__(self.IID, ActionType(string = self.TYPE))
         self.description["en-US"] = "trigger-rule"
         self.description["zh-CN"] = "执行场景"
 

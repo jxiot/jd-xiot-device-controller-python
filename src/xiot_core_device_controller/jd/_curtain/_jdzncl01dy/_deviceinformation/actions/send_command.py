@@ -18,7 +18,7 @@ class SendCommand(ActionController):
     TYPE: str = "urn:jd-spec:action:send-command:00000028:jd:jdzncl01dy:1"
 
     def __init__(self):
-        super().__init__(self.IID, ActionType(self.TYPE))
+        super().__init__(self.IID, ActionType(string = self.TYPE))
         self.description["en-US"] = "Send Command"
         self.description["zh-CN"] = "发送指令"
 

@@ -24,7 +24,7 @@ class Curtain(ServiceController):
     TYPE: str = "urn:jd-spec:service:curtain:000007db:jd:jdzncl01dy:1"
 
     def __init__(self):
-        super().__init__(self.IID, ServiceType(self.TYPE))
+        super().__init__(self.IID, ServiceType(string = self.TYPE))
 
         self.description["en-US"] = "Curtain"
         self.description["zh-CN"] = "窗帘"

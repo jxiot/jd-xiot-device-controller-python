@@ -16,7 +16,7 @@ class GroupManagement(ServiceController):
     TYPE: str = "urn:jd-spec:service:group-management:00000ce5:jd:jdznsd04sy:1"
 
     def __init__(self):
-        super().__init__(self.IID, ServiceType(self.TYPE))
+        super().__init__(self.IID, ServiceType(string = self.TYPE))
 
         self.description["en-US"] = "Group Mangement"
         self.description["zh-CN"] = "组管理"

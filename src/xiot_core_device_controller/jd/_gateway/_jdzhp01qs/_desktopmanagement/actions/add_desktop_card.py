@@ -19,7 +19,7 @@ class AddDesktopCard(ActionController):
     TYPE: str = "urn:jd-spec:action:add-desktop-card:00000e2f:jd:jdzhp01qs:1"
 
     def __init__(self):
-        super().__init__(self.IID, ActionType(self.TYPE))
+        super().__init__(self.IID, ActionType(string = self.TYPE))
         self.description["en-US"] = "Add Desktop Card"
         self.description["zh-TW"] = ""
         self.description["zh-CN"] = "添加桌面卡片"

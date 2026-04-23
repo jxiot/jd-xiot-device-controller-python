@@ -12,7 +12,7 @@ class Heartbeat(ServiceController):
     TYPE: str = "urn:jd-spec:service:heartbeat:000007d1:jd:jdznxtd01sy:1"
 
     def __init__(self):
-        super().__init__(self.IID, ServiceType(self.TYPE))
+        super().__init__(self.IID, ServiceType(string = self.TYPE))
 
         self.description["en-US"] = "Heartbeat"
         self.description["zh-CN"] = "心跳"

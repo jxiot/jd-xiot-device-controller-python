@@ -19,7 +19,7 @@ class UpdateGroup(ActionController):
     TYPE: str = "urn:jd-spec:action:update-group:00000bb9:jd:jdzhp02qs:1"
 
     def __init__(self):
-        super().__init__(self.IID, ActionType(self.TYPE))
+        super().__init__(self.IID, ActionType(string = self.TYPE))
         self.description["en-US"] = "Update Group Device"
         self.description["zh-CN"] = "更新组内设备"
 

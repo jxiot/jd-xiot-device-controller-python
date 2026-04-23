@@ -14,7 +14,7 @@ class SystemSetup(ServiceController):
     TYPE: str = "urn:jd-spec:service:system-setup:00000e7e:jd:jdzhp02qs:1"
 
     def __init__(self):
-        super().__init__(self.IID, ServiceType(self.TYPE))
+        super().__init__(self.IID, ServiceType(string = self.TYPE))
 
         self.description["en-US"] = "System Setup"
         self.description["zh-TW"] = ""

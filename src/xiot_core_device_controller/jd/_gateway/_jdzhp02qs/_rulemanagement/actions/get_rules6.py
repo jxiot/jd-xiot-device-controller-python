@@ -20,7 +20,7 @@ class GetRules6(ActionController):
     TYPE: str = "urn:jd-spec:action:get-rules:00000d55:jd:jdzhp02qs:1"
 
     def __init__(self):
-        super().__init__(self.IID, ActionType(self.TYPE))
+        super().__init__(self.IID, ActionType(string = self.TYPE))
         self.description["en-US"] = "get-rule"
         self.description["zh-CN"] = "查询场景"
 

@@ -14,7 +14,7 @@ class FirmwareUpgradeProgress(EventController):
     TYPE: str = "urn:jd-spec:event:firmware-upgrade-progress:00000a2b:jd:d1-max-150:1"
 
     def __init__(self):
-        super().__init__(self.IID, EventType(self.TYPE))
+        super().__init__(self.IID, EventType(string = self.TYPE))
 
         self.description["en-US"] = "firmware-upgrade-progress"
         self.description["zh-CN"] = "固件升级进度上报"

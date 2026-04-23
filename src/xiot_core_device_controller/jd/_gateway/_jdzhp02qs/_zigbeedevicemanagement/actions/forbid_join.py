@@ -17,7 +17,7 @@ class ForbidJoin(ActionController):
     TYPE: str = "urn:jd-spec:action:forbid-join:00000d4f:jd:jdzhp02qs:1"
 
     def __init__(self):
-        super().__init__(self.IID, ActionType(self.TYPE))
+        super().__init__(self.IID, ActionType(string = self.TYPE))
         self.description["en-US"] = "forbid-join"
         self.description["zh-CN"] = "关闭组网"
 

@@ -17,7 +17,7 @@ class StartEasylink(ActionController):
     TYPE: str = "urn:jd-spec:action:start-easylink:00000e40:jd:jdzn1kg01lf:1"
 
     def __init__(self):
-        super().__init__(self.IID, ActionType(self.TYPE))
+        super().__init__(self.IID, ActionType(string = self.TYPE))
         self.description["en-US"] = "Start EasyLink"
         self.description["zh-TW"] = ""
         self.description["zh-CN"] = "打开爽连"

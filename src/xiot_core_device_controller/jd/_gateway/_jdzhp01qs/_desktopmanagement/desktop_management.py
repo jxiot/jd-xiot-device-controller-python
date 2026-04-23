@@ -21,7 +21,7 @@ class DesktopManagement(ServiceController):
     TYPE: str = "urn:jd-spec:service:desktop-management:00000e8b:jd:jdzhp01qs:1"
 
     def __init__(self):
-        super().__init__(self.IID, ServiceType(self.TYPE))
+        super().__init__(self.IID, ServiceType(string = self.TYPE))
 
         self.description["en-US"] = "Desktop Management"
         self.description["zh-TW"] = ""

@@ -14,7 +14,7 @@ class Button134(ServiceController):
     TYPE: str = "urn:jd-spec:service:button:00000001:jd:jdzhp01qs:1"
 
     def __init__(self):
-        super().__init__(self.IID, ServiceType(self.TYPE))
+        super().__init__(self.IID, ServiceType(string = self.TYPE))
 
         self.description["en-US"] = "Button 7"
         self.description["zh-TW"] = ""

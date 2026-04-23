@@ -41,7 +41,7 @@ class RuleManagement(ServiceController):
     TYPE: str = "urn:jd-spec:service:rule-management:00000e78:jd:jdzhp01qs:1"
 
     def __init__(self):
-        super().__init__(self.IID, ServiceType(self.TYPE))
+        super().__init__(self.IID, ServiceType(string = self.TYPE))
 
         self.description["en-US"] = "rule-management"
         self.description["zh-CN"] = "场景管理服务"

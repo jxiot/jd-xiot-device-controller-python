@@ -13,7 +13,7 @@ class AlarmService(ServiceController):
     TYPE: str = "urn:jd-spec:service:alarm-service:00000e7d:jd:jdzntd02sy:1"
 
     def __init__(self):
-        super().__init__(self.IID, ServiceType(self.TYPE))
+        super().__init__(self.IID, ServiceType(string = self.TYPE))
 
         self.description["en-US"] = "Alarm Service"
         self.description["zh-TW"] = ""

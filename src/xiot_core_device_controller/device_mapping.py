@@ -26,7 +26,7 @@ def register_device(cls):
     _registry[cls.TYPE] = cls
     return cls
 
-def create_device(device_type: str, *args, **kwargs) -> Optional[DeviceController]:
+def create_device_controller(device_type: str, *args, **kwargs) -> Optional[DeviceController]:
     """根据 TYPE 字符串创建设备实例.
 
     Args:
@@ -37,7 +37,7 @@ def create_device(device_type: str, *args, **kwargs) -> Optional[DeviceControlle
     Returns:
         初始化后的设备控制器实例，若设备类型不存在则返回 None
     """
-    _LOGGER.info("Create Device Controller: %s", device_type)
+    _LOGGER.info("Create Device Controller: %s (device classes: %d)", device_type, len(_registry))
     device_class = _registry.get(device_type)
     if device_class is None:
         _LOGGER.info("Unknown device type: %s", device_type)

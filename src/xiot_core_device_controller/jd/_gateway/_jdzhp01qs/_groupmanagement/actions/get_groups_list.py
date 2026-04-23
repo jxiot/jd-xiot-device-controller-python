@@ -18,7 +18,7 @@ class GetGroupsList(ActionController):
     TYPE: str = "urn:jd-spec:action:get-groups-list:00000b5a:jd:jdzhp01qs:1"
 
     def __init__(self):
-        super().__init__(self.IID, ActionType(self.TYPE))
+        super().__init__(self.IID, ActionType(string = self.TYPE))
         self.description["en-US"] = "Get Groups List"
         self.description["zh-CN"] = "获取组列表"
 

@@ -19,7 +19,7 @@ class CreateGroups(ActionController):
     TYPE: str = "urn:jd-spec:action:create-groups:00000b57:jd:jdzhp01qs:1"
 
     def __init__(self):
-        super().__init__(self.IID, ActionType(self.TYPE))
+        super().__init__(self.IID, ActionType(string = self.TYPE))
         self.description["en-US"] = "Create Groups"
         self.description["zh-CN"] = "创建组"
 

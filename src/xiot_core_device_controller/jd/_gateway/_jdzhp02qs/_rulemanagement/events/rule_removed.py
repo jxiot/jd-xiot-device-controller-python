@@ -13,7 +13,7 @@ class RuleRemoved(EventController):
     TYPE: str = "urn:jd-spec:event:rule-removed:00000a34:jd:jdzhp02qs:1"
 
     def __init__(self):
-        super().__init__(self.IID, EventType(self.TYPE))
+        super().__init__(self.IID, EventType(string = self.TYPE))
 
         self.description["en-US"] = "rule-removed"
         self.description["zh-CN"] = "场景删除"

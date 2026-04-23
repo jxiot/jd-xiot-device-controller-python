@@ -26,7 +26,7 @@ class OtaManagement(ServiceController):
     TYPE: str = "urn:jd-spec:service:ota-management:00000e75:jd:d1-max-150:1"
 
     def __init__(self):
-        super().__init__(self.IID, ServiceType(self.TYPE))
+        super().__init__(self.IID, ServiceType(string = self.TYPE))
 
         self.description["en-US"] = "ota-management"
         self.description["zh-CN"] = "ota管理服务"

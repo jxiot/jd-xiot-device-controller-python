@@ -12,7 +12,7 @@ class SwitchedOff(EventController):
     TYPE: str = "urn:jd-spec:event:switched-off:00000838:jd:jdzn3kg03lf:1"
 
     def __init__(self):
-        super().__init__(self.IID, EventType(self.TYPE))
+        super().__init__(self.IID, EventType(string = self.TYPE))
 
         self.description["en-US"] = "Switched Off"
         self.description["zh-CN"] = "开关关闭了"

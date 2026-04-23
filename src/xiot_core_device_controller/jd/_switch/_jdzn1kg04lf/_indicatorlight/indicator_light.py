@@ -13,7 +13,7 @@ class IndicatorLight(ServiceController):
     TYPE: str = "urn:jd-spec:service:indicator-light:000007d4:jd:jdzn1kg04lf:1"
 
     def __init__(self):
-        super().__init__(self.IID, ServiceType(self.TYPE))
+        super().__init__(self.IID, ServiceType(string = self.TYPE))
 
         self.description["en-US"] = "Indicator Light"
         self.description["zh-CN"] = "指示灯"

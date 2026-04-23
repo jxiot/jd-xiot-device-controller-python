@@ -18,7 +18,7 @@ class Identify(ActionController):
     TYPE: str = "urn:jd-spec:action:identify:000007d1:jd:jdznxtd02sy:1"
 
     def __init__(self):
-        super().__init__(self.IID, ActionType(self.TYPE))
+        super().__init__(self.IID, ActionType(string = self.TYPE))
         self.description["en-US"] = "Identify"
         self.description["zh-CN"] = "设备定位"
 

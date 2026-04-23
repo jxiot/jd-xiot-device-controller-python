@@ -19,7 +19,7 @@ class Toilet(ServiceController):
     TYPE: str = "urn:jd-spec:service:toilet:000007d6:arrow:ad828a:1"
 
     def __init__(self):
-        super().__init__(self.IID, ServiceType(self.TYPE))
+        super().__init__(self.IID, ServiceType(string = self.TYPE))
 
         self.description["en-US"] = "Toilet"
         self.description["zh-CN"] = "马桶"

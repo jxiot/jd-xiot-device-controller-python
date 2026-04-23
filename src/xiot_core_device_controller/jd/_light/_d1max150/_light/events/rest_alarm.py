@@ -15,7 +15,7 @@ class RestAlarm(EventController):
     TYPE: str = "urn:jd-spec:event:rest-alarm:00001a29:jd:d1-max-150:1"
 
     def __init__(self):
-        super().__init__(self.IID, EventType(self.TYPE))
+        super().__init__(self.IID, EventType(string = self.TYPE))
 
         self.description["en-US"] = "Rest Alarm"
         self.description["zh-CN"] = "休息报警"

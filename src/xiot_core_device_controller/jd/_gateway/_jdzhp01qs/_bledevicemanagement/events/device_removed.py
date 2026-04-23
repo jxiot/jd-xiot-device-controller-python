@@ -13,7 +13,7 @@ class DeviceRemoved(EventController):
     TYPE: str = "urn:jd-spec:event:device-removed:00000a2c:jd:jdzhp01qs:1"
 
     def __init__(self):
-        super().__init__(self.IID, EventType(self.TYPE))
+        super().__init__(self.IID, EventType(string = self.TYPE))
 
         self.description["en-US"] = "device-removed"
         self.description["zh-CN"] = "设备删除"

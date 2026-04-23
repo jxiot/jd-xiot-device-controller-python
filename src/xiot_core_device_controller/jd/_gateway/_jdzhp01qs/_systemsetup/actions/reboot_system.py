@@ -17,7 +17,7 @@ class RebootSystem(ActionController):
     TYPE: str = "urn:jd-spec:action:reboot-system:00000d50:jd:jdzhp01qs:1"
 
     def __init__(self):
-        super().__init__(self.IID, ActionType(self.TYPE))
+        super().__init__(self.IID, ActionType(string = self.TYPE))
         self.description["en-US"] = "reboot system"
         self.description["zh-CN"] = "重启系统"
 

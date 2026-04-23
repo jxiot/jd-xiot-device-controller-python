@@ -14,7 +14,7 @@ class Debug(ServiceController):
     TYPE: str = "urn:jd-spec:service:debug:00000c81:jd:jdzhp02qs:1"
 
     def __init__(self):
-        super().__init__(self.IID, ServiceType(self.TYPE))
+        super().__init__(self.IID, ServiceType(string = self.TYPE))
 
         self.description["en-US"] = "Debug"
         self.description["zh-CN"] = "调试"

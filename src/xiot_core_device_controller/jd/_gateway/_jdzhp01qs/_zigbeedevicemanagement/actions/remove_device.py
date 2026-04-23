@@ -18,7 +18,7 @@ class RemoveDevice(ActionController):
     TYPE: str = "urn:jd-spec:action:remove-device:00000d4c:jd:jdzhp01qs:1"
 
     def __init__(self):
-        super().__init__(self.IID, ActionType(self.TYPE))
+        super().__init__(self.IID, ActionType(string = self.TYPE))
         self.description["en-US"] = "remove-device"
         self.description["zh-CN"] = "删除设备"
 

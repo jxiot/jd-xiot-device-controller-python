@@ -13,7 +13,7 @@ class MultiSwitchControl(ServiceController):
     TYPE: str = "urn:jd-spec:service:multi-switch-control:00000e8e:jd:jdzn2kg02lf:1"
 
     def __init__(self):
-        super().__init__(self.IID, ServiceType(self.TYPE))
+        super().__init__(self.IID, ServiceType(string = self.TYPE))
 
         self.description["en-US"] = "Multi Switch Control"
         self.description["zh-TW"] = ""

@@ -14,7 +14,7 @@ class RuleStarted(EventController):
     TYPE: str = "urn:jd-spec:event:rule-started:00000a38:jd:jdzhp02qs:1"
 
     def __init__(self):
-        super().__init__(self.IID, EventType(self.TYPE))
+        super().__init__(self.IID, EventType(string = self.TYPE))
 
         self.description["en-US"] = "rule-started"
         self.description["zh-CN"] = "场景执行开始"

@@ -20,7 +20,7 @@ class ZigbeeDeviceManagement(ServiceController):
     TYPE: str = "urn:jd-spec:service:zigbee-device-management:00000e77:jd:jdzhp02qs:1"
 
     def __init__(self):
-        super().__init__(self.IID, ServiceType(self.TYPE))
+        super().__init__(self.IID, ServiceType(string = self.TYPE))
 
         self.description["en-US"] = "zigbee-device-management"
         self.description["zh-CN"] = "zigbee设备管理服务"

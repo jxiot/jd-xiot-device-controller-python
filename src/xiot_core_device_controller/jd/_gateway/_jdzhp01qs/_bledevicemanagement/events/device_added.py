@@ -14,7 +14,7 @@ class DeviceAdded(EventController):
     TYPE: str = "urn:jd-spec:event:device-added:00000a2d:jd:jdzhp01qs:1"
 
     def __init__(self):
-        super().__init__(self.IID, EventType(self.TYPE))
+        super().__init__(self.IID, EventType(string = self.TYPE))
 
         self.description["en-US"] = "device-added"
         self.description["zh-CN"] = "设备添加"

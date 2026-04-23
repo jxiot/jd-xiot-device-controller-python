@@ -14,7 +14,7 @@ class McuInformation(ServiceController):
     TYPE: str = "urn:jd:service:mcu-information:00001d03:arrow:ad828a:1"
 
     def __init__(self):
-        super().__init__(self.IID, ServiceType(self.TYPE))
+        super().__init__(self.IID, ServiceType(string = self.TYPE))
 
         self.description["en-US"] = "Mcu Information"
         self.description["zh-TW"] = ""

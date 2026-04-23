@@ -24,7 +24,7 @@ class Test2(ActionController):
     TYPE: str = "urn:jd-spec:action:test:00000001:jd:jdzhp01qs:1"
 
     def __init__(self):
-        super().__init__(self.IID, ActionType(self.TYPE))
+        super().__init__(self.IID, ActionType(string = self.TYPE))
         self.description["en-US"] = "Test 2"
         self.description["zh-CN"] = "测试方法2（有参数、有结果）"
 

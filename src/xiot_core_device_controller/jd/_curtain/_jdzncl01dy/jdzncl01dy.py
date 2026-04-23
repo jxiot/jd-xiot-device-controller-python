@@ -16,7 +16,7 @@ class Jdzncl01dy(DeviceController):
     TYPE: str = "urn:jd-spec:device:curtain:00000010:jd:jdzncl01dy:1"
 
     def __init__(self):
-        super().__init__(DeviceType(self.TYPE))
+        super().__init__(DeviceType(string = self.TYPE))
 
         self.description["en-US"] = "Curtain Motor"
         self.description["zh-CN"] = "窗帘电机"

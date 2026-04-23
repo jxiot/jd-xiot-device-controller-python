@@ -12,7 +12,7 @@ class SingleClick(EventController):
     TYPE: str = "urn:jd-spec:event:single-click:000003eb:jd:jdzn3kg03lf:1"
 
     def __init__(self):
-        super().__init__(self.IID, EventType(self.TYPE))
+        super().__init__(self.IID, EventType(string = self.TYPE))
 
         self.description["en-US"] = "Single Click"
         self.description["zh-CN"] = "单击"

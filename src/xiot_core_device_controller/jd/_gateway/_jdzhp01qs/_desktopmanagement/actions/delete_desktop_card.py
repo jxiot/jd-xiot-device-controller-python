@@ -18,7 +18,7 @@ class DeleteDesktopCard(ActionController):
     TYPE: str = "urn:jd-spec:action:delete-desktop-card:00000e30:jd:jdzhp01qs:1"
 
     def __init__(self):
-        super().__init__(self.IID, ActionType(self.TYPE))
+        super().__init__(self.IID, ActionType(string = self.TYPE))
         self.description["en-US"] = "Delete Desktop Card"
         self.description["zh-TW"] = ""
         self.description["zh-CN"] = "删除桌面卡片"

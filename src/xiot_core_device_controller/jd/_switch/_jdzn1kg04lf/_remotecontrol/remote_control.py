@@ -13,7 +13,7 @@ class RemoteControl(ServiceController):
     TYPE: str = "urn:jd-spec:service:remote-control:000007d5:jd:jdzn1kg04lf:1"
 
     def __init__(self):
-        super().__init__(self.IID, ServiceType(self.TYPE))
+        super().__init__(self.IID, ServiceType(string = self.TYPE))
 
         self.description["en-US"] = "Button"
         self.description["zh-CN"] = "按键"

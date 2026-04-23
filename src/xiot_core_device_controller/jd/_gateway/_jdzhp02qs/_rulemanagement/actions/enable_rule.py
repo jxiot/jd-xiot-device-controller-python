@@ -19,7 +19,7 @@ class EnableRule(ActionController):
     TYPE: str = "urn:jd-spec:action:enable-rule:00000d52:jd:jdzhp02qs:1"
 
     def __init__(self):
-        super().__init__(self.IID, ActionType(self.TYPE))
+        super().__init__(self.IID, ActionType(string = self.TYPE))
         self.description["en-US"] = "enable-rule"
         self.description["zh-CN"] = "使能场景"
 

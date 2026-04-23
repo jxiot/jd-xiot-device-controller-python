@@ -17,7 +17,7 @@ class SendEasylink(ActionController):
     TYPE: str = "urn:jd-spec:action:send-easylink:00000002:jd:jdzhp01qs:1"
 
     def __init__(self):
-        super().__init__(self.IID, ActionType(self.TYPE))
+        super().__init__(self.IID, ActionType(string = self.TYPE))
         self.description["en-US"] = "Send Easylink Command"
         self.description["zh-TW"] = ""
         self.description["zh-CN"] = "发出爽连指令"
