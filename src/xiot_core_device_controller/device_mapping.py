@@ -22,7 +22,7 @@ def register_device(cls):
     Returns:
         传入的设备控制器类
     """
-    _LOGGER.info("Register_device: %s", cls.TYPE)
+    _LOGGER.info("Register Device: %s", cls.TYPE)
     _registry[cls.TYPE] = cls
     return cls
 
