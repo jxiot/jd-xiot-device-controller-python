@@ -4,9 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "xiot-core-device-controller"
-version = "0.0.9"
+version = "0.0.10"
 dependencies = [
-    "xiot-core>=0.0.9"
+    "xiot-core>=0.0.10"
 ]
 
 [tool.setuptools]
