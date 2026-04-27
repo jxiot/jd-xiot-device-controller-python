@@ -51,68 +51,68 @@ class ServiceOtaManagement(ServiceController):
         self.events[EventFirmwareUpgradeProgress.IID] = EventFirmwareUpgradeProgress()
 
     # 通信方式
-    def property_protocol_(self) -> PropertyProtocol:
+    def property_protocol(self) -> PropertyProtocol:
         return self.properties[PropertyProtocol.IID] # type: ignore[no-any-return]
 
     # 进度
-    def property_progress_(self) -> PropertyProgress:
+    def property_progress(self) -> PropertyProgress:
         return self.properties[PropertyProgress.IID] # type: ignore[no-any-return]
 
     # md5
-    def property_md5_(self) -> PropertyMd5:
+    def property_md5(self) -> PropertyMd5:
         return self.properties[PropertyMd5.IID] # type: ignore[no-any-return]
 
     # sha256
-    def property_sha256_(self) -> PropertySha256:
+    def property_sha256(self) -> PropertySha256:
         return self.properties[PropertySha256.IID] # type: ignore[no-any-return]
 
     # 固件版本
-    def property_firmware_revision_(self) -> PropertyFirmwareRevision:
+    def property_firmware_revision(self) -> PropertyFirmwareRevision:
         return self.properties[PropertyFirmwareRevision.IID] # type: ignore[no-any-return]
 
     # 固件地址
-    def property_firmware_url_(self) -> PropertyFirmwareUrl:
+    def property_firmware_url(self) -> PropertyFirmwareUrl:
         return self.properties[PropertyFirmwareUrl.IID] # type: ignore[no-any-return]
 
     # 固件信息
-    def property_firmware_info_c_(self) -> PropertyFirmwareInfoC:
+    def property_firmware_info_c(self) -> PropertyFirmwareInfoC:
         return self.properties[PropertyFirmwareInfoC.IID] # type: ignore[no-any-return]
 
     # 回复码
-    def property_code_(self) -> PropertyCode:
+    def property_code(self) -> PropertyCode:
         return self.properties[PropertyCode.IID] # type: ignore[no-any-return]
 
     # 固件类型
-    def property_firmware_type_(self) -> PropertyFirmwareType:
+    def property_firmware_type(self) -> PropertyFirmwareType:
         return self.properties[PropertyFirmwareType.IID] # type: ignore[no-any-return]
 
     # 文件大小
-    def property_file_size_(self) -> PropertyFileSize:
+    def property_file_size(self) -> PropertyFileSize:
         return self.properties[PropertyFileSize.IID] # type: ignore[no-any-return]
 
     # 设备did
-    def property_did_(self) -> PropertyDid:
+    def property_did(self) -> PropertyDid:
         return self.properties[PropertyDid.IID] # type: ignore[no-any-return]
 
 
     # 升级固件
-    def action_upgrade_firmware_(self) -> ActionUpgradeFirmware:
+    def action_upgrade_firmware(self) -> ActionUpgradeFirmware:
         return self.actions[ActionUpgradeFirmware.IID] # type: ignore[no-any-return]
 
     # 获取最新固件
-    def action_get_latest_firmware_(self) -> ActionGetLatestFirmware:
+    def action_get_latest_firmware(self) -> ActionGetLatestFirmware:
         return self.actions[ActionGetLatestFirmware.IID] # type: ignore[no-any-return]
 
 
     # 升级固件成功
-    def event_firmware_upgrade_succeeded_(self) -> EventFirmwareUpgradeSucceeded:
+    def event_firmware_upgrade_succeeded(self) -> EventFirmwareUpgradeSucceeded:
         return self.events[EventFirmwareUpgradeSucceeded.IID] # type: ignore[no-any-return]
 
     # 固件升级失败
-    def event_firmware_upgrade_failed_(self) -> EventFirmwareUpgradeFailed:
+    def event_firmware_upgrade_failed(self) -> EventFirmwareUpgradeFailed:
         return self.events[EventFirmwareUpgradeFailed.IID] # type: ignore[no-any-return]
 
     # 固件升级进度上报
-    def event_firmware_upgrade_progress_(self) -> EventFirmwareUpgradeProgress:
+    def event_firmware_upgrade_progress(self) -> EventFirmwareUpgradeProgress:
         return self.events[EventFirmwareUpgradeProgress.IID] # type: ignore[no-any-return]
 

@@ -42,48 +42,48 @@ class ServiceDesktopManagement(ServiceController):
 
 
     # 桌面编号
-    def property_desk_number_(self) -> PropertyDeskNumber:
+    def property_desk_number(self) -> PropertyDeskNumber:
         return self.properties[PropertyDeskNumber.IID] # type: ignore[no-any-return]
 
     # 桌面卡片编号
-    def property_desk_card_number_(self) -> PropertyDeskCardNumber:
+    def property_desk_card_number(self) -> PropertyDeskCardNumber:
         return self.properties[PropertyDeskCardNumber.IID] # type: ignore[no-any-return]
 
     # 内容
-    def property_content_(self) -> PropertyContent:
+    def property_content(self) -> PropertyContent:
         return self.properties[PropertyContent.IID] # type: ignore[no-any-return]
 
 
     # 添加桌面
-    def action_add_desktop_(self) -> ActionAddDesktop:
+    def action_add_desktop(self) -> ActionAddDesktop:
         return self.actions[ActionAddDesktop.IID] # type: ignore[no-any-return]
 
     # 删除桌面
-    def action_delete_desktop_(self) -> ActionDeleteDesktop:
+    def action_delete_desktop(self) -> ActionDeleteDesktop:
         return self.actions[ActionDeleteDesktop.IID] # type: ignore[no-any-return]
 
     # 更新桌面
-    def action_update_desktop_(self) -> ActionUpdateDesktop:
+    def action_update_desktop(self) -> ActionUpdateDesktop:
         return self.actions[ActionUpdateDesktop.IID] # type: ignore[no-any-return]
 
     # 查询桌面
-    def action_get_desktop_(self) -> ActionGetDesktop:
+    def action_get_desktop(self) -> ActionGetDesktop:
         return self.actions[ActionGetDesktop.IID] # type: ignore[no-any-return]
 
     # 添加桌面卡片
-    def action_add_desktop_card_(self) -> ActionAddDesktopCard:
+    def action_add_desktop_card(self) -> ActionAddDesktopCard:
         return self.actions[ActionAddDesktopCard.IID] # type: ignore[no-any-return]
 
     # 删除桌面卡片
-    def action_delete_desktop_card_(self) -> ActionDeleteDesktopCard:
+    def action_delete_desktop_card(self) -> ActionDeleteDesktopCard:
         return self.actions[ActionDeleteDesktopCard.IID] # type: ignore[no-any-return]
 
     # 更新桌面卡片
-    def action_update_desktop_card_(self) -> ActionUpdateDesktopCard:
+    def action_update_desktop_card(self) -> ActionUpdateDesktopCard:
         return self.actions[ActionUpdateDesktopCard.IID] # type: ignore[no-any-return]
 
     # 查询桌面卡片
-    def action_get_desktop_card_(self) -> ActionGetDesktopCard:
+    def action_get_desktop_card(self) -> ActionGetDesktopCard:
         return self.actions[ActionGetDesktopCard.IID] # type: ignore[no-any-return]
 
 

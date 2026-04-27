@@ -41,47 +41,47 @@ class ServiceDeviceInformation(ServiceController):
 
 
     # 固件版本
-    def property_firmware_revision_(self) -> PropertyFirmwareRevision:
+    def property_firmware_revision(self) -> PropertyFirmwareRevision:
         return self.properties[PropertyFirmwareRevision.IID] # type: ignore[no-any-return]
 
     # 厂商
-    def property_manufacturer_(self) -> PropertyManufacturer:
+    def property_manufacturer(self) -> PropertyManufacturer:
         return self.properties[PropertyManufacturer.IID] # type: ignore[no-any-return]
 
     # 硬件版本
-    def property_hardware_revision_(self) -> PropertyHardwareRevision:
+    def property_hardware_revision(self) -> PropertyHardwareRevision:
         return self.properties[PropertyHardwareRevision.IID] # type: ignore[no-any-return]
 
     # 子网掩码
-    def property_ipv4_subnet_mask_(self) -> PropertyIpv4SubnetMask:
+    def property_ipv4_subnet_mask(self) -> PropertyIpv4SubnetMask:
         return self.properties[PropertyIpv4SubnetMask.IID] # type: ignore[no-any-return]
 
     # 序列号
-    def property_serial_number_(self) -> PropertySerialNumber:
+    def property_serial_number(self) -> PropertySerialNumber:
         return self.properties[PropertySerialNumber.IID] # type: ignore[no-any-return]
 
     # 设备本机 Mac 地址
-    def property_mac_address_(self) -> PropertyMacAddress:
+    def property_mac_address(self) -> PropertyMacAddress:
         return self.properties[PropertyMacAddress.IID] # type: ignore[no-any-return]
 
     # ipv4地址
-    def property_ip_(self) -> PropertyIp:
+    def property_ip(self) -> PropertyIp:
         return self.properties[PropertyIp.IID] # type: ignore[no-any-return]
 
     # 网关本地自动化是否支持时间配置
-    def property_support_time_configuration_for_automation_(self) -> PropertySupportTimeConfigurationForAutomation:
+    def property_support_time_configuration_for_automation(self) -> PropertySupportTimeConfigurationForAutomation:
         return self.properties[PropertySupportTimeConfigurationForAutomation.IID] # type: ignore[no-any-return]
 
     # 网关本地自动化是否支持嵌入场景
-    def property_support_scene_embed_for_automation_(self) -> PropertySupportSceneEmbedForAutomation:
+    def property_support_scene_embed_for_automation(self) -> PropertySupportSceneEmbedForAutomation:
         return self.properties[PropertySupportSceneEmbedForAutomation.IID] # type: ignore[no-any-return]
 
     # Wi-Fi信号强度
-    def property_rssi_(self) -> PropertyRssi:
+    def property_rssi(self) -> PropertyRssi:
         return self.properties[PropertyRssi.IID] # type: ignore[no-any-return]
 
     # 网关功能
-    def property_gateway_(self) -> PropertyGateway:
+    def property_gateway(self) -> PropertyGateway:
         return self.properties[PropertyGateway.IID] # type: ignore[no-any-return]
 
 

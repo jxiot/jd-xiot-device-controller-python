@@ -81,128 +81,128 @@ class ServiceRuleManagement(ServiceController):
         self.events[EventRuleExcutedResult.IID] = EventRuleExcutedResult()
 
     # 场景名称
-    def property_rule_name_(self) -> PropertyRuleName:
+    def property_rule_name(self) -> PropertyRuleName:
         return self.properties[PropertyRuleName.IID] # type: ignore[no-any-return]
 
     # 场景id
-    def property_rule_id_(self) -> PropertyRuleId:
+    def property_rule_id(self) -> PropertyRuleId:
         return self.properties[PropertyRuleId.IID] # type: ignore[no-any-return]
 
     # 场景使能
-    def property_rule_enable_(self) -> PropertyRuleEnable:
+    def property_rule_enable(self) -> PropertyRuleEnable:
         return self.properties[PropertyRuleEnable.IID] # type: ignore[no-any-return]
 
     # 场景内容
-    def property_rule_content_(self) -> PropertyRuleContent:
+    def property_rule_content(self) -> PropertyRuleContent:
         return self.properties[PropertyRuleContent.IID] # type: ignore[no-any-return]
 
     # 场景内容格式
-    def property_content_formatter_(self) -> PropertyContentFormatter:
+    def property_content_formatter(self) -> PropertyContentFormatter:
         return self.properties[PropertyContentFormatter.IID] # type: ignore[no-any-return]
 
     # 规则信息
-    def property_rule_info_c_(self) -> PropertyRuleInfoC:
+    def property_rule_info_c(self) -> PropertyRuleInfoC:
         return self.properties[PropertyRuleInfoC.IID] # type: ignore[no-any-return]
 
     # 房间id
-    def property_roomid_(self) -> PropertyRoomid:
+    def property_roomid(self) -> PropertyRoomid:
         return self.properties[PropertyRoomid.IID] # type: ignore[no-any-return]
 
     # 时间戳
-    def property_timestamp_(self) -> PropertyTimestamp:
+    def property_timestamp(self) -> PropertyTimestamp:
         return self.properties[PropertyTimestamp.IID] # type: ignore[no-any-return]
 
     # 操作类型
-    def property_operation_type_(self) -> PropertyOperationType:
+    def property_operation_type(self) -> PropertyOperationType:
         return self.properties[PropertyOperationType.IID] # type: ignore[no-any-return]
 
     # 操作id，根据operation-type决定，invoke-aciton：aid，invoke-rule：null，sleep：null,set-property:pid
-    def property_operation_id_(self) -> PropertyOperationId:
+    def property_operation_id(self) -> PropertyOperationId:
         return self.properties[PropertyOperationId.IID] # type: ignore[no-any-return]
 
     # 操作值
-    def property_operation_value_(self) -> PropertyOperationValue:
+    def property_operation_value(self) -> PropertyOperationValue:
         return self.properties[PropertyOperationValue.IID] # type: ignore[no-any-return]
 
     # 操作结果
-    def property_operation_result_(self) -> PropertyOperationResult:
+    def property_operation_result(self) -> PropertyOperationResult:
         return self.properties[PropertyOperationResult.IID] # type: ignore[no-any-return]
 
     # 设备状态
-    def property_status_(self) -> PropertyStatus:
+    def property_status(self) -> PropertyStatus:
         return self.properties[PropertyStatus.IID] # type: ignore[no-any-return]
 
     # 描述
-    def property_r_description_(self) -> PropertyRDescription:
+    def property_r_description(self) -> PropertyRDescription:
         return self.properties[PropertyRDescription.IID] # type: ignore[no-any-return]
 
     # 进度
-    def property_progress_(self) -> PropertyProgress:
+    def property_progress(self) -> PropertyProgress:
         return self.properties[PropertyProgress.IID] # type: ignore[no-any-return]
 
     # iconId
-    def property_iconid_(self) -> PropertyIconid:
+    def property_iconid(self) -> PropertyIconid:
         return self.properties[PropertyIconid.IID] # type: ignore[no-any-return]
 
     # 执行完删除
-    def property_delete_after_execution_(self) -> PropertyDeleteAfterExecution:
+    def property_delete_after_execution(self) -> PropertyDeleteAfterExecution:
         return self.properties[PropertyDeleteAfterExecution.IID] # type: ignore[no-any-return]
 
 
     # 添加场景
-    def action_add_rule_(self) -> ActionAddRule:
+    def action_add_rule(self) -> ActionAddRule:
         return self.actions[ActionAddRule.IID] # type: ignore[no-any-return]
 
     # 修改场景
-    def action_edit_rule_(self) -> ActionEditRule:
+    def action_edit_rule(self) -> ActionEditRule:
         return self.actions[ActionEditRule.IID] # type: ignore[no-any-return]
 
     # 使能场景
-    def action_enable_rule_(self) -> ActionEnableRule:
+    def action_enable_rule(self) -> ActionEnableRule:
         return self.actions[ActionEnableRule.IID] # type: ignore[no-any-return]
 
     # 执行场景
-    def action_trigger_rule_(self) -> ActionTriggerRule:
+    def action_trigger_rule(self) -> ActionTriggerRule:
         return self.actions[ActionTriggerRule.IID] # type: ignore[no-any-return]
 
     # 删除场景
-    def action_remove_rule_(self) -> ActionRemoveRule:
+    def action_remove_rule(self) -> ActionRemoveRule:
         return self.actions[ActionRemoveRule.IID] # type: ignore[no-any-return]
 
     # 查询场景
-    def action_get_rules6_(self) -> ActionGetRules6:
+    def action_get_rules6(self) -> ActionGetRules6:
         return self.actions[ActionGetRules6.IID] # type: ignore[no-any-return]
 
     # 查询场景列表
-    def action_get_rules7_(self) -> ActionGetRules7:
+    def action_get_rules7(self) -> ActionGetRules7:
         return self.actions[ActionGetRules7.IID] # type: ignore[no-any-return]
 
 
     # 场景删除
-    def event_rule_removed_(self) -> EventRuleRemoved:
+    def event_rule_removed(self) -> EventRuleRemoved:
         return self.events[EventRuleRemoved.IID] # type: ignore[no-any-return]
 
     # 场景创建
-    def event_rule_added_(self) -> EventRuleAdded:
+    def event_rule_added(self) -> EventRuleAdded:
         return self.events[EventRuleAdded.IID] # type: ignore[no-any-return]
 
     # 场景更新
-    def event_rule_updated_(self) -> EventRuleUpdated:
+    def event_rule_updated(self) -> EventRuleUpdated:
         return self.events[EventRuleUpdated.IID] # type: ignore[no-any-return]
 
     # 场景使能
-    def event_rule_enabled_(self) -> EventRuleEnabled:
+    def event_rule_enabled(self) -> EventRuleEnabled:
         return self.events[EventRuleEnabled.IID] # type: ignore[no-any-return]
 
     # 场景执行开始
-    def event_rule_started_(self) -> EventRuleStarted:
+    def event_rule_started(self) -> EventRuleStarted:
         return self.events[EventRuleStarted.IID] # type: ignore[no-any-return]
 
     # 场景执行中
-    def event_rule_running_(self) -> EventRuleRunning:
+    def event_rule_running(self) -> EventRuleRunning:
         return self.events[EventRuleRunning.IID] # type: ignore[no-any-return]
 
     # 场景执行结果
-    def event_rule_excuted_result_(self) -> EventRuleExcutedResult:
+    def event_rule_excuted_result(self) -> EventRuleExcutedResult:
         return self.events[EventRuleExcutedResult.IID] # type: ignore[no-any-return]
 

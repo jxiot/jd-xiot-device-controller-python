@@ -27,22 +27,22 @@ class DeviceAd828a(DeviceController):
         self.services[ServiceToilet.IID] = ServiceToilet()
 
     # 设备信息
-    def service_device_information_(self) -> ServiceDeviceInformation:
+    def service_device_information(self) -> ServiceDeviceInformation:
         return self.services[ServiceDeviceInformation.IID] # type: ignore[no-any-return]
 
     # mcu信息
-    def service_mcu_information_(self) -> ServiceMcuInformation:
+    def service_mcu_information(self) -> ServiceMcuInformation:
         return self.services[ServiceMcuInformation.IID] # type: ignore[no-any-return]
 
     # 无线网络连接
-    def service_wifi_connectivity_(self) -> ServiceWifiConnectivity:
+    def service_wifi_connectivity(self) -> ServiceWifiConnectivity:
         return self.services[ServiceWifiConnectivity.IID] # type: ignore[no-any-return]
 
     # ota管理服务
-    def service_ota_management_(self) -> ServiceOtaManagement:
+    def service_ota_management(self) -> ServiceOtaManagement:
         return self.services[ServiceOtaManagement.IID] # type: ignore[no-any-return]
 
     # 马桶
-    def service_toilet_(self) -> ServiceToilet:
+    def service_toilet(self) -> ServiceToilet:
         return self.services[ServiceToilet.IID] # type: ignore[no-any-return]
 

@@ -28,20 +28,20 @@ class ServiceSystemSetup(ServiceController):
 
 
     # 静音
-    def property_mute_(self) -> PropertyMute:
+    def property_mute(self) -> PropertyMute:
         return self.properties[PropertyMute.IID] # type: ignore[no-any-return]
 
     # 语音助手使能
-    def property_voice_assistant_enabled_(self) -> PropertyVoiceAssistantEnabled:
+    def property_voice_assistant_enabled(self) -> PropertyVoiceAssistantEnabled:
         return self.properties[PropertyVoiceAssistantEnabled.IID] # type: ignore[no-any-return]
 
 
     # 重启系统
-    def action_reboot_system_(self) -> ActionRebootSystem:
+    def action_reboot_system(self) -> ActionRebootSystem:
         return self.actions[ActionRebootSystem.IID] # type: ignore[no-any-return]
 
     # 登出
-    def action_logout_(self) -> ActionLogout:
+    def action_logout(self) -> ActionLogout:
         return self.actions[ActionLogout.IID] # type: ignore[no-any-return]
 
 

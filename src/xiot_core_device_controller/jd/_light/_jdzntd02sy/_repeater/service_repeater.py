@@ -21,7 +21,7 @@ class ServiceRepeater(ServiceController):
 
 
     # 开关
-    def property_on_(self) -> PropertyOn:
+    def property_on(self) -> PropertyOn:
         return self.properties[PropertyOn.IID] # type: ignore[no-any-return]
 
 

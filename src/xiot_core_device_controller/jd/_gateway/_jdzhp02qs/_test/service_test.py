@@ -50,64 +50,64 @@ class ServiceTest(ServiceController):
 
 
     # 红色
-    def property_red_(self) -> PropertyRed:
+    def property_red(self) -> PropertyRed:
         return self.properties[PropertyRed.IID] # type: ignore[no-any-return]
 
     # 绿色
-    def property_green_(self) -> PropertyGreen:
+    def property_green(self) -> PropertyGreen:
         return self.properties[PropertyGreen.IID] # type: ignore[no-any-return]
 
     # 蓝色
-    def property_blue_(self) -> PropertyBlue:
+    def property_blue(self) -> PropertyBlue:
         return self.properties[PropertyBlue.IID] # type: ignore[no-any-return]
 
     # 颜色
-    def property_color4_(self) -> PropertyColor4:
+    def property_color4(self) -> PropertyColor4:
         return self.properties[PropertyColor4.IID] # type: ignore[no-any-return]
 
     # 亮度
-    def property_brightness_(self) -> PropertyBrightness:
+    def property_brightness(self) -> PropertyBrightness:
         return self.properties[PropertyBrightness.IID] # type: ignore[no-any-return]
 
     # 色度
-    def property_hue_(self) -> PropertyHue:
+    def property_hue(self) -> PropertyHue:
         return self.properties[PropertyHue.IID] # type: ignore[no-any-return]
 
     # 饱和度
-    def property_saturation_(self) -> PropertySaturation:
+    def property_saturation(self) -> PropertySaturation:
         return self.properties[PropertySaturation.IID] # type: ignore[no-any-return]
 
     # 色温
-    def property_color_temperature_(self) -> PropertyColorTemperature:
+    def property_color_temperature(self) -> PropertyColorTemperature:
         return self.properties[PropertyColorTemperature.IID] # type: ignore[no-any-return]
 
     # 颜色
-    def property_color9_(self) -> PropertyColor9:
+    def property_color9(self) -> PropertyColor9:
         return self.properties[PropertyColor9.IID] # type: ignore[no-any-return]
 
     # 设置
-    def property_settings_(self) -> PropertySettings:
+    def property_settings(self) -> PropertySettings:
         return self.properties[PropertySettings.IID] # type: ignore[no-any-return]
 
 
     # 测试方法1（只有参数）
-    def action_test1_(self) -> ActionTest1:
+    def action_test1(self) -> ActionTest1:
         return self.actions[ActionTest1.IID] # type: ignore[no-any-return]
 
     # 测试方法2（有参数、有结果）
-    def action_test2_(self) -> ActionTest2:
+    def action_test2(self) -> ActionTest2:
         return self.actions[ActionTest2.IID] # type: ignore[no-any-return]
 
     # 测试方法3（组合属性）
-    def action_test3_(self) -> ActionTest3:
+    def action_test3(self) -> ActionTest3:
         return self.actions[ActionTest3.IID] # type: ignore[no-any-return]
 
     # 测试方法4（组合属性）
-    def action_test4_(self) -> ActionTest4:
+    def action_test4(self) -> ActionTest4:
         return self.actions[ActionTest4.IID] # type: ignore[no-any-return]
 
     # 测试方法5（嵌套组合属性）
-    def action_test5_(self) -> ActionTest5:
+    def action_test5(self) -> ActionTest5:
         return self.actions[ActionTest5.IID] # type: ignore[no-any-return]
 
 

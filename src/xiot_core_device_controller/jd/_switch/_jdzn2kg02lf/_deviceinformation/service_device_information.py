@@ -39,44 +39,44 @@ class ServiceDeviceInformation(ServiceController):
 
 
     # 固件版本
-    def property_firmware_revision_(self) -> PropertyFirmwareRevision:
+    def property_firmware_revision(self) -> PropertyFirmwareRevision:
         return self.properties[PropertyFirmwareRevision.IID] # type: ignore[no-any-return]
 
     # 厂商
-    def property_manufacturer_(self) -> PropertyManufacturer:
+    def property_manufacturer(self) -> PropertyManufacturer:
         return self.properties[PropertyManufacturer.IID] # type: ignore[no-any-return]
 
     # 硬件版本
-    def property_hardware_revision_(self) -> PropertyHardwareRevision:
+    def property_hardware_revision(self) -> PropertyHardwareRevision:
         return self.properties[PropertyHardwareRevision.IID] # type: ignore[no-any-return]
 
     # 物模型版本
-    def property_spec_version_(self) -> PropertySpecVersion:
+    def property_spec_version(self) -> PropertySpecVersion:
         return self.properties[PropertySpecVersion.IID] # type: ignore[no-any-return]
 
     # 设备定位时间
-    def property_identify_time_(self) -> PropertyIdentifyTime:
+    def property_identify_time(self) -> PropertyIdentifyTime:
         return self.properties[PropertyIdentifyTime.IID] # type: ignore[no-any-return]
 
 
     # 设备定位
-    def action_identify_(self) -> ActionIdentify:
+    def action_identify(self) -> ActionIdentify:
         return self.actions[ActionIdentify.IID] # type: ignore[no-any-return]
 
     # 恢复出厂设置
-    def action_reset_(self) -> ActionReset:
+    def action_reset(self) -> ActionReset:
         return self.actions[ActionReset.IID] # type: ignore[no-any-return]
 
     # 删除网络信息
-    def action_erase_network_(self) -> ActionEraseNetwork:
+    def action_erase_network(self) -> ActionEraseNetwork:
         return self.actions[ActionEraseNetwork.IID] # type: ignore[no-any-return]
 
     # 删除爽连
-    def action_delete_easylink_(self) -> ActionDeleteEasylink:
+    def action_delete_easylink(self) -> ActionDeleteEasylink:
         return self.actions[ActionDeleteEasylink.IID] # type: ignore[no-any-return]
 
     # 打开爽连
-    def action_start_easylink_(self) -> ActionStartEasylink:
+    def action_start_easylink(self) -> ActionStartEasylink:
         return self.actions[ActionStartEasylink.IID] # type: ignore[no-any-return]
 
 

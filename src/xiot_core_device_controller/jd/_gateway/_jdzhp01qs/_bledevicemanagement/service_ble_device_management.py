@@ -53,72 +53,72 @@ class ServiceBleDeviceManagement(ServiceController):
         self.events[EventDeviceAdded.IID] = EventDeviceAdded()
 
     # 蓝牙Mac
-    def property_ble_mac_(self) -> PropertyBleMac:
+    def property_ble_mac(self) -> PropertyBleMac:
         return self.properties[PropertyBleMac.IID] # type: ignore[no-any-return]
 
     # 超时时间
-    def property_time_out_(self) -> PropertyTimeOut:
+    def property_time_out(self) -> PropertyTimeOut:
         return self.properties[PropertyTimeOut.IID] # type: ignore[no-any-return]
 
     # 设备did
-    def property_did_(self) -> PropertyDid:
+    def property_did(self) -> PropertyDid:
         return self.properties[PropertyDid.IID] # type: ignore[no-any-return]
 
     # 设备类型
-    def property_device_type_(self) -> PropertyDeviceType:
+    def property_device_type(self) -> PropertyDeviceType:
         return self.properties[PropertyDeviceType.IID] # type: ignore[no-any-return]
 
     # 蓝牙信号强度
-    def property_rssi_(self) -> PropertyRssi:
+    def property_rssi(self) -> PropertyRssi:
         return self.properties[PropertyRssi.IID] # type: ignore[no-any-return]
 
     # 设备信息
-    def property_device_info_c_(self) -> PropertyDeviceInfoC:
+    def property_device_info_c(self) -> PropertyDeviceInfoC:
         return self.properties[PropertyDeviceInfoC.IID] # type: ignore[no-any-return]
 
     # 设备rssi
-    def property_device_rssi_c_(self) -> PropertyDeviceRssiC:
+    def property_device_rssi_c(self) -> PropertyDeviceRssiC:
         return self.properties[PropertyDeviceRssiC.IID] # type: ignore[no-any-return]
 
     # 状态码
-    def property_status_code_(self) -> PropertyStatusCode:
+    def property_status_code(self) -> PropertyStatusCode:
         return self.properties[PropertyStatusCode.IID] # type: ignore[no-any-return]
 
 
     # 开启扫描设备
-    def action_start_scan_device_(self) -> ActionStartScanDevice:
+    def action_start_scan_device(self) -> ActionStartScanDevice:
         return self.actions[ActionStartScanDevice.IID] # type: ignore[no-any-return]
 
     # 停止扫描设备
-    def action_stop_scan_device_(self) -> ActionStopScanDevice:
+    def action_stop_scan_device(self) -> ActionStopScanDevice:
         return self.actions[ActionStopScanDevice.IID] # type: ignore[no-any-return]
 
     # 读取扫描结果
-    def action_get_scan_result_(self) -> ActionGetScanResult:
+    def action_get_scan_result(self) -> ActionGetScanResult:
         return self.actions[ActionGetScanResult.IID] # type: ignore[no-any-return]
 
     # 添加设备
-    def action_add_device_(self) -> ActionAddDevice:
+    def action_add_device(self) -> ActionAddDevice:
         return self.actions[ActionAddDevice.IID] # type: ignore[no-any-return]
 
     # 删除设备
-    def action_remove_device_(self) -> ActionRemoveDevice:
+    def action_remove_device(self) -> ActionRemoveDevice:
         return self.actions[ActionRemoveDevice.IID] # type: ignore[no-any-return]
 
     # 读取子设备rssi
-    def action_get_device_rssi_(self) -> ActionGetDeviceRssi:
+    def action_get_device_rssi(self) -> ActionGetDeviceRssi:
         return self.actions[ActionGetDeviceRssi.IID] # type: ignore[no-any-return]
 
     # 批量添加设备
-    def action_add_devices_(self) -> ActionAddDevices:
+    def action_add_devices(self) -> ActionAddDevices:
         return self.actions[ActionAddDevices.IID] # type: ignore[no-any-return]
 
 
     # 设备删除
-    def event_device_removed_(self) -> EventDeviceRemoved:
+    def event_device_removed(self) -> EventDeviceRemoved:
         return self.events[EventDeviceRemoved.IID] # type: ignore[no-any-return]
 
     # 设备添加
-    def event_device_added_(self) -> EventDeviceAdded:
+    def event_device_added(self) -> EventDeviceAdded:
         return self.events[EventDeviceAdded.IID] # type: ignore[no-any-return]
 

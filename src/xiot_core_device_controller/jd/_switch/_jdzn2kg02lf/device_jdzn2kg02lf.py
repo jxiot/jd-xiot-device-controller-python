@@ -39,46 +39,46 @@ class DeviceJdzn2kg02lf(DeviceController):
         self.services[ServiceRemoteControl9.IID] = ServiceRemoteControl9()
 
     # 模组信息
-    def service_module_information_(self) -> ServiceModuleInformation:
+    def service_module_information(self) -> ServiceModuleInformation:
         return self.services[ServiceModuleInformation.IID] # type: ignore[no-any-return]
 
     # 设备信息
-    def service_device_information_(self) -> ServiceDeviceInformation:
+    def service_device_information(self) -> ServiceDeviceInformation:
         return self.services[ServiceDeviceInformation.IID] # type: ignore[no-any-return]
 
     # 心跳
-    def service_heartbeat_(self) -> ServiceHeartbeat:
+    def service_heartbeat(self) -> ServiceHeartbeat:
         return self.services[ServiceHeartbeat.IID] # type: ignore[no-any-return]
 
     # 中继
-    def service_repeater_(self) -> ServiceRepeater:
+    def service_repeater(self) -> ServiceRepeater:
         return self.services[ServiceRepeater.IID] # type: ignore[no-any-return]
 
     # 指示灯
-    def service_indicator_light_(self) -> ServiceIndicatorLight:
+    def service_indicator_light(self) -> ServiceIndicatorLight:
         return self.services[ServiceIndicatorLight.IID] # type: ignore[no-any-return]
 
     # 本地自动化设置
-    def service_interaction_(self) -> ServiceInteraction:
+    def service_interaction(self) -> ServiceInteraction:
         return self.services[ServiceInteraction.IID] # type: ignore[no-any-return]
 
     # 左开关
-    def service_switch6_(self) -> ServiceSwitch6:
+    def service_switch6(self) -> ServiceSwitch6:
         return self.services[ServiceSwitch6.IID] # type: ignore[no-any-return]
 
     # 右开关
-    def service_switch7_(self) -> ServiceSwitch7:
+    def service_switch7(self) -> ServiceSwitch7:
         return self.services[ServiceSwitch7.IID] # type: ignore[no-any-return]
 
     # 多路开关控制
-    def service_multi_switch_control_(self) -> ServiceMultiSwitchControl:
+    def service_multi_switch_control(self) -> ServiceMultiSwitchControl:
         return self.services[ServiceMultiSwitchControl.IID] # type: ignore[no-any-return]
 
     # 左键
-    def service_remote_control8_(self) -> ServiceRemoteControl8:
+    def service_remote_control8(self) -> ServiceRemoteControl8:
         return self.services[ServiceRemoteControl8.IID] # type: ignore[no-any-return]
 
     # 右键
-    def service_remote_control9_(self) -> ServiceRemoteControl9:
+    def service_remote_control9(self) -> ServiceRemoteControl9:
         return self.services[ServiceRemoteControl9.IID] # type: ignore[no-any-return]
 

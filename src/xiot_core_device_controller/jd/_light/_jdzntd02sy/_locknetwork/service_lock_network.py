@@ -21,7 +21,7 @@ class ServiceLockNetwork(ServiceController):
 
 
     # 锁定时长
-    def property_lock_time_(self) -> PropertyLockTime:
+    def property_lock_time(self) -> PropertyLockTime:
         return self.properties[PropertyLockTime.IID] # type: ignore[no-any-return]
 
 

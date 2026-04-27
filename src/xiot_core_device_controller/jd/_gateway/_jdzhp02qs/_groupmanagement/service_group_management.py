@@ -39,44 +39,44 @@ class ServiceGroupManagement(ServiceController):
         self.events[EventDeviceJoinedGroup.IID] = EventDeviceJoinedGroup()
 
     # 组did
-    def property_group_did_(self) -> PropertyGroupDid:
+    def property_group_did(self) -> PropertyGroupDid:
         return self.properties[PropertyGroupDid.IID] # type: ignore[no-any-return]
 
     # 设备did
-    def property_did_(self) -> PropertyDid:
+    def property_did(self) -> PropertyDid:
         return self.properties[PropertyDid.IID] # type: ignore[no-any-return]
 
 
     # 创建组
-    def action_create_groups_(self) -> ActionCreateGroups:
+    def action_create_groups(self) -> ActionCreateGroups:
         return self.actions[ActionCreateGroups.IID] # type: ignore[no-any-return]
 
     # 删除组
-    def action_delete_groups_(self) -> ActionDeleteGroups:
+    def action_delete_groups(self) -> ActionDeleteGroups:
         return self.actions[ActionDeleteGroups.IID] # type: ignore[no-any-return]
 
     # 获取组信息
-    def action_get_group_info_(self) -> ActionGetGroupInfo:
+    def action_get_group_info(self) -> ActionGetGroupInfo:
         return self.actions[ActionGetGroupInfo.IID] # type: ignore[no-any-return]
 
     # 将设备添加到群组
-    def action_add_devices_to_group_(self) -> ActionAddDevicesToGroup:
+    def action_add_devices_to_group(self) -> ActionAddDevicesToGroup:
         return self.actions[ActionAddDevicesToGroup.IID] # type: ignore[no-any-return]
 
     # 从组中移除设备
-    def action_remove_devices_from_group_(self) -> ActionRemoveDevicesFromGroup:
+    def action_remove_devices_from_group(self) -> ActionRemoveDevicesFromGroup:
         return self.actions[ActionRemoveDevicesFromGroup.IID] # type: ignore[no-any-return]
 
     # 获取组列表
-    def action_get_groups_list_(self) -> ActionGetGroupsList:
+    def action_get_groups_list(self) -> ActionGetGroupsList:
         return self.actions[ActionGetGroupsList.IID] # type: ignore[no-any-return]
 
     # 更新组内设备
-    def action_update_group_(self) -> ActionUpdateGroup:
+    def action_update_group(self) -> ActionUpdateGroup:
         return self.actions[ActionUpdateGroup.IID] # type: ignore[no-any-return]
 
 
     # 设备加入了组
-    def event_device_joined_group_(self) -> EventDeviceJoinedGroup:
+    def event_device_joined_group(self) -> EventDeviceJoinedGroup:
         return self.events[EventDeviceJoinedGroup.IID] # type: ignore[no-any-return]
 

@@ -23,12 +23,12 @@ class ServiceModuleInformation(ServiceController):
         self.events[EventLeakFault.IID] = EventLeakFault()
 
     # 通信方式
-    def property_protocol_(self) -> PropertyProtocol:
+    def property_protocol(self) -> PropertyProtocol:
         return self.properties[PropertyProtocol.IID] # type: ignore[no-any-return]
 
 
 
     # 漏水故障
-    def event_leak_fault_(self) -> EventLeakFault:
+    def event_leak_fault(self) -> EventLeakFault:
         return self.events[EventLeakFault.IID] # type: ignore[no-any-return]
 

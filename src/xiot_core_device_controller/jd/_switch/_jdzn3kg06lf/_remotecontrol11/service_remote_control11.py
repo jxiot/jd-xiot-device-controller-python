@@ -25,16 +25,16 @@ class ServiceRemoteControl11(ServiceController):
         self.events[EventDoubleClick.IID] = EventDoubleClick()
 
     # 名称
-    def property_name_(self) -> PropertyName:
+    def property_name(self) -> PropertyName:
         return self.properties[PropertyName.IID] # type: ignore[no-any-return]
 
 
 
     # 单击
-    def event_single_click_(self) -> EventSingleClick:
+    def event_single_click(self) -> EventSingleClick:
         return self.events[EventSingleClick.IID] # type: ignore[no-any-return]
 
     # 双击
-    def event_double_click_(self) -> EventDoubleClick:
+    def event_double_click(self) -> EventDoubleClick:
         return self.events[EventDoubleClick.IID] # type: ignore[no-any-return]
 

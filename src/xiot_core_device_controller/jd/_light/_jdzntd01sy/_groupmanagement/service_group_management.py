@@ -31,28 +31,28 @@ class ServiceGroupManagement(ServiceController):
         self.events[EventDeviceJoinedGroup.IID] = EventDeviceJoinedGroup()
 
     # 组短地址
-    def property_group_addr_(self) -> PropertyGroupAddr:
+    def property_group_addr(self) -> PropertyGroupAddr:
         return self.properties[PropertyGroupAddr.IID] # type: ignore[no-any-return]
 
     # 回复码
-    def property_code_(self) -> PropertyCode:
+    def property_code(self) -> PropertyCode:
         return self.properties[PropertyCode.IID] # type: ignore[no-any-return]
 
 
     # 将设备添加到群组
-    def action_add_devices_to_group_(self) -> ActionAddDevicesToGroup:
+    def action_add_devices_to_group(self) -> ActionAddDevicesToGroup:
         return self.actions[ActionAddDevicesToGroup.IID] # type: ignore[no-any-return]
 
     # 从组中移除设备
-    def action_remove_devices_from_group_(self) -> ActionRemoveDevicesFromGroup:
+    def action_remove_devices_from_group(self) -> ActionRemoveDevicesFromGroup:
         return self.actions[ActionRemoveDevicesFromGroup.IID] # type: ignore[no-any-return]
 
     # 获取组信息
-    def action_get_groups_(self) -> ActionGetGroups:
+    def action_get_groups(self) -> ActionGetGroups:
         return self.actions[ActionGetGroups.IID] # type: ignore[no-any-return]
 
 
     # 设备加入了组
-    def event_device_joined_group_(self) -> EventDeviceJoinedGroup:
+    def event_device_joined_group(self) -> EventDeviceJoinedGroup:
         return self.events[EventDeviceJoinedGroup.IID] # type: ignore[no-any-return]
 

@@ -37,40 +37,40 @@ class ServiceToilet(ServiceController):
 
 
     # 座温开关
-    def property_on1_(self) -> PropertyOn1:
+    def property_on1(self) -> PropertyOn1:
         return self.properties[PropertyOn1.IID] # type: ignore[no-any-return]
 
     # 座温档位
-    def property_seat_temperature_gear_(self) -> PropertySeatTemperatureGear:
+    def property_seat_temperature_gear(self) -> PropertySeatTemperatureGear:
         return self.properties[PropertySeatTemperatureGear.IID] # type: ignore[no-any-return]
 
     # 离座自动冲水
-    def property_on3_(self) -> PropertyOn3:
+    def property_on3(self) -> PropertyOn3:
         return self.properties[PropertyOn3.IID] # type: ignore[no-any-return]
 
     # 离座智感冲水
-    def property_on4_(self) -> PropertyOn4:
+    def property_on4(self) -> PropertyOn4:
         return self.properties[PropertyOn4.IID] # type: ignore[no-any-return]
 
     # 自动润壁开关
-    def property_on5_(self) -> PropertyOn5:
+    def property_on5(self) -> PropertyOn5:
         return self.properties[PropertyOn5.IID] # type: ignore[no-any-return]
 
     # 夜灯开关
-    def property_on6_(self) -> PropertyOn6:
+    def property_on6(self) -> PropertyOn6:
         return self.properties[PropertyOn6.IID] # type: ignore[no-any-return]
 
     # 脚感开关
-    def property_on8_(self) -> PropertyOn8:
+    def property_on8(self) -> PropertyOn8:
         return self.properties[PropertyOn8.IID] # type: ignore[no-any-return]
 
 
     # 大冲
-    def action_full_flush_(self) -> ActionFullFlush:
+    def action_full_flush(self) -> ActionFullFlush:
         return self.actions[ActionFullFlush.IID] # type: ignore[no-any-return]
 
     # 小冲
-    def action_partial_flush_(self) -> ActionPartialFlush:
+    def action_partial_flush(self) -> ActionPartialFlush:
         return self.actions[ActionPartialFlush.IID] # type: ignore[no-any-return]
 
 

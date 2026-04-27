@@ -28,19 +28,19 @@ class ServiceMcuInformation(ServiceController):
 
 
     # mcu固件版本
-    def property_firmware_revision_(self) -> PropertyFirmwareRevision:
+    def property_firmware_revision(self) -> PropertyFirmwareRevision:
         return self.properties[PropertyFirmwareRevision.IID] # type: ignore[no-any-return]
 
     # mcu硬件版本
-    def property_hardware_revision_(self) -> PropertyHardwareRevision:
+    def property_hardware_revision(self) -> PropertyHardwareRevision:
         return self.properties[PropertyHardwareRevision.IID] # type: ignore[no-any-return]
 
     # 厂商
-    def property_manufacturer_(self) -> PropertyManufacturer:
+    def property_manufacturer(self) -> PropertyManufacturer:
         return self.properties[PropertyManufacturer.IID] # type: ignore[no-any-return]
 
     # 固件名称
-    def property_name_(self) -> PropertyName:
+    def property_name(self) -> PropertyName:
         return self.properties[PropertyName.IID] # type: ignore[no-any-return]
 
 

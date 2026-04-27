@@ -23,11 +23,11 @@ class ServiceInteraction(ServiceController):
 
 
     # 设备支持的微型自动化数量
-    def property_support_interaction_(self) -> PropertySupportInteraction:
+    def property_support_interaction(self) -> PropertySupportInteraction:
         return self.properties[PropertySupportInteraction.IID] # type: ignore[no-any-return]
 
     # 设备当下的微型自动化数量
-    def property_current_interaction_(self) -> PropertyCurrentInteraction:
+    def property_current_interaction(self) -> PropertyCurrentInteraction:
         return self.properties[PropertyCurrentInteraction.IID] # type: ignore[no-any-return]
 
 

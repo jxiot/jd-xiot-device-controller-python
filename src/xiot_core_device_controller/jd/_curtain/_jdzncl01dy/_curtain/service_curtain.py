@@ -47,60 +47,60 @@ class ServiceCurtain(ServiceController):
         self.events[EventCurtainClosed.IID] = EventCurtainClosed()
 
     # 电机控制
-    def property_motor_control_(self) -> PropertyMotorControl:
+    def property_motor_control(self) -> PropertyMotorControl:
         return self.properties[PropertyMotorControl.IID] # type: ignore[no-any-return]
 
     # 当前位置
-    def property_current_position_(self) -> PropertyCurrentPosition:
+    def property_current_position(self) -> PropertyCurrentPosition:
         return self.properties[PropertyCurrentPosition.IID] # type: ignore[no-any-return]
 
     # 目标位置
-    def property_target_position_(self) -> PropertyTargetPosition:
+    def property_target_position(self) -> PropertyTargetPosition:
         return self.properties[PropertyTargetPosition.IID] # type: ignore[no-any-return]
 
     # 电机反转
-    def property_motor_reverse_(self) -> PropertyMotorReverse:
+    def property_motor_reverse(self) -> PropertyMotorReverse:
         return self.properties[PropertyMotorReverse.IID] # type: ignore[no-any-return]
 
     # 是否存在行程
-    def property_whether_travel_exists_(self) -> PropertyWhetherTravelExists:
+    def property_whether_travel_exists(self) -> PropertyWhetherTravelExists:
         return self.properties[PropertyWhetherTravelExists.IID] # type: ignore[no-any-return]
 
     # 名称
-    def property_name_(self) -> PropertyName:
+    def property_name(self) -> PropertyName:
         return self.properties[PropertyName.IID] # type: ignore[no-any-return]
 
 
     # 暂停窗帘
-    def action_stop_curtain_(self) -> ActionStopCurtain:
+    def action_stop_curtain(self) -> ActionStopCurtain:
         return self.actions[ActionStopCurtain.IID] # type: ignore[no-any-return]
 
     # 打开窗帘
-    def action_open_curtain_(self) -> ActionOpenCurtain:
+    def action_open_curtain(self) -> ActionOpenCurtain:
         return self.actions[ActionOpenCurtain.IID] # type: ignore[no-any-return]
 
     # 关闭窗帘
-    def action_close_curtain_(self) -> ActionCloseCurtain:
+    def action_close_curtain(self) -> ActionCloseCurtain:
         return self.actions[ActionCloseCurtain.IID] # type: ignore[no-any-return]
 
     # 行程校准
-    def action_stroke_calibration_(self) -> ActionStrokeCalibration:
+    def action_stroke_calibration(self) -> ActionStrokeCalibration:
         return self.actions[ActionStrokeCalibration.IID] # type: ignore[no-any-return]
 
     # 电机反转
-    def action_motor_reverse_(self) -> ActionMotorReverse:
+    def action_motor_reverse(self) -> ActionMotorReverse:
         return self.actions[ActionMotorReverse.IID] # type: ignore[no-any-return]
 
 
     # 窗帘暂停
-    def event_curtain_stopped_(self) -> EventCurtainStopped:
+    def event_curtain_stopped(self) -> EventCurtainStopped:
         return self.events[EventCurtainStopped.IID] # type: ignore[no-any-return]
 
     # 窗帘打开
-    def event_curtain_opened_(self) -> EventCurtainOpened:
+    def event_curtain_opened(self) -> EventCurtainOpened:
         return self.events[EventCurtainOpened.IID] # type: ignore[no-any-return]
 
     # 窗帘关闭
-    def event_curtain_closed_(self) -> EventCurtainClosed:
+    def event_curtain_closed(self) -> EventCurtainClosed:
         return self.events[EventCurtainClosed.IID] # type: ignore[no-any-return]
 

@@ -37,42 +37,42 @@ class DeviceJdznsd01sy(DeviceController):
         self.services[ServiceDebug.IID] = ServiceDebug()
 
     # 模组信息
-    def service_module_information_(self) -> ServiceModuleInformation:
+    def service_module_information(self) -> ServiceModuleInformation:
         return self.services[ServiceModuleInformation.IID] # type: ignore[no-any-return]
 
     # 设备信息
-    def service_device_information_(self) -> ServiceDeviceInformation:
+    def service_device_information(self) -> ServiceDeviceInformation:
         return self.services[ServiceDeviceInformation.IID] # type: ignore[no-any-return]
 
     # 心跳
-    def service_heartbeat_(self) -> ServiceHeartbeat:
+    def service_heartbeat(self) -> ServiceHeartbeat:
         return self.services[ServiceHeartbeat.IID] # type: ignore[no-any-return]
 
     # 灯
-    def service_light_(self) -> ServiceLight:
+    def service_light(self) -> ServiceLight:
         return self.services[ServiceLight.IID] # type: ignore[no-any-return]
 
     # 中继
-    def service_repeater_(self) -> ServiceRepeater:
+    def service_repeater(self) -> ServiceRepeater:
         return self.services[ServiceRepeater.IID] # type: ignore[no-any-return]
 
     # 锁定配网
-    def service_lock_network_(self) -> ServiceLockNetwork:
+    def service_lock_network(self) -> ServiceLockNetwork:
         return self.services[ServiceLockNetwork.IID] # type: ignore[no-any-return]
 
     # 组管理
-    def service_group_management_(self) -> ServiceGroupManagement:
+    def service_group_management(self) -> ServiceGroupManagement:
         return self.services[ServiceGroupManagement.IID] # type: ignore[no-any-return]
 
     # 本地自动化设置
-    def service_interaction_(self) -> ServiceInteraction:
+    def service_interaction(self) -> ServiceInteraction:
         return self.services[ServiceInteraction.IID] # type: ignore[no-any-return]
 
     # 报警服务
-    def service_alarm_service_(self) -> ServiceAlarmService:
+    def service_alarm_service(self) -> ServiceAlarmService:
         return self.services[ServiceAlarmService.IID] # type: ignore[no-any-return]
 
     # 调试
-    def service_debug_(self) -> ServiceDebug:
+    def service_debug(self) -> ServiceDebug:
         return self.services[ServiceDebug.IID] # type: ignore[no-any-return]
 

@@ -30,24 +30,24 @@ class ServiceCurtainPanel143(ServiceController):
 
 
     # 目标位置
-    def property_target_position_(self) -> PropertyTargetPosition:
+    def property_target_position(self) -> PropertyTargetPosition:
         return self.properties[PropertyTargetPosition.IID] # type: ignore[no-any-return]
 
 
     # 打开窗帘
-    def action_open_curtain_(self) -> ActionOpenCurtain:
+    def action_open_curtain(self) -> ActionOpenCurtain:
         return self.actions[ActionOpenCurtain.IID] # type: ignore[no-any-return]
 
     # 关闭窗帘
-    def action_close_curtain_(self) -> ActionCloseCurtain:
+    def action_close_curtain(self) -> ActionCloseCurtain:
         return self.actions[ActionCloseCurtain.IID] # type: ignore[no-any-return]
 
     # 暂停窗帘
-    def action_stop_curtain_(self) -> ActionStopCurtain:
+    def action_stop_curtain(self) -> ActionStopCurtain:
         return self.actions[ActionStopCurtain.IID] # type: ignore[no-any-return]
 
     # 发出爽连指令
-    def action_send_easylink_(self) -> ActionSendEasylink:
+    def action_send_easylink(self) -> ActionSendEasylink:
         return self.actions[ActionSendEasylink.IID] # type: ignore[no-any-return]
 
 

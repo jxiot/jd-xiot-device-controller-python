@@ -29,26 +29,26 @@ class DeviceD1Max150(DeviceController):
         self.services[ServiceLight.IID] = ServiceLight()
 
     # 设备信息
-    def service_device_information_(self) -> ServiceDeviceInformation:
+    def service_device_information(self) -> ServiceDeviceInformation:
         return self.services[ServiceDeviceInformation.IID] # type: ignore[no-any-return]
 
     # 扬声器
-    def service_speaker_(self) -> ServiceSpeaker:
+    def service_speaker(self) -> ServiceSpeaker:
         return self.services[ServiceSpeaker.IID] # type: ignore[no-any-return]
 
     # mcu信息
-    def service_mcu_information_(self) -> ServiceMcuInformation:
+    def service_mcu_information(self) -> ServiceMcuInformation:
         return self.services[ServiceMcuInformation.IID] # type: ignore[no-any-return]
 
     # 无线网络连接
-    def service_wifi_connectivity_(self) -> ServiceWifiConnectivity:
+    def service_wifi_connectivity(self) -> ServiceWifiConnectivity:
         return self.services[ServiceWifiConnectivity.IID] # type: ignore[no-any-return]
 
     # ota管理服务
-    def service_ota_management_(self) -> ServiceOtaManagement:
+    def service_ota_management(self) -> ServiceOtaManagement:
         return self.services[ServiceOtaManagement.IID] # type: ignore[no-any-return]
 
     # 灯
-    def service_light_(self) -> ServiceLight:
+    def service_light(self) -> ServiceLight:
         return self.services[ServiceLight.IID] # type: ignore[no-any-return]
 

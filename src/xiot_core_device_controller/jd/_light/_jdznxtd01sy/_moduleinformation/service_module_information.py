@@ -21,7 +21,7 @@ class ServiceModuleInformation(ServiceController):
 
 
     # 通信方式
-    def property_protocol_(self) -> PropertyProtocol:
+    def property_protocol(self) -> PropertyProtocol:
         return self.properties[PropertyProtocol.IID] # type: ignore[no-any-return]
 
 

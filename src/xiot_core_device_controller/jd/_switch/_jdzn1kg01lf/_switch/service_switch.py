@@ -39,44 +39,44 @@ class ServiceSwitch(ServiceController):
         self.events[EventSwitchedOff.IID] = EventSwitchedOff()
 
     # 开关
-    def property_on_(self) -> PropertyOn:
+    def property_on(self) -> PropertyOn:
         return self.properties[PropertyOn.IID] # type: ignore[no-any-return]
 
     # 名称
-    def property_name_(self) -> PropertyName:
+    def property_name(self) -> PropertyName:
         return self.properties[PropertyName.IID] # type: ignore[no-any-return]
 
     # 按键继电器耦合
-    def property_key_relay_coupling_(self) -> PropertyKeyRelayCoupling:
+    def property_key_relay_coupling(self) -> PropertyKeyRelayCoupling:
         return self.properties[PropertyKeyRelayCoupling.IID] # type: ignore[no-any-return]
 
     # 上电开启
-    def property_power_on_state_(self) -> PropertyPowerOnState:
+    def property_power_on_state(self) -> PropertyPowerOnState:
         return self.properties[PropertyPowerOnState.IID] # type: ignore[no-any-return]
 
 
     # 打开开关
-    def action_switch_on_(self) -> ActionSwitchOn:
+    def action_switch_on(self) -> ActionSwitchOn:
         return self.actions[ActionSwitchOn.IID] # type: ignore[no-any-return]
 
     # 关闭开关
-    def action_switch_off_(self) -> ActionSwitchOff:
+    def action_switch_off(self) -> ActionSwitchOff:
         return self.actions[ActionSwitchOff.IID] # type: ignore[no-any-return]
 
     # 删除爽连
-    def action_delete_easylink_(self) -> ActionDeleteEasylink:
+    def action_delete_easylink(self) -> ActionDeleteEasylink:
         return self.actions[ActionDeleteEasylink.IID] # type: ignore[no-any-return]
 
     # 打开爽连
-    def action_start_easylink_(self) -> ActionStartEasylink:
+    def action_start_easylink(self) -> ActionStartEasylink:
         return self.actions[ActionStartEasylink.IID] # type: ignore[no-any-return]
 
 
     # 开关打开了
-    def event_switched_on_(self) -> EventSwitchedOn:
+    def event_switched_on(self) -> EventSwitchedOn:
         return self.events[EventSwitchedOn.IID] # type: ignore[no-any-return]
 
     # 开关关闭了
-    def event_switched_off_(self) -> EventSwitchedOff:
+    def event_switched_off(self) -> EventSwitchedOff:
         return self.events[EventSwitchedOff.IID] # type: ignore[no-any-return]
 

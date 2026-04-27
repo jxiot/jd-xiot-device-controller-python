@@ -83,134 +83,134 @@ class DeviceJdzhp01qs(DeviceController):
         self.services[ServiceTest.IID] = ServiceTest()
 
     # 按键 1
-    def service_button128_(self) -> ServiceButton128:
+    def service_button128(self) -> ServiceButton128:
         return self.services[ServiceButton128.IID] # type: ignore[no-any-return]
 
     # 设备信息
-    def service_device_information_(self) -> ServiceDeviceInformation:
+    def service_device_information(self) -> ServiceDeviceInformation:
         return self.services[ServiceDeviceInformation.IID] # type: ignore[no-any-return]
 
     # 按键 2
-    def service_button129_(self) -> ServiceButton129:
+    def service_button129(self) -> ServiceButton129:
         return self.services[ServiceButton129.IID] # type: ignore[no-any-return]
 
     # 按键 3
-    def service_button130_(self) -> ServiceButton130:
+    def service_button130(self) -> ServiceButton130:
         return self.services[ServiceButton130.IID] # type: ignore[no-any-return]
 
     # 调试
-    def service_debug_(self) -> ServiceDebug:
+    def service_debug(self) -> ServiceDebug:
         return self.services[ServiceDebug.IID] # type: ignore[no-any-return]
 
     # 按键 4
-    def service_button131_(self) -> ServiceButton131:
+    def service_button131(self) -> ServiceButton131:
         return self.services[ServiceButton131.IID] # type: ignore[no-any-return]
 
     # 组管理
-    def service_group_management_(self) -> ServiceGroupManagement:
+    def service_group_management(self) -> ServiceGroupManagement:
         return self.services[ServiceGroupManagement.IID] # type: ignore[no-any-return]
 
     # 按键 5
-    def service_button132_(self) -> ServiceButton132:
+    def service_button132(self) -> ServiceButton132:
         return self.services[ServiceButton132.IID] # type: ignore[no-any-return]
 
     # ota管理服务
-    def service_ota_management_(self) -> ServiceOtaManagement:
+    def service_ota_management(self) -> ServiceOtaManagement:
         return self.services[ServiceOtaManagement.IID] # type: ignore[no-any-return]
 
     # 按键 6
-    def service_button133_(self) -> ServiceButton133:
+    def service_button133(self) -> ServiceButton133:
         return self.services[ServiceButton133.IID] # type: ignore[no-any-return]
 
     # 蓝牙设备管理服务
-    def service_ble_device_management_(self) -> ServiceBleDeviceManagement:
+    def service_ble_device_management(self) -> ServiceBleDeviceManagement:
         return self.services[ServiceBleDeviceManagement.IID] # type: ignore[no-any-return]
 
     # 按键 7
-    def service_button134_(self) -> ServiceButton134:
+    def service_button134(self) -> ServiceButton134:
         return self.services[ServiceButton134.IID] # type: ignore[no-any-return]
 
     # zigbee设备管理服务
-    def service_zigbee_device_management_(self) -> ServiceZigbeeDeviceManagement:
+    def service_zigbee_device_management(self) -> ServiceZigbeeDeviceManagement:
         return self.services[ServiceZigbeeDeviceManagement.IID] # type: ignore[no-any-return]
 
     # 按键 8
-    def service_button135_(self) -> ServiceButton135:
+    def service_button135(self) -> ServiceButton135:
         return self.services[ServiceButton135.IID] # type: ignore[no-any-return]
 
     # 场景管理服务
-    def service_rule_management_(self) -> ServiceRuleManagement:
+    def service_rule_management(self) -> ServiceRuleManagement:
         return self.services[ServiceRuleManagement.IID] # type: ignore[no-any-return]
 
     # 按键 9
-    def service_button136_(self) -> ServiceButton136:
+    def service_button136(self) -> ServiceButton136:
         return self.services[ServiceButton136.IID] # type: ignore[no-any-return]
 
     # 按键 10
-    def service_button137_(self) -> ServiceButton137:
+    def service_button137(self) -> ServiceButton137:
         return self.services[ServiceButton137.IID] # type: ignore[no-any-return]
 
     # 按键 11
-    def service_button138_(self) -> ServiceButton138:
+    def service_button138(self) -> ServiceButton138:
         return self.services[ServiceButton138.IID] # type: ignore[no-any-return]
 
     # 按键 12
-    def service_button139_(self) -> ServiceButton139:
+    def service_button139(self) -> ServiceButton139:
         return self.services[ServiceButton139.IID] # type: ignore[no-any-return]
 
     # 灯控面板
-    def service_light_panel140_(self) -> ServiceLightPanel140:
+    def service_light_panel140(self) -> ServiceLightPanel140:
         return self.services[ServiceLightPanel140.IID] # type: ignore[no-any-return]
 
     # 灯控面板
-    def service_light_panel141_(self) -> ServiceLightPanel141:
+    def service_light_panel141(self) -> ServiceLightPanel141:
         return self.services[ServiceLightPanel141.IID] # type: ignore[no-any-return]
 
     # 窗帘面板
-    def service_curtain_panel142_(self) -> ServiceCurtainPanel142:
+    def service_curtain_panel142(self) -> ServiceCurtainPanel142:
         return self.services[ServiceCurtainPanel142.IID] # type: ignore[no-any-return]
 
     # 窗帘面板
-    def service_curtain_panel143_(self) -> ServiceCurtainPanel143:
+    def service_curtain_panel143(self) -> ServiceCurtainPanel143:
         return self.services[ServiceCurtainPanel143.IID] # type: ignore[no-any-return]
 
     # 语音服务
-    def service_voice_(self) -> ServiceVoice:
+    def service_voice(self) -> ServiceVoice:
         return self.services[ServiceVoice.IID] # type: ignore[no-any-return]
 
     # 系统设置
-    def service_system_setup_(self) -> ServiceSystemSetup:
+    def service_system_setup(self) -> ServiceSystemSetup:
         return self.services[ServiceSystemSetup.IID] # type: ignore[no-any-return]
 
     # 中继
-    def service_repeater_(self) -> ServiceRepeater:
+    def service_repeater(self) -> ServiceRepeater:
         return self.services[ServiceRepeater.IID] # type: ignore[no-any-return]
 
     # 开关 1
-    def service_switch18_(self) -> ServiceSwitch18:
+    def service_switch18(self) -> ServiceSwitch18:
         return self.services[ServiceSwitch18.IID] # type: ignore[no-any-return]
 
     # 多路开关控制
-    def service_multi_switch_control_(self) -> ServiceMultiSwitchControl:
+    def service_multi_switch_control(self) -> ServiceMultiSwitchControl:
         return self.services[ServiceMultiSwitchControl.IID] # type: ignore[no-any-return]
 
     # 开关 2
-    def service_switch19_(self) -> ServiceSwitch19:
+    def service_switch19(self) -> ServiceSwitch19:
         return self.services[ServiceSwitch19.IID] # type: ignore[no-any-return]
 
     # 开关 3
-    def service_switch20_(self) -> ServiceSwitch20:
+    def service_switch20(self) -> ServiceSwitch20:
         return self.services[ServiceSwitch20.IID] # type: ignore[no-any-return]
 
     # 桌面管理
-    def service_desktop_management_(self) -> ServiceDesktopManagement:
+    def service_desktop_management(self) -> ServiceDesktopManagement:
         return self.services[ServiceDesktopManagement.IID] # type: ignore[no-any-return]
 
     # Recovery系统
-    def service_recovery_system_(self) -> ServiceRecoverySystem:
+    def service_recovery_system(self) -> ServiceRecoverySystem:
         return self.services[ServiceRecoverySystem.IID] # type: ignore[no-any-return]
 
     # 测试服务
-    def service_test_(self) -> ServiceTest:
+    def service_test(self) -> ServiceTest:
         return self.services[ServiceTest.IID] # type: ignore[no-any-return]
 

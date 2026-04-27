@@ -28,20 +28,20 @@ class ServiceButton139(ServiceController):
         self.events[EventClicked.IID] = EventClicked()
 
     # 名称
-    def property_name_(self) -> PropertyName:
+    def property_name(self) -> PropertyName:
         return self.properties[PropertyName.IID] # type: ignore[no-any-return]
 
 
     # 点击
-    def action_click_(self) -> ActionClick:
+    def action_click(self) -> ActionClick:
         return self.actions[ActionClick.IID] # type: ignore[no-any-return]
 
     # 发出爽连指令
-    def action_send_easylink_(self) -> ActionSendEasylink:
+    def action_send_easylink(self) -> ActionSendEasylink:
         return self.actions[ActionSendEasylink.IID] # type: ignore[no-any-return]
 
 
     # 已被点击
-    def event_clicked_(self) -> EventClicked:
+    def event_clicked(self) -> EventClicked:
         return self.events[EventClicked.IID] # type: ignore[no-any-return]
 

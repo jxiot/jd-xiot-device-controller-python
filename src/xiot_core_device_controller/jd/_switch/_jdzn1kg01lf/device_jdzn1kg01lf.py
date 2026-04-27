@@ -35,38 +35,38 @@ class DeviceJdzn1kg01lf(DeviceController):
         self.services[ServiceMultiSwitchControl.IID] = ServiceMultiSwitchControl()
 
     # 模组信息
-    def service_module_information_(self) -> ServiceModuleInformation:
+    def service_module_information(self) -> ServiceModuleInformation:
         return self.services[ServiceModuleInformation.IID] # type: ignore[no-any-return]
 
     # 设备信息
-    def service_device_information_(self) -> ServiceDeviceInformation:
+    def service_device_information(self) -> ServiceDeviceInformation:
         return self.services[ServiceDeviceInformation.IID] # type: ignore[no-any-return]
 
     # 心跳
-    def service_heartbeat_(self) -> ServiceHeartbeat:
+    def service_heartbeat(self) -> ServiceHeartbeat:
         return self.services[ServiceHeartbeat.IID] # type: ignore[no-any-return]
 
     # 中继
-    def service_repeater_(self) -> ServiceRepeater:
+    def service_repeater(self) -> ServiceRepeater:
         return self.services[ServiceRepeater.IID] # type: ignore[no-any-return]
 
     # 指示灯
-    def service_indicator_light_(self) -> ServiceIndicatorLight:
+    def service_indicator_light(self) -> ServiceIndicatorLight:
         return self.services[ServiceIndicatorLight.IID] # type: ignore[no-any-return]
 
     # 本地自动化设置
-    def service_interaction_(self) -> ServiceInteraction:
+    def service_interaction(self) -> ServiceInteraction:
         return self.services[ServiceInteraction.IID] # type: ignore[no-any-return]
 
     # 开关
-    def service_switch_(self) -> ServiceSwitch:
+    def service_switch(self) -> ServiceSwitch:
         return self.services[ServiceSwitch.IID] # type: ignore[no-any-return]
 
     # 按键
-    def service_remote_control_(self) -> ServiceRemoteControl:
+    def service_remote_control(self) -> ServiceRemoteControl:
         return self.services[ServiceRemoteControl.IID] # type: ignore[no-any-return]
 
     # 多路开关控制
-    def service_multi_switch_control_(self) -> ServiceMultiSwitchControl:
+    def service_multi_switch_control(self) -> ServiceMultiSwitchControl:
         return self.services[ServiceMultiSwitchControl.IID] # type: ignore[no-any-return]
 

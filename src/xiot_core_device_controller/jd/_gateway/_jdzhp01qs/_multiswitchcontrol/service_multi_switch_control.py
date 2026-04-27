@@ -25,11 +25,11 @@ class ServiceMultiSwitchControl(ServiceController):
 
 
     # 全开
-    def action_open_all_switches_(self) -> ActionOpenAllSwitches:
+    def action_open_all_switches(self) -> ActionOpenAllSwitches:
         return self.actions[ActionOpenAllSwitches.IID] # type: ignore[no-any-return]
 
     # 全关
-    def action_close_all_switches_(self) -> ActionCloseAllSwitches:
+    def action_close_all_switches(self) -> ActionCloseAllSwitches:
         return self.actions[ActionCloseAllSwitches.IID] # type: ignore[no-any-return]
 
 

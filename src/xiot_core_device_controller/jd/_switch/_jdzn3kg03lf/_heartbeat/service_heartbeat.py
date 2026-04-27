@@ -23,11 +23,11 @@ class ServiceHeartbeat(ServiceController):
 
 
     # 心跳间隔
-    def property_heartbeat_intertval_(self) -> PropertyHeartbeatIntertval:
+    def property_heartbeat_intertval(self) -> PropertyHeartbeatIntertval:
         return self.properties[PropertyHeartbeatIntertval.IID] # type: ignore[no-any-return]
 
     # 心跳超时次数
-    def property_heartbeat_timeout_(self) -> PropertyHeartbeatTimeout:
+    def property_heartbeat_timeout(self) -> PropertyHeartbeatTimeout:
         return self.properties[PropertyHeartbeatTimeout.IID] # type: ignore[no-any-return]
 
 

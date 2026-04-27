@@ -27,19 +27,19 @@ class ServiceDebug(ServiceController):
 
 
     # 调试功能开关
-    def property_debug_enable_(self) -> PropertyDebugEnable:
+    def property_debug_enable(self) -> PropertyDebugEnable:
         return self.properties[PropertyDebugEnable.IID] # type: ignore[no-any-return]
 
     # RTTY URL
-    def property_url_(self) -> PropertyUrl:
+    def property_url(self) -> PropertyUrl:
         return self.properties[PropertyUrl.IID] # type: ignore[no-any-return]
 
     # RTTY PORT
-    def property_port_(self) -> PropertyPort:
+    def property_port(self) -> PropertyPort:
         return self.properties[PropertyPort.IID] # type: ignore[no-any-return]
 
     # RTTY TOKEN
-    def property_token_(self) -> PropertyToken:
+    def property_token(self) -> PropertyToken:
         return self.properties[PropertyToken.IID] # type: ignore[no-any-return]
 
 

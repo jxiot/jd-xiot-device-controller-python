@@ -25,15 +25,15 @@ class ServiceIndicatorLight(ServiceController):
 
 
     # 高亮亮度
-    def property_brightness1_(self) -> PropertyBrightness1:
+    def property_brightness1(self) -> PropertyBrightness1:
         return self.properties[PropertyBrightness1.IID] # type: ignore[no-any-return]
 
     # 低亮亮度
-    def property_brightness2_(self) -> PropertyBrightness2:
+    def property_brightness2(self) -> PropertyBrightness2:
         return self.properties[PropertyBrightness2.IID] # type: ignore[no-any-return]
 
     # 睡眠模式
-    def property_sleep_mode_(self) -> PropertySleepMode:
+    def property_sleep_mode(self) -> PropertySleepMode:
         return self.properties[PropertySleepMode.IID] # type: ignore[no-any-return]
 
 

@@ -65,96 +65,96 @@ class ServiceLight(ServiceController):
         self.events[EventRestAlarm.IID] = EventRestAlarm()
 
     # 开关
-    def property_on1_(self) -> PropertyOn1:
+    def property_on1(self) -> PropertyOn1:
         return self.properties[PropertyOn1.IID] # type: ignore[no-any-return]
 
     # 关灯延时时间
-    def property_delay_time_(self) -> PropertyDelayTime:
+    def property_delay_time(self) -> PropertyDelayTime:
         return self.properties[PropertyDelayTime.IID] # type: ignore[no-any-return]
 
     # 上灯开关
-    def property_on3_(self) -> PropertyOn3:
+    def property_on3(self) -> PropertyOn3:
         return self.properties[PropertyOn3.IID] # type: ignore[no-any-return]
 
     # 上灯亮度
-    def property_brightness4_(self) -> PropertyBrightness4:
+    def property_brightness4(self) -> PropertyBrightness4:
         return self.properties[PropertyBrightness4.IID] # type: ignore[no-any-return]
 
     # 下灯开关
-    def property_on5_(self) -> PropertyOn5:
+    def property_on5(self) -> PropertyOn5:
         return self.properties[PropertyOn5.IID] # type: ignore[no-any-return]
 
     # 下灯亮度
-    def property_brightness6_(self) -> PropertyBrightness6:
+    def property_brightness6(self) -> PropertyBrightness6:
         return self.properties[PropertyBrightness6.IID] # type: ignore[no-any-return]
 
     # 模式
-    def property_mode_(self) -> PropertyMode:
+    def property_mode(self) -> PropertyMode:
         return self.properties[PropertyMode.IID] # type: ignore[no-any-return]
 
     # 夜灯伴睡开关
-    def property_on9_(self) -> PropertyOn9:
+    def property_on9(self) -> PropertyOn9:
         return self.properties[PropertyOn9.IID] # type: ignore[no-any-return]
 
     # 夜灯伴睡时间
-    def property_night_sleep_duration_(self) -> PropertyNightSleepDuration:
+    def property_night_sleep_duration(self) -> PropertyNightSleepDuration:
         return self.properties[PropertyNightSleepDuration.IID] # type: ignore[no-any-return]
 
     # 人体感应
-    def property_human_detection_(self) -> PropertyHumanDetection:
+    def property_human_detection(self) -> PropertyHumanDetection:
         return self.properties[PropertyHumanDetection.IID] # type: ignore[no-any-return]
 
     # 恒照度
-    def property_constant_illumination_brightness_(self) -> PropertyConstantIlluminationBrightness:
+    def property_constant_illumination_brightness(self) -> PropertyConstantIlluminationBrightness:
         return self.properties[PropertyConstantIlluminationBrightness.IID] # type: ignore[no-any-return]
 
     # 学习模式休息时间
-    def property_study_mode_nap_duration_(self) -> PropertyStudyModeNapDuration:
+    def property_study_mode_nap_duration(self) -> PropertyStudyModeNapDuration:
         return self.properties[PropertyStudyModeNapDuration.IID] # type: ignore[no-any-return]
 
     # 学习模式时间
-    def property_study_mode_duration_(self) -> PropertyStudyModeDuration:
+    def property_study_mode_duration(self) -> PropertyStudyModeDuration:
         return self.properties[PropertyStudyModeDuration.IID] # type: ignore[no-any-return]
 
     # 光环境级别
-    def property_light_env_level_(self) -> PropertyLightEnvLevel:
+    def property_light_env_level(self) -> PropertyLightEnvLevel:
         return self.properties[PropertyLightEnvLevel.IID] # type: ignore[no-any-return]
 
     # 光环境色温
-    def property_light_temperature_(self) -> PropertyLightTemperature:
+    def property_light_temperature(self) -> PropertyLightTemperature:
         return self.properties[PropertyLightTemperature.IID] # type: ignore[no-any-return]
 
     # 光环境亮度
-    def property_light_brightness_(self) -> PropertyLightBrightness:
+    def property_light_brightness(self) -> PropertyLightBrightness:
         return self.properties[PropertyLightBrightness.IID] # type: ignore[no-any-return]
 
     # 光环境eml
-    def property_light_eml_(self) -> PropertyLightEml:
+    def property_light_eml(self) -> PropertyLightEml:
         return self.properties[PropertyLightEml.IID] # type: ignore[no-any-return]
 
     # 童锁
-    def property_child_lock_(self) -> PropertyChildLock:
+    def property_child_lock(self) -> PropertyChildLock:
         return self.properties[PropertyChildLock.IID] # type: ignore[no-any-return]
 
     # 工作时间
-    def property_working_duration_(self) -> PropertyWorkingDuration:
+    def property_working_duration(self) -> PropertyWorkingDuration:
         return self.properties[PropertyWorkingDuration.IID] # type: ignore[no-any-return]
 
     # 养护光开关
-    def property_on22_(self) -> PropertyOn22:
+    def property_on22(self) -> PropertyOn22:
         return self.properties[PropertyOn22.IID] # type: ignore[no-any-return]
 
     # 养护光亮度
-    def property_brightness23_(self) -> PropertyBrightness23:
+    def property_brightness23(self) -> PropertyBrightness23:
         return self.properties[PropertyBrightness23.IID] # type: ignore[no-any-return]
 
     # 番茄钟开关
-    def property_on24_(self) -> PropertyOn24:
+    def property_on24(self) -> PropertyOn24:
         return self.properties[PropertyOn24.IID] # type: ignore[no-any-return]
 
 
 
     # 休息报警
-    def event_rest_alarm_(self) -> EventRestAlarm:
+    def event_rest_alarm(self) -> EventRestAlarm:
         return self.events[EventRestAlarm.IID] # type: ignore[no-any-return]
 

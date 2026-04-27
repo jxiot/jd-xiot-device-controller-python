@@ -28,20 +28,20 @@ class ServiceRecoverySystem(ServiceController):
 
 
     # 固件文件路径
-    def property_path_(self) -> PropertyPath:
+    def property_path(self) -> PropertyPath:
         return self.properties[PropertyPath.IID] # type: ignore[no-any-return]
 
     # 验证固件包的进度
-    def property_progress_(self) -> PropertyProgress:
+    def property_progress(self) -> PropertyProgress:
         return self.properties[PropertyProgress.IID] # type: ignore[no-any-return]
 
 
     # 验证固件包
-    def action_verify_package_(self) -> ActionVerifyPackage:
+    def action_verify_package(self) -> ActionVerifyPackage:
         return self.actions[ActionVerifyPackage.IID] # type: ignore[no-any-return]
 
     # 升级固件包
-    def action_install_package_(self) -> ActionInstallPackage:
+    def action_install_package(self) -> ActionInstallPackage:
         return self.actions[ActionInstallPackage.IID] # type: ignore[no-any-return]
 
 

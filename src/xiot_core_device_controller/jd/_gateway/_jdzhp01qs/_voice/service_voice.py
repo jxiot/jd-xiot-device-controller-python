@@ -26,16 +26,16 @@ class ServiceVoice(ServiceController):
 
 
     # 格式
-    def property_format_(self) -> PropertyFormat:
+    def property_format(self) -> PropertyFormat:
         return self.properties[PropertyFormat.IID] # type: ignore[no-any-return]
 
     # 内容
-    def property_content_(self) -> PropertyContent:
+    def property_content(self) -> PropertyContent:
         return self.properties[PropertyContent.IID] # type: ignore[no-any-return]
 
 
     # 说话
-    def action_say_(self) -> ActionSay:
+    def action_say(self) -> ActionSay:
         return self.actions[ActionSay.IID] # type: ignore[no-any-return]
 
 

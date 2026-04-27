@@ -39,44 +39,44 @@ class ServiceZigbeeDeviceManagement(ServiceController):
         self.events[EventDeviceAdded.IID] = EventDeviceAdded()
 
     # 设备did
-    def property_did_(self) -> PropertyDid:
+    def property_did(self) -> PropertyDid:
         return self.properties[PropertyDid.IID] # type: ignore[no-any-return]
 
     # 超时时间
-    def property_time_out_(self) -> PropertyTimeOut:
+    def property_time_out(self) -> PropertyTimeOut:
         return self.properties[PropertyTimeOut.IID] # type: ignore[no-any-return]
 
     # 产品ID
-    def property_pid_(self) -> PropertyPid:
+    def property_pid(self) -> PropertyPid:
         return self.properties[PropertyPid.IID] # type: ignore[no-any-return]
 
     # 设备类型
-    def property_device_type_(self) -> PropertyDeviceType:
+    def property_device_type(self) -> PropertyDeviceType:
         return self.properties[PropertyDeviceType.IID] # type: ignore[no-any-return]
 
     # 设备信息
-    def property_device_info_c_(self) -> PropertyDeviceInfoC:
+    def property_device_info_c(self) -> PropertyDeviceInfoC:
         return self.properties[PropertyDeviceInfoC.IID] # type: ignore[no-any-return]
 
 
     # 开启组网
-    def action_permit_join_(self) -> ActionPermitJoin:
+    def action_permit_join(self) -> ActionPermitJoin:
         return self.actions[ActionPermitJoin.IID] # type: ignore[no-any-return]
 
     # 关闭组网
-    def action_forbid_join_(self) -> ActionForbidJoin:
+    def action_forbid_join(self) -> ActionForbidJoin:
         return self.actions[ActionForbidJoin.IID] # type: ignore[no-any-return]
 
     # 删除设备
-    def action_remove_device_(self) -> ActionRemoveDevice:
+    def action_remove_device(self) -> ActionRemoveDevice:
         return self.actions[ActionRemoveDevice.IID] # type: ignore[no-any-return]
 
 
     # 设备删除
-    def event_device_removed_(self) -> EventDeviceRemoved:
+    def event_device_removed(self) -> EventDeviceRemoved:
         return self.events[EventDeviceRemoved.IID] # type: ignore[no-any-return]
 
     # 设备添加
-    def event_device_added_(self) -> EventDeviceAdded:
+    def event_device_added(self) -> EventDeviceAdded:
         return self.events[EventDeviceAdded.IID] # type: ignore[no-any-return]
 

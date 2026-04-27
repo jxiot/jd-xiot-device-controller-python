@@ -21,7 +21,7 @@ class ServiceDebug(ServiceController):
 
 
     # 调试锁
-    def property_lock_(self) -> PropertyLock:
+    def property_lock(self) -> PropertyLock:
         return self.properties[PropertyLock.IID] # type: ignore[no-any-return]
 
 

@@ -26,16 +26,16 @@ class ServiceMultiSwitchControl(ServiceController):
 
 
     # 多路开关控制
-    def property_batch_on_or_off_(self) -> PropertyBatchOnOrOff:
+    def property_batch_on_or_off(self) -> PropertyBatchOnOrOff:
         return self.properties[PropertyBatchOnOrOff.IID] # type: ignore[no-any-return]
 
 
     # 全开
-    def action_open_all_switches_(self) -> ActionOpenAllSwitches:
+    def action_open_all_switches(self) -> ActionOpenAllSwitches:
         return self.actions[ActionOpenAllSwitches.IID] # type: ignore[no-any-return]
 
     # 全关
-    def action_close_all_switches_(self) -> ActionCloseAllSwitches:
+    def action_close_all_switches(self) -> ActionCloseAllSwitches:
         return self.actions[ActionCloseAllSwitches.IID] # type: ignore[no-any-return]
 
 

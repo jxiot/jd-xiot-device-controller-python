@@ -27,19 +27,19 @@ class ServiceWifiConnectivity(ServiceController):
 
 
     # IPv4地址
-    def property_ip_(self) -> PropertyIp:
+    def property_ip(self) -> PropertyIp:
         return self.properties[PropertyIp.IID] # type: ignore[no-any-return]
 
     # IPv4子网掩码
-    def property_ipv4_subnet_mask_(self) -> PropertyIpv4SubnetMask:
+    def property_ipv4_subnet_mask(self) -> PropertyIpv4SubnetMask:
         return self.properties[PropertyIpv4SubnetMask.IID] # type: ignore[no-any-return]
 
     # Mac地址
-    def property_mac_address_(self) -> PropertyMacAddress:
+    def property_mac_address(self) -> PropertyMacAddress:
         return self.properties[PropertyMacAddress.IID] # type: ignore[no-any-return]
 
     # 信号强度
-    def property_rssi_(self) -> PropertyRssi:
+    def property_rssi(self) -> PropertyRssi:
         return self.properties[PropertyRssi.IID] # type: ignore[no-any-return]
 
 

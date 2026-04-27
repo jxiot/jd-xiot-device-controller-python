@@ -29,24 +29,24 @@ class ServiceLight(ServiceController):
 
 
     # 开关
-    def property_on_(self) -> PropertyOn:
+    def property_on(self) -> PropertyOn:
         return self.properties[PropertyOn.IID] # type: ignore[no-any-return]
 
     # 亮度
-    def property_brightness_(self) -> PropertyBrightness:
+    def property_brightness(self) -> PropertyBrightness:
         return self.properties[PropertyBrightness.IID] # type: ignore[no-any-return]
 
     # 色温
-    def property_color_temperature_(self) -> PropertyColorTemperature:
+    def property_color_temperature(self) -> PropertyColorTemperature:
         return self.properties[PropertyColorTemperature.IID] # type: ignore[no-any-return]
 
     # 名称
-    def property_name_(self) -> PropertyName:
+    def property_name(self) -> PropertyName:
         return self.properties[PropertyName.IID] # type: ignore[no-any-return]
 
 
     # 开关切換
-    def action_toggle_(self) -> ActionToggle:
+    def action_toggle(self) -> ActionToggle:
         return self.actions[ActionToggle.IID] # type: ignore[no-any-return]
 
 

@@ -32,28 +32,28 @@ class ServiceSwitch19(ServiceController):
 
 
     # 开关
-    def property_on_(self) -> PropertyOn:
+    def property_on(self) -> PropertyOn:
         return self.properties[PropertyOn.IID] # type: ignore[no-any-return]
 
     # 名称
-    def property_name_(self) -> PropertyName:
+    def property_name(self) -> PropertyName:
         return self.properties[PropertyName.IID] # type: ignore[no-any-return]
 
     # 启用
-    def property_enable_(self) -> PropertyEnable:
+    def property_enable(self) -> PropertyEnable:
         return self.properties[PropertyEnable.IID] # type: ignore[no-any-return]
 
     # 上电开启
-    def property_power_on_state_(self) -> PropertyPowerOnState:
+    def property_power_on_state(self) -> PropertyPowerOnState:
         return self.properties[PropertyPowerOnState.IID] # type: ignore[no-any-return]
 
 
     # 打开爽连
-    def action_start_easylink_(self) -> ActionStartEasylink:
+    def action_start_easylink(self) -> ActionStartEasylink:
         return self.actions[ActionStartEasylink.IID] # type: ignore[no-any-return]
 
     # 删除爽连
-    def action_delete_easylink_(self) -> ActionDeleteEasylink:
+    def action_delete_easylink(self) -> ActionDeleteEasylink:
         return self.actions[ActionDeleteEasylink.IID] # type: ignore[no-any-return]
 
 

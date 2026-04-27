@@ -29,26 +29,26 @@ class DeviceJdzncl01dy(DeviceController):
         self.services[ServiceInteraction.IID] = ServiceInteraction()
 
     # 模组信息
-    def service_module_information_(self) -> ServiceModuleInformation:
+    def service_module_information(self) -> ServiceModuleInformation:
         return self.services[ServiceModuleInformation.IID] # type: ignore[no-any-return]
 
     # 设备信息
-    def service_device_information_(self) -> ServiceDeviceInformation:
+    def service_device_information(self) -> ServiceDeviceInformation:
         return self.services[ServiceDeviceInformation.IID] # type: ignore[no-any-return]
 
     # 心跳
-    def service_heartbeat_(self) -> ServiceHeartbeat:
+    def service_heartbeat(self) -> ServiceHeartbeat:
         return self.services[ServiceHeartbeat.IID] # type: ignore[no-any-return]
 
     # 窗帘
-    def service_curtain_(self) -> ServiceCurtain:
+    def service_curtain(self) -> ServiceCurtain:
         return self.services[ServiceCurtain.IID] # type: ignore[no-any-return]
 
     # 中继
-    def service_repeater_(self) -> ServiceRepeater:
+    def service_repeater(self) -> ServiceRepeater:
         return self.services[ServiceRepeater.IID] # type: ignore[no-any-return]
 
     # 本地自动化设置
-    def service_interaction_(self) -> ServiceInteraction:
+    def service_interaction(self) -> ServiceInteraction:
         return self.services[ServiceInteraction.IID] # type: ignore[no-any-return]
 

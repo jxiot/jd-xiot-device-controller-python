@@ -22,7 +22,7 @@ class ServiceRepeater(ServiceController):
 
 
     # 启用
-    def property_enable_(self) -> PropertyEnable:
+    def property_enable(self) -> PropertyEnable:
         return self.properties[PropertyEnable.IID] # type: ignore[no-any-return]
 
 

@@ -30,24 +30,24 @@ class ServiceLightPanel141(ServiceController):
 
 
     # 开关
-    def property_on_(self) -> PropertyOn:
+    def property_on(self) -> PropertyOn:
         return self.properties[PropertyOn.IID] # type: ignore[no-any-return]
 
     # 亮度
-    def property_brightness_(self) -> PropertyBrightness:
+    def property_brightness(self) -> PropertyBrightness:
         return self.properties[PropertyBrightness.IID] # type: ignore[no-any-return]
 
     # 色温
-    def property_color_temperature_(self) -> PropertyColorTemperature:
+    def property_color_temperature(self) -> PropertyColorTemperature:
         return self.properties[PropertyColorTemperature.IID] # type: ignore[no-any-return]
 
     # 模式
-    def property_mode_(self) -> PropertyMode:
+    def property_mode(self) -> PropertyMode:
         return self.properties[PropertyMode.IID] # type: ignore[no-any-return]
 
 
     # 发出爽连指令
-    def action_send_easylink_(self) -> ActionSendEasylink:
+    def action_send_easylink(self) -> ActionSendEasylink:
         return self.actions[ActionSendEasylink.IID] # type: ignore[no-any-return]
 
 

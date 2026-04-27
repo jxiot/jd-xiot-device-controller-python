@@ -26,16 +26,16 @@ class ServiceAlarmService(ServiceController):
 
 
     # 模式
-    def property_mode_(self) -> PropertyMode:
+    def property_mode(self) -> PropertyMode:
         return self.properties[PropertyMode.IID] # type: ignore[no-any-return]
 
     # 时长
-    def property_duration_(self) -> PropertyDuration:
+    def property_duration(self) -> PropertyDuration:
         return self.properties[PropertyDuration.IID] # type: ignore[no-any-return]
 
 
     # 执行场景
-    def action_trigger_rule_(self) -> ActionTriggerRule:
+    def action_trigger_rule(self) -> ActionTriggerRule:
         return self.actions[ActionTriggerRule.IID] # type: ignore[no-any-return]
 
 
