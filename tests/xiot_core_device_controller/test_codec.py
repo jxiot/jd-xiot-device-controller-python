@@ -1,14 +1,14 @@
 import unittest
 
 from xiot_core.spec.codec.instance.device_instance_codec import DeviceInstanceCodec
-from xiot_core_device_controller import Jdznxtd01sy
+from xiot_core_device_controller import DeviceJdznxtd01sy
 
 class TestDeviceInstanceCodec(unittest.TestCase):
 
     def test_codec(self) -> None:
         """Test DeviceInstanceCodec"""
 
-        device: Jdznxtd01sy = Jdznxtd01sy()
+        device: DeviceJdznxtd01sy = DeviceJdznxtd01sy()
 
         # 编解码测试
         encoded_json = DeviceInstanceCodec.encode(device)

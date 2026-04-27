@@ -1,0 +1,28 @@
+from typing import Optional, Callable
+
+from xiot_core.spec.typedef.definition.urn.event_type import EventType
+from xiot_core.spec.typedef.operation.argument_operation import ArgumentOperation
+from xiot_core.spec.typedef.operation.event_operation import EventOperation
+from xiot_core.support.typedef.controller.event_controller import EventController
+
+
+# 开关打开了
+class EventSwitchedOn(EventController):
+    IID: int = 1
+    TYPE: str = "urn:jd-spec:event:switched-on:00000837:jd:jdzn2kg05lf:1"
+
+    def __init__(self):
+        super().__init__(self.IID, EventType(string = self.TYPE))
+
+        self.description["en-US"] = "Switched On"
+        self.description["zh-CN"] = "开关打开了"
+
+        self._observer: Callable[[None], None] | None = None
+
+    def handle_event_occurred(self, o: EventOperation) -> None:
+        if self._observer is not None:
+            self._observer(None)
+
+    def observer(self, observer: Callable[[None], None]) -> None:
+        self._observer = observer
+

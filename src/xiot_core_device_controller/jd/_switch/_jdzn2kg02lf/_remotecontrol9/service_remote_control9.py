@@ -1,0 +1,40 @@
+from xiot_core.spec.typedef.definition.urn.service_type import ServiceType
+from xiot_core.support.typedef.controller.service_controller import ServiceController
+
+
+from .events.event_single_click import EventSingleClick
+from .events.event_double_click import EventDoubleClick
+
+from .properties.property_name import PropertyName
+
+# 右键
+class ServiceRemoteControl9(ServiceController):
+    IID: int = 9
+    TYPE: str = "urn:jd-spec:service:remote-control:000007d5:jd:jdzn2kg02lf:1"
+
+    def __init__(self):
+        super().__init__(self.IID, ServiceType(string = self.TYPE))
+
+        self.description["en-US"] = "Right Button"
+        self.description["zh-CN"] = "右键"
+
+        self.properties[PropertyName.IID] = PropertyName()
+
+
+        self.events[EventSingleClick.IID] = EventSingleClick()
+        self.events[EventDoubleClick.IID] = EventDoubleClick()
+
+    # 名称
+    def property_name_(self) -> PropertyName:
+        return self.properties[PropertyName.IID] # type: ignore[no-any-return]
+
+
+
+    # 单击
+    def event_single_click_(self) -> EventSingleClick:
+        return self.events[EventSingleClick.IID] # type: ignore[no-any-return]
+
+    # 双击
+    def event_double_click_(self) -> EventDoubleClick:
+        return self.events[EventDoubleClick.IID] # type: ignore[no-any-return]
+
