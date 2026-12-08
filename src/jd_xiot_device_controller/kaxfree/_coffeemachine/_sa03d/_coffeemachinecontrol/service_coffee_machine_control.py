@@ -11,7 +11,7 @@ from .properties.property_on import PropertyOn
 from .properties.property_standby_switch import PropertyStandbySwitch
 from .properties.property_total_cups_made import PropertyTotalCupsMade
 from .properties.property_total_cleaning_score import PropertyTotalCleaningScore
-from .properties.property_brewer_clean_ level import PropertyBrewerClean level
+from .properties.property_brewer_clean__level import PropertyBrewerClean_level
 from .properties.property_descaling_level import PropertyDescalingLevel
 from .properties.property_frother_clean_level import PropertyFrotherCleanLevel
 from .properties.property_operation_status import PropertyOperationStatus
@@ -37,7 +37,7 @@ class ServiceCoffeeMachineControl(ServiceController):
         self.properties[PropertyStandbySwitch.IID] = PropertyStandbySwitch()
         self.properties[PropertyTotalCupsMade.IID] = PropertyTotalCupsMade()
         self.properties[PropertyTotalCleaningScore.IID] = PropertyTotalCleaningScore()
-        self.properties[PropertyBrewerClean level.IID] = PropertyBrewerClean level()
+        self.properties[PropertyBrewerClean_level.IID] = PropertyBrewerClean_level()
         self.properties[PropertyDescalingLevel.IID] = PropertyDescalingLevel()
         self.properties[PropertyFrotherCleanLevel.IID] = PropertyFrotherCleanLevel()
         self.properties[PropertyOperationStatus.IID] = PropertyOperationStatus()
@@ -71,8 +71,8 @@ class ServiceCoffeeMachineControl(ServiceController):
         return self.properties[PropertyTotalCleaningScore.IID] # type: ignore[no-any-return]
 
     # 冲泡器清洁状态
-    def property_brewer_clean_ level(self) -> PropertyBrewerClean level:
-        return self.properties[PropertyBrewerClean level.IID] # type: ignore[no-any-return]
+    def property_brewer_clean__level(self) -> PropertyBrewerClean_level:
+        return self.properties[PropertyBrewerClean_level.IID] # type: ignore[no-any-return]
 
     # 除垢清洁状态
     def property_descaling_level(self) -> PropertyDescalingLevel:

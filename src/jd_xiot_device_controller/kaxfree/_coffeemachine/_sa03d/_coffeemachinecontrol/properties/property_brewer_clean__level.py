@@ -11,7 +11,7 @@ from xiot_core.support.typedef.controller.property_controller import PropertyCon
 
 
 # 冲泡器清洁状态
-class PropertyBrewerClean level(PropertyController[int]):
+class PropertyBrewerClean_level(PropertyController[int]):
     IID: int = 9
     TYPE: str = "urn:jd-spec:property:brewer-clean- level:00000009:kaxfree:sa03d:1"
 

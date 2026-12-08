@@ -1,14 +1,17 @@
-# xiot-core-device-controller-python
-xiot-core-device-controller library for python 3.10+
+# jd-xiot-device-controller
+JD xIoT device controller library for python 3.10+
 
 # install lib
 ```bash
+pip install jd-xiot-device-controller
+
+# 或从源码安装
 pip install -e .
 ```
 
 # run test
 ```bash
-python tests/typedef/definition/urn/test_action_type.py
+python tests/jd_xiot_device_controller/test_codec.py
 ```
 
 # run publish
@@ -18,7 +21,7 @@ twine upload dist/*
 ```
 
 # update device code
-从京东 xIoT API 拉取产品功能定义，删除并重新生成 `src/xiot_core_device_controller`
+从京东 xIoT API 拉取产品功能定义，删除并重新生成 `src/jd_xiot_device_controller`
 下的控制端设备代码。
 
 代码生成由 `scripts/xiot_codegen.py` 内置实现（`xiot-codegen` 的纯 Python 重写，

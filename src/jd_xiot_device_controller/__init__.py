@@ -3,6 +3,8 @@
 用于统一注册各类京东智能设备类到 device_mapping 中
 """
 
+import importlib
+
 # 注册设备类到device_mapping中
 from .jd._light._jdznsd04sy.device_jdznsd04sy import DeviceJdznsd04sy
 from .jd._light._jdznxtd02sy.device_jdznxtd02sy import DeviceJdznxtd02sy
@@ -44,7 +46,7 @@ from .tecforcare._smartbed._tkcareprov1.device_tk_care_pro_v1 import DeviceTkCar
 from .depelec._steamoven._td55i.device_td55i import DeviceTd55i
 from .irest._massagechair._a3250.device_a3250 import DeviceA3250
 from .meitai._airpurifier._kj900fx99.device_kj900f_x99 import DeviceKj900fX99
-from .41192832._shower._hzwb9100p01gd.device_hzwb9100_p01gd import DeviceHzwb9100P01gd
+DeviceHzwb9100P01gd = importlib.import_module(".41192832._shower._hzwb9100p01gd.device_hzwb9100_p01gd", __name__).DeviceHzwb9100P01gd
 from .hicon._icemaker._hzbq0255jd.device_hzbq_0255_jd import DeviceHzbq0255Jd
 from .frestec._airconditioner._kfr35gwj22bpd221.device_kfr_35gw_j22bpd22_1 import DeviceKfr35gwJ22bpd221
 from .frestec._airconditioner._kfr51lwj11bpd111.device_kfr_51lw_j11bpd11_1 import DeviceKfr51lwJ11bpd111
@@ -53,7 +55,7 @@ from .midea._radiator._hyr22xgr.device_hyr22xgr import DeviceHyr22xgr
 from .tcl._washingmachine._jzxy1s.device_jzxy1s import DeviceJzxy1s
 from .jingheng._bathroomcabinet._6888.device_6888 import Device6888
 from .tcl._airconditioner._f1pro.device_f1_pro import DeviceF1Pro
-from .41192832._toilet._hdz309lbmax.device_hdz309lb_max import DeviceHdz309lbMax
+DeviceHdz309lbMax = importlib.import_module(".41192832._toilet._hdz309lbmax.device_hdz309lb_max", __name__).DeviceHdz309lbMax
 from .fsl._light._jzfy.device_jz_fy import DeviceJzFy
 from .deerma._storagewaterheater._awh1286.device_awh1286 import DeviceAwh1286
 from .deerma._storagewaterheater._awh1289.device_awh1289 import DeviceAwh1289

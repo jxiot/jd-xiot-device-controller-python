@@ -53,7 +53,7 @@ LIFECYCLE_ALIASES = {
 DEFAULT_LIFECYCLES = ("released",)
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUT = REPO_ROOT / "src" / "xiot_core_device_controller"
+DEFAULT_OUT = REPO_ROOT / "src" / "jd_xiot_device_controller"
 
 
 def log(message: str) -> None:
@@ -203,7 +203,7 @@ def parse_assignments(values: list[str]) -> dict[str, str]:
 def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         prog="update",
-        description="从京东 API 重新生成 xiot_core_device_controller 下的设备代码。",
+        description="从京东 API 重新生成 jd_xiot_device_controller 下的设备代码。",
     )
     parser.add_argument(
         "assignments",
@@ -355,17 +355,33 @@ def fetch_specs(client: JoyClient, selected: dict[str, str]) -> "dict[str, dict]
     return specs
 
 
+def _is_importable_module(module: str) -> bool:
+    return all(part.isidentifier() for part in module.split("."))
+
+
 def render_init(entries: "list[tuple[str, str]]") -> str:
-    """按 xiot-codegen 的 __init__.py 模板渲染注册文件。"""
+    """按 xiot-codegen 的 __init__.py 模板渲染注册文件。
+
+    组织目录可能以数字开头（如 41192832），无法写成 `from .41192832...`，
+    这类条目改用 importlib.import_module。
+    """
     lines = [
         '"""JD xIoT 设备类注册模块.',
         "",
         "用于统一注册各类京东智能设备类到 device_mapping 中",
         '"""',
         "",
-        "# 注册设备类到device_mapping中",
     ]
-    lines.extend(f"from .{module} import {class_name}" for module, class_name in entries)
+    if not all(_is_importable_module(module) for module, _ in entries):
+        lines.extend(["import importlib", ""])
+    lines.append("# 注册设备类到device_mapping中")
+    for module, class_name in entries:
+        if _is_importable_module(module):
+            lines.append(f"from .{module} import {class_name}")
+        else:
+            lines.append(
+                f'{class_name} = importlib.import_module(".{module}", __name__).{class_name}'
+            )
     lines.append("")
     lines.append("__all__ = [")
     lines.extend(f'    "{class_name}",' for _, class_name in entries)

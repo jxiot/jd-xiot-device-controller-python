@@ -256,8 +256,17 @@ def _fragments(type_name: str, name: str) -> list[str]:
     return _java_split(text, "-")
 
 
+def _sanitize_identifier(text: str) -> str:
+    """把不能出现在 Python 标识符中的字符替换为下划线。
+
+    URN 名称偶尔包含空格（如 `brewer-clean- level`），Java 生成器会原样写入，
+    产生无法 import 的代码；这里做最小修正。
+    """
+    return "".join(ch if ("x" + ch).isidentifier() else "_" for ch in text)
+
+
 def _name_from(type_name: str, name: str, capital: bool) -> str:
-    fragments = _fragments(type_name, name)
+    fragments = [_sanitize_identifier(item) for item in _fragments(type_name, name)]
     if capital:
         fragments = [fragment[:1].upper() + fragment[1:] for fragment in fragments]
         return "".join(fragments)
@@ -289,9 +298,13 @@ class DeviceClazz:
     def __init__(self, urn: Urn) -> None:
         if urn.organization is None or urn.model is None:
             raise SpecError(f"设备 URN 不是 xiot 风格，无法确定目录: {urn}")
-        self.organization = urn.organization.replace("-", "")
-        self.type = "_" + urn.name.replace("-", "").replace("_", "")
-        self.model = "_" + urn.model.replace("-", "").replace("_", "")
+        self.organization = _sanitize_identifier(urn.organization.replace("-", ""))
+        self.type = "_" + _sanitize_identifier(
+            urn.name.replace("-", "").replace("_", "")
+        )
+        self.model = "_" + _sanitize_identifier(
+            urn.model.replace("-", "").replace("_", "")
+        )
         self.name = get_class_name(urn.type_name, urn.model, urn.version)
         self.file_name = get_file_name(urn.type_name, urn.model, urn.version)
         self.folder = f"{self.organization}/{self.type}/{self.model}"
@@ -918,7 +931,7 @@ class ServiceView:
         return f"{urn.name}{self.service.iid}" if self.repeated else urn.name
 
     def folder_name(self) -> str:
-        return "_" + self._type_name().replace("-", "")
+        return "_" + _sanitize_identifier(self._type_name().replace("-", ""))
 
     def file_name(self) -> str:
         urn = self.service.urn
