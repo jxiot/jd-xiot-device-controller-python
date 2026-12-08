@@ -13,6 +13,10 @@ DeviceControllerPythonGenerator：读取产品功能定义（DeviceInstance JSON
 
 与 Java 版唯一的差异：生成的 import 使用 `jd_xiot_core`（PyPI 包 jd-xiot-core）。
 
+generate() 另有一个可选的 namespace_versions 参数：命中时该设备下的元件统一按
+设备版本命名，用来让同一型号的多个版本共存于同一目录（Java 版没有这个能力，
+默认不传，因此单版本输出仍与 Java 逐字节一致）。
+
 用法（主要用于调试比对）：
 
     python3 scripts/xiot_codegen.py --spec <json|dir> --out <dir>
@@ -665,9 +669,18 @@ def _repeated_iids(values) -> set[int]:
 
 
 class PropertyView:
-    def __init__(self, prop: SpecProperty, repeated: bool) -> None:
+    # version 不为 None 时用它替代元件自身 URN 的版本号做命名，
+    # 使同一型号的多个版本可以在同一目录下共存（见 generate 的 namespace_versions）。
+    def __init__(
+        self, prop: SpecProperty, repeated: bool, version: int | None = None
+    ) -> None:
         self.prop = prop
         self.repeated = repeated
+        self._version = version
+
+    def _name_version(self) -> int:
+        version = self._version
+        return self.prop.urn.version if version is None else version
 
     def _type_name(self) -> str:
         urn = self.prop.urn
@@ -675,12 +688,12 @@ class PropertyView:
 
     def file_name(self) -> str:
         urn = self.prop.urn
-        name = get_file_name(urn.type_name, self._type_name(), urn.version)
+        name = get_file_name(urn.type_name, self._type_name(), self._name_version())
         return _with_digit_prefix(name)
 
     def class_name(self) -> str:
         urn = self.prop.urn
-        name = get_class_name(urn.type_name, self._type_name(), urn.version)
+        name = get_class_name(urn.type_name, self._type_name(), self._name_version())
         return _with_digit_prefix(name)
 
     def instance_name(self) -> str:
@@ -738,8 +751,15 @@ class PropertyView:
 
 
 class ArgumentView(PropertyView):
-    def __init__(self, prop: SpecProperty, repeated: bool, minimum: int, maximum: int) -> None:
-        super().__init__(prop, repeated)
+    def __init__(
+        self,
+        prop: SpecProperty,
+        repeated: bool,
+        minimum: int,
+        maximum: int,
+        version: int | None = None,
+    ) -> None:
+        super().__init__(prop, repeated, version)
         self.min_repeat = minimum
         self.max_repeat = maximum
 
@@ -759,10 +779,16 @@ class ActionView:
         action: SpecAction,
         repeated: bool,
         properties: dict[int, PropertyView],
+        version: int | None = None,
     ) -> None:
         self.action = action
         self.repeated = repeated
         self._properties = properties
+        self._version = version
+
+    def _name_version(self) -> int:
+        version = self._version
+        return self.action.urn.version if version is None else version
 
     def _type_name(self) -> str:
         urn = self.action.urn
@@ -770,11 +796,11 @@ class ActionView:
 
     def file_name(self) -> str:
         urn = self.action.urn
-        return get_file_name(urn.type_name, self._type_name(), urn.version)
+        return get_file_name(urn.type_name, self._type_name(), self._name_version())
 
     def class_name(self) -> str:
         urn = self.action.urn
-        return get_class_name(urn.type_name, self._type_name(), urn.version)
+        return get_class_name(urn.type_name, self._type_name(), self._name_version())
 
     def instance_name(self) -> str:
         urn = self.action.urn
@@ -802,6 +828,7 @@ class ActionView:
                     prop.repeated,
                     argument.min_repeat,
                     argument.max_repeat,
+                    self._version,
                 )
             )
         return result
@@ -833,10 +860,16 @@ class EventView:
         event: SpecEvent,
         repeated: bool,
         properties: dict[int, PropertyView],
+        version: int | None = None,
     ) -> None:
         self.event = event
         self.repeated = repeated
         self._properties = properties
+        self._version = version
+
+    def _name_version(self) -> int:
+        version = self._version
+        return self.event.urn.version if version is None else version
 
     def _type_name(self) -> str:
         urn = self.event.urn
@@ -844,11 +877,11 @@ class EventView:
 
     def file_name(self) -> str:
         urn = self.event.urn
-        return get_file_name(urn.type_name, self._type_name(), urn.version)
+        return get_file_name(urn.type_name, self._type_name(), self._name_version())
 
     def class_name(self) -> str:
         urn = self.event.urn
-        return get_class_name(urn.type_name, self._type_name(), urn.version)
+        return get_class_name(urn.type_name, self._type_name(), self._name_version())
 
     def instance_name(self) -> str:
         urn = self.event.urn
@@ -876,6 +909,7 @@ class EventView:
                     prop.repeated,
                     argument.min_repeat,
                     argument.max_repeat,
+                    self._version,
                 )
             )
         return result
@@ -907,24 +941,29 @@ class EventView:
 
 
 class ServiceView:
-    def __init__(self, service: SpecService, repeated: bool) -> None:
+    def __init__(
+        self, service: SpecService, repeated: bool, version: int | None = None
+    ) -> None:
         self.service = service
         self.repeated = repeated
+        self._version = version
         self._property_views: list[PropertyView] = []
         repeated_props = _repeated_iids(service.properties.values())
         for prop in service.properties.values():
-            self._property_views.append(PropertyView(prop, prop.iid in repeated_props))
+            self._property_views.append(
+                PropertyView(prop, prop.iid in repeated_props, version)
+            )
         self._property_map = {view.iid(): view for view in self._property_views}
 
         repeated_actions = _repeated_iids(service.actions.values())
         self._action_views = [
-            ActionView(action, action.iid in repeated_actions, self._property_map)
+            ActionView(action, action.iid in repeated_actions, self._property_map, version)
             for action in service.actions.values()
         ]
 
         repeated_events = _repeated_iids(service.events.values())
         self._event_views = [
-            EventView(event, event.iid in repeated_events, self._property_map)
+            EventView(event, event.iid in repeated_events, self._property_map, version)
             for event in service.events.values()
         ]
 
@@ -937,10 +976,13 @@ class ServiceView:
 
     def file_name(self) -> str:
         urn = self.service.urn
-        return get_file_name(urn.type_name, self._type_name(), urn.version)
+        version = urn.version if self._version is None else self._version
+        return get_file_name(urn.type_name, self._type_name(), version)
 
     def class_name(self) -> str:
         urn = self.service.urn
+        if self._version is not None:
+            return get_class_name(urn.type_name, self._type_name(), self._version)
         version = urn.version
         for prop in self.service.properties.values():
             version = max(version, prop.urn.version)
@@ -981,12 +1023,12 @@ class ServiceView:
 
 
 class DeviceView:
-    def __init__(self, device: SpecDevice) -> None:
+    def __init__(self, device: SpecDevice, version: int | None = None) -> None:
         self.device = device
         self.clazz = DeviceClazz(device.urn)
         repeated = _repeated_iids(device.services.values())
         self._services = [
-            ServiceView(service, service.iid in repeated)
+            ServiceView(service, service.iid in repeated, version)
             for service in device.services.values()
         ]
 
@@ -1788,16 +1830,31 @@ def _write(path: Path, content: str) -> None:
     path.write_text(content, encoding="utf-8")
 
 
-def generate(instances: list[dict], out_root: Path) -> list[tuple[str, str]]:
-    """生成设备代码，返回 [(module, class), ...]（按输入顺序）。"""
+def generate(
+    instances: list[dict],
+    out_root: Path,
+    namespace_versions: dict[str, int] | None = None,
+) -> list[tuple[str, str]]:
+    """生成设备代码，返回 [(module, class), ...]（按输入顺序）。
+
+    namespace_versions 以设备 URN 为键、版本号为值。命中时该设备下的服务/属性/
+    动作/事件统一用这个版本号命名（而不用各自 URN 里的版本号），使同一型号的
+    多个版本可以落在同一目录而不互相覆盖。键未命中时保持与 xiot-codegen 一致
+    的命名。
+    """
     out_root = Path(out_root)
     out_root.mkdir(parents=True, exist_ok=True)
     _write(out_root / "device_mapping.py", DEVICE_MAPPING_PY)
 
+    namespace_versions = namespace_versions or {}
     entries: list[tuple[str, str]] = []
     for data in instances:
         device = SpecDevice(data)
-        view = DeviceView(device)
+        # 先按规范化后的 URN 查找，再退回原始 type 字段（大小写可能不同）。
+        version = namespace_versions.get(str(device.urn))
+        if version is None:
+            version = namespace_versions.get(str(data.get("type") or ""))
+        view = DeviceView(device, version)
         clazz = view.clazz
 
         organization_dir = out_root / clazz.organization

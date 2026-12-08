@@ -6,7 +6,8 @@
     2. 按 lifecycle 过滤产品下的功能定义（instance）；
     3. 调用 V1_xiot_getInstance 逐个拉取功能定义；
     4. 用内置的 xiot_codegen 模块生成 Python 控制端代码（与
-       xiot-support-code-generator-python 的输出逐字节一致，无需安装 Java CLI）；
+       xiot-support-code-generator-python 的输出逐字节一致，无需安装 Java CLI；
+       同一型号有多个版本时会把各版本一起生成，见 plan_namespace_versions）；
     5. 删除目标包下的旧设备代码并写入新代码，同时重建 __init__.py 注册文件。
 
 用法示例：
@@ -307,30 +308,35 @@ def type_folder_key(device_type: str) -> "tuple[tuple[str, str, str], int] | tup
     return key, int(parts[7])
 
 
-def collapse_versions(selected: "dict[str, str]") -> "dict[str, str]":
-    """同一 <组织>/<类型>/<型号> 存在多个版本时只保留最高版本。
+def plan_namespace_versions(selected: "dict[str, str]") -> "dict[str, int]":
+    """同一 <组织>/<类型>/<型号> 有多个版本时，返回各设备 URN 的命名版本号。
 
-    xiot-codegen 把所有版本写在同一个型号目录中，不同版本的服务文件会相互覆盖，
-    导致低版本设备 import 到高版本的服务类而失败，因此这里只保留最高版本。
+    xiot-codegen 默认按元件（服务/属性/动作/事件）自身 URN 的版本号命名文件，
+    同一型号的多个版本会写进同一个型号目录，版本号相同的元件文件相互覆盖，
+    导致低版本设备 import 到高版本的服务类而失败。
+
+    因此对多版本型号，这里让每个版本下的元件统一使用设备自身的版本号命名：
+    V1 仍是不带后缀（get_file_name 对版本 1 不加后缀），V2 起加 _v2/V2 后缀。
+    这样设备类（device_<型号>_v2.py）与它引用的服务文件后缀一致、互不覆盖，
+    多个版本可以放在同一型号目录中。只有一个版本时返回空，保持原有命名。
     """
-    best: dict[tuple[str, str, str], tuple[int, str]] = {}
+    groups: dict[tuple[str, str, str], list[tuple[int, str]]] = {}
     for device_type in selected:
         key, version = type_folder_key(device_type)
         if key is None:
             continue
-        current = best.get(key)
-        if current is None or version > current[0]:
-            best[key] = (version, device_type)
+        groups.setdefault(key, []).append((version, device_type))
 
-    winners = {device_type for _, device_type in best.values()}
-    result: dict[str, str] = {}
-    for device_type, lifecycle in selected.items():
-        key, _ = type_folder_key(device_type)
-        if key is None or device_type in winners:
-            result[device_type] = lifecycle
-        else:
-            log(f"[skip] {device_type}：同型号存在更高版本，跳过以免服务文件被覆盖")
-    return result
+    namespaces: dict[str, int] = {}
+    for key, members in groups.items():
+        versions = sorted({version for version, _ in members})
+        if len(versions) < 2:
+            continue
+        folder = "/".join(key)
+        log(f"[multi-version] {folder}: 生成 {len(members)} 个版本 {versions}")
+        for version, device_type in members:
+            namespaces[device_type] = version
+    return namespaces
 
 
 def fetch_specs(client: JoyClient, selected: dict[str, str]) -> "dict[str, dict]":
@@ -433,10 +439,11 @@ def main(argv: list[str] | None = None) -> int:
     log(f"共 {len(products)} 个产品")
 
     selected = select_instances(products, args.lifecycles, args.orgs)
-    selected = collapse_versions(selected)
     if not selected:
         raise SystemExit("没有符合 lifecycle 条件的功能定义，未做任何修改。")
     log(f"命中 {len(selected)} 个功能定义")
+
+    namespace_versions = plan_namespace_versions(selected)
 
     missing: list[str] = []
     generated: "dict[str, dict[str, str]]" = {}
@@ -455,7 +462,7 @@ def main(argv: list[str] | None = None) -> int:
             if spec is None:
                 continue
             try:
-                module, class_name = generate([spec], out_dir)[0]
+                module, class_name = generate([spec], out_dir, namespace_versions)[0]
             except Exception as exc:  # 与 CLI 一致：单个实例失败不影响其它设备
                 log(f"[skip] {device_type}: 生成失败: {exc}")
                 continue

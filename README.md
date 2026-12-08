@@ -60,9 +60,15 @@ Notes:
 
 - Filtering is based on the lifecycle of each device function definition
   (instance).
-- When a model has multiple versions, only the highest version is kept: the
-  generator writes all versions into the same model directory, so service
-  files from different versions would overwrite each other.
+- When a model has multiple versions (for example V1 and V2 with the same
+  `<organization>/<type>/<model>` folder), every selected version is generated
+  into that same model directory. The elements under each version are named
+  with the device version suffix, so `device_foo.py` and `device_foo_v2.py`
+  reference `service_bar.py` and `service_bar_v2.py` respectively and do not
+  overwrite each other. A model with a single version keeps the original
+  codegen naming.
+- To pick up versions that are not released yet, include their lifecycle, e.g.
+  `./update lifecycle=released,preview`.
 - Only subdirectories (organization directories) of the target package are
   deleted; `__init__.py` is rebuilt and `device_mapping.py` is overwritten by
   the generated result.
