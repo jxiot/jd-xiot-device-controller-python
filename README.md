@@ -16,3 +16,29 @@ python tests/typedef/definition/urn/test_action_type.py
 python -m build
 twine upload dist/*
 ```
+
+# update device code
+从京东 xIoT API 拉取产品功能定义，删除并重新生成 `src/xiot_core_device_controller`
+下的控制端设备代码。
+
+代码生成由 `scripts/xiot_codegen.py` 内置实现（`xiot-codegen` 的纯 Python 重写，
+输出与 Java 版逐字节一致），无需安装 Java CLI。
+
+```bash
+# 默认只生成已上线（released）设备
+./update
+
+# 按功能定义状态过滤（development / preview / released；published 视为 released，all 表示全部）
+./update lifecycle=development,preview,released
+
+# 只处理指定组织，先预览不落盘
+./update --org jd,arrow --dry-run
+```
+
+说明：
+
+- 过滤依据是每个设备功能定义（instance）自身的 lifecycle。
+- 同一型号存在多个版本时只保留最高版本：生成器把所有版本写在同一个型号目录里，
+  不同版本的服务文件会相互覆盖。
+- 仅会删除目标包下的子目录（组织目录），并重建 `__init__.py`；
+  `device_mapping.py` 由生成结果覆盖。

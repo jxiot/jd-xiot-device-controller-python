@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# 重新生成 src/xiot_core_device_controller 下的设备代码。
+#
+# 用法:
+#   ./update                                   # 只生成已上线（released）设备
+#   ./update lifecycle=development,preview,released
+#   ./update --lifecycle published --dry-run
+#
+# 需要 PATH 中存在 xiot-codegen，可用 --codegen 或 XIOT_CODEGEN 指定。
+set -euo pipefail
+
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec python3 "$here/scripts/update_devices.py" "$@"
