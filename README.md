@@ -1,4 +1,4 @@
-# jd-xiot-device-controller-python
+# jd-xiot-device-controller
 JD xIoT device controller library for Python 3.10+
 
 This package depends on [`jd-xiot-core`](https://pypi.org/project/jd-xiot-core/)
@@ -6,7 +6,7 @@ This package depends on [`jd-xiot-core`](https://pypi.org/project/jd-xiot-core/)
 
 # Install
 ```bash
-pip install jd-xiot-device-controller-python
+pip install jd-xiot-device-controller
 
 # or install from source
 pip install -e .
@@ -23,8 +23,8 @@ project, and pushes of `v*` tags build and publish to PyPI via Trusted
 Publishing.
 
 ```bash
-git tag v0.1.1
-git push origin v0.1.1
+git tag v0.1.2
+git push origin v0.1.2
 ```
 
 You can also publish manually:
