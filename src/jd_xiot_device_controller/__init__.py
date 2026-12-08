@@ -21,7 +21,9 @@ from .jd._switch._jdzn1kg04lf.device_jdzn1kg04lf import DeviceJdzn1kg04lf
 from .jd._switch._jdzn2kg05lf.device_jdzn2kg05lf import DeviceJdzn2kg05lf
 from .jd._switch._jdzn3kg06lf.device_jdzn3kg06lf import DeviceJdzn3kg06lf
 from .jd._gateway._jdzhp02qs.device_jdzhp02qs_v2 import DeviceJdzhp02qsV2
+from .jd._gateway._jdzhp02qs.device_jdzhp02qs import DeviceJdzhp02qs
 from .jd._gateway._jdzhp01qs.device_jdzhp01qs_v2 import DeviceJdzhp01qsV2
+from .jd._gateway._jdzhp01qs.device_jdzhp01qs import DeviceJdzhp01qs
 from .jd._light._jdznsd02sy.device_jdznsd02sy import DeviceJdznsd02sy
 from .jd._light._jdznsd03sy.device_jdznsd03sy import DeviceJdznsd03sy
 from .jd._light._qilledai.device_qil_led_ai import DeviceQilLedAi
@@ -97,7 +99,9 @@ __all__ = [
     "DeviceJdzn2kg05lf",
     "DeviceJdzn3kg06lf",
     "DeviceJdzhp02qsV2",
+    "DeviceJdzhp02qs",
     "DeviceJdzhp01qsV2",
+    "DeviceJdzhp01qs",
     "DeviceJdznsd02sy",
     "DeviceJdznsd03sy",
     "DeviceQilLedAi",

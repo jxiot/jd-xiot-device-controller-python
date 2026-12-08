@@ -5,11 +5,11 @@ from jd_xiot_core.spec.typedef.operation.argument_operation import ArgumentOpera
 from jd_xiot_core.spec.typedef.definition.urn.action_type import ActionType
 from jd_xiot_core.support.typedef.controller.action_controller import ActionController
 
-from ..properties.property_rule_name import PropertyRuleName
+from ..properties.property_rule_name_v2 import PropertyRuleNameV2
 from ..properties.property_scene_display_config_v2 import PropertySceneDisplayConfigV2
-from ..properties.property_rule_id import PropertyRuleId
-from ..properties.property_roomid import PropertyRoomid
-from ..properties.property_r_description import PropertyRDescription
+from ..properties.property_rule_id_v2 import PropertyRuleIdV2
+from ..properties.property_roomid_v2 import PropertyRoomidV2
+from ..properties.property_r_description_v2 import PropertyRDescriptionV2
 
 
 import logging
@@ -32,20 +32,20 @@ class ActionEditRuleAdditionalV2(ActionController):
         arguments: Dict[int, ArgumentOperation] = {}
 
         if property_rule_name is None:
-            arguments[PropertyRuleName.IID] = ArgumentOperation(PropertyRuleName.IID, value = property_rule_name)
+            arguments[PropertyRuleNameV2.IID] = ArgumentOperation(PropertyRuleNameV2.IID, value = property_rule_name)
 
         if property_scene_display_config is None:
             arguments[PropertySceneDisplayConfigV2.IID] = ArgumentOperation(PropertySceneDisplayConfigV2.IID, value = property_scene_display_config)
 
         if property_rule_id is None:
             raise ValueError("参数property_rule_id不能为空")
-        arguments[PropertyRuleId.IID] = ArgumentOperation(piid = PropertyRuleId.IID, value = property_rule_id)
+        arguments[PropertyRuleIdV2.IID] = ArgumentOperation(piid = PropertyRuleIdV2.IID, value = property_rule_id)
 
         if property_roomid is None:
-            arguments[PropertyRoomid.IID] = ArgumentOperation(PropertyRoomid.IID, value = property_roomid)
+            arguments[PropertyRoomidV2.IID] = ArgumentOperation(PropertyRoomidV2.IID, value = property_roomid)
 
         if property_r_description is None:
-            arguments[PropertyRDescription.IID] = ArgumentOperation(PropertyRDescription.IID, value = property_r_description)
+            arguments[PropertyRDescriptionV2.IID] = ArgumentOperation(PropertyRDescriptionV2.IID, value = property_r_description)
 
         invocation: Optional[ActionInvokerWrapper] = self.invoker
         if invocation is None:

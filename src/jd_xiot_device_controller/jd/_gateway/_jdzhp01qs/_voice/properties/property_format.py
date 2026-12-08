@@ -23,24 +23,25 @@ class PropertyFormat(PropertyController[int]):
             fmt = DataFormat.UINT8
         )
         self.description["en-US"] = "Format"
+        self.description["zh-TW"] = ""
         self.description["zh-CN"] = "格式"
 
         value_list: list[ValueDefinition[int]] = []
         desc_0: Dict[str, str] = {
-            "en-US": "HTTP Audio URL",
-            "zh-CN": "HTTP Audio URL",
+            "en-US": "",
+            "zh-CN": "",
         }
         value_list.append(ValueDefinition(fmt = DataFormat.UINT8, raw_value = 0, description = desc_0))
 
         desc_1: Dict[str, str] = {
-            "en-US": "Base64 PCM Audio",
-            "zh-CN": "Base64 PCM Audio",
+            "en-US": "",
+            "zh-CN": "",
         }
         value_list.append(ValueDefinition(fmt = DataFormat.UINT8, raw_value = 1, description = desc_1))
 
         desc_2: Dict[str, str] = {
-            "en-US": "TEXT",
-            "zh-CN": "TEXT",
+            "en-US": "",
+            "zh-CN": "",
         }
         value_list.append(ValueDefinition(fmt = DataFormat.UINT8, raw_value = 2, description = desc_2))
 

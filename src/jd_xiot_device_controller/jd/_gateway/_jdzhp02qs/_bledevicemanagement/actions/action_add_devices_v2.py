@@ -5,9 +5,9 @@ from jd_xiot_core.spec.typedef.operation.argument_operation import ArgumentOpera
 from jd_xiot_core.spec.typedef.definition.urn.action_type import ActionType
 from jd_xiot_core.support.typedef.controller.action_controller import ActionController
 
-from ..properties.property_did import PropertyDid
+from ..properties.property_did_v2 import PropertyDidV2
 
-from ..properties.property_did import PropertyDid
+from ..properties.property_did_v2 import PropertyDidV2
 
 import logging
 
@@ -29,11 +29,11 @@ class ActionAddDevicesV2(ActionController):
         property_dids: list[str]
 
         def __init__(self, result: Dict[int, ArgumentOperation]):
-            _3: Optional[ArgumentOperation] = result[PropertyDid.IID]
+            _3: Optional[ArgumentOperation] = result[PropertyDidV2.IID]
             if _3 is not None:
                 self.property_dids = [str(item) for item in _3.values]
             else:
-                _LOGGER.error("result error, not found: %s.IID}", PropertyDid)
+                _LOGGER.error("result error, not found: %s.IID}", PropertyDidV2)
 
             return
 
@@ -43,7 +43,7 @@ class ActionAddDevicesV2(ActionController):
 
         if property_dids is None or len(property_dids) == 0:
             raise ValueError("参数property_dids不能为空")
-        arguments[PropertyDid.IID] = ArgumentOperation(piid = PropertyDid.IID, values = property_dids)
+        arguments[PropertyDidV2.IID] = ArgumentOperation(piid = PropertyDidV2.IID, values = property_dids)
 
         invocation: Optional[ActionInvokerWrapper] = self.invoker
         if invocation is None:

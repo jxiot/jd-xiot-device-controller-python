@@ -26,5 +26,5 @@ class PropertyName(PropertyController[str]):
         self.description["zh-CN"] = "名称"
 
 
-        self.defaultValue = "按键面板 2 按键 2"
+        self.defaultValue = "按键面板 1 按键 8"
 
