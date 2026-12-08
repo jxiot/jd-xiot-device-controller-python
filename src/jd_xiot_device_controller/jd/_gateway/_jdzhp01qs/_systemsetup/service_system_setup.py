@@ -1,5 +1,5 @@
-from xiot_core.spec.typedef.definition.urn.service_type import ServiceType
-from xiot_core.support.typedef.controller.service_controller import ServiceController
+from jd_xiot_core.spec.typedef.definition.urn.service_type import ServiceType
+from jd_xiot_core.support.typedef.controller.service_controller import ServiceController
 
 from .actions.action_reboot_system import ActionRebootSystem
 from .actions.action_logout import ActionLogout

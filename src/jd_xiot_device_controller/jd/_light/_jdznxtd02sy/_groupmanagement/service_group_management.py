@@ -1,5 +1,5 @@
-from xiot_core.spec.typedef.definition.urn.service_type import ServiceType
-from xiot_core.support.typedef.controller.service_controller import ServiceController
+from jd_xiot_core.spec.typedef.definition.urn.service_type import ServiceType
+from jd_xiot_core.support.typedef.controller.service_controller import ServiceController
 
 from .actions.action_add_devices_to_group import ActionAddDevicesToGroup
 from .actions.action_remove_devices_from_group import ActionRemoveDevicesFromGroup

@@ -1,13 +1,13 @@
 from typing import Optional, Dict
 
-from xiot_core.spec.typedef.definition.property.access import Access
-from xiot_core.spec.typedef.definition.property.data.data_format import DataFormat
-from xiot_core.spec.typedef.definition.property.data.value.vcombination import Vcombination
-from xiot_core.spec.typedef.definition.property.value_range import ValueRange
-from xiot_core.spec.typedef.definition.property.value_list import ValueList
-from xiot_core.spec.typedef.definition.property.value_definition import ValueDefinition
-from xiot_core.spec.typedef.definition.urn.property_type import PropertyType
-from xiot_core.support.typedef.controller.property_controller import PropertyController
+from jd_xiot_core.spec.typedef.definition.property.access import Access
+from jd_xiot_core.spec.typedef.definition.property.data.data_format import DataFormat
+from jd_xiot_core.spec.typedef.definition.property.data.value.vcombination import Vcombination
+from jd_xiot_core.spec.typedef.definition.property.value_range import ValueRange
+from jd_xiot_core.spec.typedef.definition.property.value_list import ValueList
+from jd_xiot_core.spec.typedef.definition.property.value_definition import ValueDefinition
+from jd_xiot_core.spec.typedef.definition.urn.property_type import PropertyType
+from jd_xiot_core.support.typedef.controller.property_controller import PropertyController
 
 from .property_rule_name import PropertyRuleName
 from .property_rule_id import PropertyRuleId

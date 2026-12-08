@@ -1,5 +1,5 @@
-from xiot_core.spec.typedef.definition.urn.service_type import ServiceType
-from xiot_core.support.typedef.controller.service_controller import ServiceController
+from jd_xiot_core.spec.typedef.definition.urn.service_type import ServiceType
+from jd_xiot_core.support.typedef.controller.service_controller import ServiceController
 
 from .actions.action_increase_the_temperature import ActionIncreaseTheTemperature
 from .actions.action_decrease_the_temperature import ActionDecreaseTheTemperature

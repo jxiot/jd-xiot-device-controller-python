@@ -1,5 +1,5 @@
-from xiot_core.spec.typedef.definition.urn.service_type import ServiceType
-from xiot_core.support.typedef.controller.service_controller import ServiceController
+from jd_xiot_core.spec.typedef.definition.urn.service_type import ServiceType
+from jd_xiot_core.support.typedef.controller.service_controller import ServiceController
 
 from .actions.action_upgrade_firmware import ActionUpgradeFirmware
 from .actions.action_get_latest_firmware import ActionGetLatestFirmware

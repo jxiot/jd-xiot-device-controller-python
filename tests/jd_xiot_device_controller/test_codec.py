@@ -1,6 +1,6 @@
 import unittest
 
-from xiot_core.spec.codec.instance.device_instance_codec import DeviceInstanceCodec
+from jd_xiot_core.spec.codec.instance.device_instance_codec import DeviceInstanceCodec
 from jd_xiot_device_controller import DeviceJdznxtd01sy
 
 class TestDeviceInstanceCodec(unittest.TestCase):

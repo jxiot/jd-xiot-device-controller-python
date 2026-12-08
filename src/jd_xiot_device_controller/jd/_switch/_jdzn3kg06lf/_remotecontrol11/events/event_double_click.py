@@ -1,9 +1,9 @@
 from typing import Optional, Callable
 
-from xiot_core.spec.typedef.definition.urn.event_type import EventType
-from xiot_core.spec.typedef.operation.argument_operation import ArgumentOperation
-from xiot_core.spec.typedef.operation.event_operation import EventOperation
-from xiot_core.support.typedef.controller.event_controller import EventController
+from jd_xiot_core.spec.typedef.definition.urn.event_type import EventType
+from jd_xiot_core.spec.typedef.operation.argument_operation import ArgumentOperation
+from jd_xiot_core.spec.typedef.operation.event_operation import EventOperation
+from jd_xiot_core.support.typedef.controller.event_controller import EventController
 
 
 # 双击

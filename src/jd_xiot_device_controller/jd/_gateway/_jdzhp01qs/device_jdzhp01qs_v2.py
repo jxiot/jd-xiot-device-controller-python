@@ -1,7 +1,7 @@
 from ....device_mapping import register_device
 
-from xiot_core.spec.typedef.definition.urn.device_type import DeviceType
-from xiot_core.support.typedef.controller.device_controller import DeviceController
+from jd_xiot_core.spec.typedef.definition.urn.device_type import DeviceType
+from jd_xiot_core.support.typedef.controller.device_controller import DeviceController
 
 from ._button128.service_button128 import ServiceButton128
 from ._deviceinformation.service_device_information import ServiceDeviceInformation

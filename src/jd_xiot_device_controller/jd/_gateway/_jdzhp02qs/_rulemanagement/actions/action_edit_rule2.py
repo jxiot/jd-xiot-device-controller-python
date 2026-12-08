@@ -1,9 +1,9 @@
 from typing import Optional, Dict
 
-from xiot_core.support.typedef.controller.operator.action_invoker_wrapper import ActionInvokerWrapper
-from xiot_core.spec.typedef.operation.argument_operation import ArgumentOperation
-from xiot_core.spec.typedef.definition.urn.action_type import ActionType
-from xiot_core.support.typedef.controller.action_controller import ActionController
+from jd_xiot_core.support.typedef.controller.operator.action_invoker_wrapper import ActionInvokerWrapper
+from jd_xiot_core.spec.typedef.operation.argument_operation import ArgumentOperation
+from jd_xiot_core.spec.typedef.definition.urn.action_type import ActionType
+from jd_xiot_core.support.typedef.controller.action_controller import ActionController
 
 from ..properties.property_iconid import PropertyIconid
 from ..properties.property_rule_name import PropertyRuleName

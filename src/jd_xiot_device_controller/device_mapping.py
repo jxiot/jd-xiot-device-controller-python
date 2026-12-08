@@ -7,7 +7,7 @@ from typing import Optional
 
 import logging
 
-from xiot_core.support.typedef.controller.device_controller import DeviceController
+from jd_xiot_core.support.typedef.controller.device_controller import DeviceController
 
 _LOGGER = logging.getLogger(__name__)
 

@@ -3,7 +3,7 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "jd-xiot-device-controller"
+name = "jd-xiot-device-controller-python"
 version = "0.1.0"
 description = "JD xIoT device controller for Python"
 readme = "README.md"
@@ -19,7 +19,7 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
 ]
 dependencies = [
-    "xiot-core>=0.0.14"
+    "jd-xiot-core>=0.0.15"
 ]
 
 [project.urls]

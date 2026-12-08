@@ -11,6 +11,8 @@ DeviceControllerPythonGenerator：读取产品功能定义（DeviceInstance JSON
 * SpecTypeUtils / DeviceClazz 的命名规则；
 * 各 FreeMarker 模板的空白处理结果（含模板自身的 bug）。
 
+与 Java 版唯一的差异：生成的 import 使用 `jd_xiot_core`（PyPI 包 jd-xiot-core）。
+
 用法（主要用于调试比对）：
 
     python3 scripts/xiot_codegen.py --spec <json|dir> --out <dir>
@@ -1038,9 +1040,9 @@ def render_device(view: DeviceView) -> str:
     lines: list[str] = []
     lines.append("from ....device_mapping import register_device")
     lines.append("")
-    lines.append("from xiot_core.spec.typedef.definition.urn.device_type import DeviceType")
+    lines.append("from jd_xiot_core.spec.typedef.definition.urn.device_type import DeviceType")
     lines.append(
-        "from xiot_core.support.typedef.controller.device_controller import DeviceController"
+        "from jd_xiot_core.support.typedef.controller.device_controller import DeviceController"
     )
     lines.append("")
     for service in view.services():
@@ -1077,9 +1079,9 @@ def render_device(view: DeviceView) -> str:
 def render_service(view: ServiceView, member_properties) -> str:
     class_name = view.class_name()
     lines: list[str] = []
-    lines.append("from xiot_core.spec.typedef.definition.urn.service_type import ServiceType")
+    lines.append("from jd_xiot_core.spec.typedef.definition.urn.service_type import ServiceType")
     lines.append(
-        "from xiot_core.support.typedef.controller.service_controller import ServiceController"
+        "from jd_xiot_core.support.typedef.controller.service_controller import ServiceController"
     )
     lines.append("")
 
@@ -1201,26 +1203,26 @@ def render_property(prop: PropertyView, members: list[PropertyView]) -> str:
     lines: list[str] = []
     lines.append("from typing import Optional, Dict")
     lines.append("")
-    lines.append("from xiot_core.spec.typedef.definition.property.access import Access")
+    lines.append("from jd_xiot_core.spec.typedef.definition.property.access import Access")
     lines.append(
-        "from xiot_core.spec.typedef.definition.property.data.data_format import DataFormat"
+        "from jd_xiot_core.spec.typedef.definition.property.data.data_format import DataFormat"
     )
     if combo:
         lines.append(
-            "from xiot_core.spec.typedef.definition.property.data.value.vcombination import Vcombination"
+            "from jd_xiot_core.spec.typedef.definition.property.data.value.vcombination import Vcombination"
         )
     lines.append(
-        "from xiot_core.spec.typedef.definition.property.value_range import ValueRange"
+        "from jd_xiot_core.spec.typedef.definition.property.value_range import ValueRange"
     )
-    lines.append("from xiot_core.spec.typedef.definition.property.value_list import ValueList")
+    lines.append("from jd_xiot_core.spec.typedef.definition.property.value_list import ValueList")
     lines.append(
-        "from xiot_core.spec.typedef.definition.property.value_definition import ValueDefinition"
-    )
-    lines.append(
-        "from xiot_core.spec.typedef.definition.urn.property_type import PropertyType"
+        "from jd_xiot_core.spec.typedef.definition.property.value_definition import ValueDefinition"
     )
     lines.append(
-        "from xiot_core.support.typedef.controller.property_controller import PropertyController"
+        "from jd_xiot_core.spec.typedef.definition.urn.property_type import PropertyType"
+    )
+    lines.append(
+        "from jd_xiot_core.support.typedef.controller.property_controller import PropertyController"
     )
     lines.append("")
     if combo:
@@ -1330,14 +1332,14 @@ def render_action(action: ActionView) -> str:
     lines.append("from typing import Optional, Dict")
     lines.append("")
     lines.append(
-        "from xiot_core.support.typedef.controller.operator.action_invoker_wrapper import ActionInvokerWrapper"
+        "from jd_xiot_core.support.typedef.controller.operator.action_invoker_wrapper import ActionInvokerWrapper"
     )
     lines.append(
-        "from xiot_core.spec.typedef.operation.argument_operation import ArgumentOperation"
+        "from jd_xiot_core.spec.typedef.operation.argument_operation import ArgumentOperation"
     )
-    lines.append("from xiot_core.spec.typedef.definition.urn.action_type import ActionType")
+    lines.append("from jd_xiot_core.spec.typedef.definition.urn.action_type import ActionType")
     lines.append(
-        "from xiot_core.support.typedef.controller.action_controller import ActionController"
+        "from jd_xiot_core.support.typedef.controller.action_controller import ActionController"
     )
     lines.append("")
     for arg in arguments_in:
@@ -1525,13 +1527,13 @@ def render_event(event: EventView) -> str:
     lines: list[str] = []
     lines.append("from typing import Optional, Callable")
     lines.append("")
-    lines.append("from xiot_core.spec.typedef.definition.urn.event_type import EventType")
+    lines.append("from jd_xiot_core.spec.typedef.definition.urn.event_type import EventType")
     lines.append(
-        "from xiot_core.spec.typedef.operation.argument_operation import ArgumentOperation"
+        "from jd_xiot_core.spec.typedef.operation.argument_operation import ArgumentOperation"
     )
-    lines.append("from xiot_core.spec.typedef.operation.event_operation import EventOperation")
+    lines.append("from jd_xiot_core.spec.typedef.operation.event_operation import EventOperation")
     lines.append(
-        "from xiot_core.support.typedef.controller.event_controller import EventController"
+        "from jd_xiot_core.support.typedef.controller.event_controller import EventController"
     )
     lines.append("")
     for arg in arguments:
@@ -1739,7 +1741,7 @@ DEVICE_MAPPING_PY = (
     "\n"
     "import logging\n"
     "\n"
-    "from xiot_core.support.typedef.controller.device_controller import DeviceController\n"
+    "from jd_xiot_core.support.typedef.controller.device_controller import DeviceController\n"
     "\n"
     "_LOGGER = logging.getLogger(__name__)\n"
     "\n"
