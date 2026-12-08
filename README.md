@@ -15,6 +15,7 @@ pip install -e .
 # Run tests
 ```bash
 python tests/jd_xiot_device_controller/test_codec.py
+python tests/jd_xiot_device_controller/test_xiot_codegen.py
 ```
 
 # Publish
@@ -72,3 +73,6 @@ Notes:
 - Only subdirectories (organization directories) of the target package are
   deleted; `__init__.py` is rebuilt and `device_mapping.py` is overwritten by
   the generated result.
+- The device type list in [`DEVICES.md`](DEVICES.md) is regenerated as well,
+  one row per generated device type (the `urn:` URN) with its lifecycle. Use
+  `--doc PATH` to write it elsewhere.

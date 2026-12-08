@@ -137,5 +137,26 @@ class TestPlanNamespaceVersions(unittest.TestCase):
         )
 
 
+class TestDevicesDoc(unittest.TestCase):
+    def test_render_lists_sorted_device_types(self) -> None:
+        v2 = "urn:jd-spec:device:demo:00000001:demo:demo:2"
+        v1 = "urn:jd-spec:device:demo:00000001:demo:demo:1"
+
+        doc = update_devices.render_devices_doc({v2: "released", v1: "preview"})
+
+        self.assertIn("Currently supported device types (2)", doc)
+        self.assertIn(f"| 1 | `{v1}` | preview |", doc)
+        self.assertIn(f"| 2 | `{v2}` | released |", doc)
+
+    def test_write_is_idempotent(self) -> None:
+        devices = {"urn:jd-spec:device:demo:00000001:demo:demo:1": "released"}
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "docs" / "DEVICES.md"
+            update_devices.write_devices_doc(path, devices)
+            first = path.read_text(encoding="utf-8")
+            update_devices.write_devices_doc(path, devices)
+            self.assertEqual(path.read_text(encoding="utf-8"), first)
+
+
 if __name__ == "__main__":
     unittest.main()
