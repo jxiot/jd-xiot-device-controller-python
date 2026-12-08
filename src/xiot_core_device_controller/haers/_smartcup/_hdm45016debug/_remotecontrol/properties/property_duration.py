@@ -1,0 +1,29 @@
+from typing import Optional, Dict
+
+from xiot_core.spec.typedef.definition.property.access import Access
+from xiot_core.spec.typedef.definition.property.data.data_format import DataFormat
+from xiot_core.spec.typedef.definition.property.value_range import ValueRange
+from xiot_core.spec.typedef.definition.property.value_list import ValueList
+from xiot_core.spec.typedef.definition.property.value_definition import ValueDefinition
+from xiot_core.spec.typedef.definition.urn.property_type import PropertyType
+from xiot_core.support.typedef.controller.property_controller import PropertyController
+
+
+
+# 持续时长
+class PropertyDuration(PropertyController[int]):
+    IID: int = 2
+    TYPE: str = "urn:jd-spec:property:duration:00003002:haers:hdm_450_16_debug:1"
+
+    def __init__(self):
+        super().__init__(
+            iid = self.IID,
+            type_ = PropertyType(string = self.TYPE),
+            access = Access(readable=True, writable=False, notifiable=True),
+            fmt = DataFormat.UINT32
+        )
+        self.description["en-US"] = "Duration"
+        self.description["zh-CN"] = "持续时长"
+
+
+

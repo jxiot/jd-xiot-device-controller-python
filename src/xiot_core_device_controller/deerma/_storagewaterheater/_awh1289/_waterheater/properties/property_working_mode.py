@@ -1,0 +1,61 @@
+from typing import Optional, Dict
+
+from xiot_core.spec.typedef.definition.property.access import Access
+from xiot_core.spec.typedef.definition.property.data.data_format import DataFormat
+from xiot_core.spec.typedef.definition.property.value_range import ValueRange
+from xiot_core.spec.typedef.definition.property.value_list import ValueList
+from xiot_core.spec.typedef.definition.property.value_definition import ValueDefinition
+from xiot_core.spec.typedef.definition.urn.property_type import PropertyType
+from xiot_core.support.typedef.controller.property_controller import PropertyController
+
+
+
+# 工作模式
+class PropertyWorkingMode(PropertyController[int]):
+    IID: int = 12
+    TYPE: str = "urn:jd-spec:property:working-mode:0000000c:deerma:awh1289:1"
+
+    def __init__(self):
+        super().__init__(
+            iid = self.IID,
+            type_ = PropertyType(string = self.TYPE),
+            access = Access(readable=True, writable=True, notifiable=True),
+            fmt = DataFormat.UINT8
+        )
+        self.description["en-US"] = "Working Mode"
+        self.description["zh-CN"] = "工作模式"
+
+        value_list: list[ValueDefinition[int]] = []
+        desc_0: Dict[str, str] = {
+            "en-US": "Scheduled",
+            "zh-CN": "预约",
+        }
+        value_list.append(ValueDefinition(fmt = DataFormat.UINT8, raw_value = 1, description = desc_0))
+
+        desc_1: Dict[str, str] = {
+            "en-US": "Bacteria Inhibition",
+            "zh-CN": "抑菌",
+        }
+        value_list.append(ValueDefinition(fmt = DataFormat.UINT8, raw_value = 3, description = desc_1))
+
+        desc_2: Dict[str, str] = {
+            "en-US": "Energy Saving",
+            "zh-CN": "节能",
+        }
+        value_list.append(ValueDefinition(fmt = DataFormat.UINT8, raw_value = 4, description = desc_2))
+
+        desc_3: Dict[str, str] = {
+            "en-US": "Adaptive",
+            "zh-CN": "自适应",
+        }
+        value_list.append(ValueDefinition(fmt = DataFormat.UINT8, raw_value = 5, description = desc_3))
+
+        desc_4: Dict[str, str] = {
+            "en-US": "Instant Heating",
+            "zh-CN": "即时加热",
+        }
+        value_list.append(ValueDefinition(fmt = DataFormat.UINT8, raw_value = 6, description = desc_4))
+
+        self.constraint_value = ValueList(value_list)
+
+

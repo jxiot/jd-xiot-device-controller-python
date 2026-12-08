@@ -7,8 +7,8 @@ from xiot_core.support.typedef.controller.action_controller import ActionControl
 
 from ..properties.property_rule_id import PropertyRuleId
 
-from ..properties.property_rule_info_c import PropertyRuleInfoC
-from ..properties.property_rule_info_c import PropertyRuleInfoCValue
+from ..properties.property_rule_info_c6 import PropertyRuleInfoC6
+from ..properties.property_rule_info_c6 import PropertyRuleInfoC6Value
 
 import logging
 
@@ -27,16 +27,16 @@ class ActionGetRules6(ActionController):
     # Action 出参
     class Result:
         # 规则信息
-        property_rule_info_c: PropertyRuleInfoCValue
+        property_rule_info_c6: PropertyRuleInfoC6Value
 
         def __init__(self, result: Dict[int, ArgumentOperation]):
-            _6: Optional[ArgumentOperation] = result[PropertyRuleInfoC.IID]
+            _6: Optional[ArgumentOperation] = result[PropertyRuleInfoC6.IID]
             if _6 is not None:
                 v = _6.values[0]
                 if isinstance(v, dict):
-                    self.property_rule_info_c = PropertyRuleInfoCValue(v)
+                    self.property_rule_info_c6 = PropertyRuleInfoC6Value(v)
             else:
-                _LOGGER.error("result error, not found: %s.IID}", PropertyRuleInfoC)
+                _LOGGER.error("result error, not found: %s.IID}", PropertyRuleInfoC6)
 
             return
 

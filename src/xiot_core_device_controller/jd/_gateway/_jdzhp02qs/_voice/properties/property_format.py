@@ -41,7 +41,7 @@ class PropertyFormat(PropertyController[int]):
 
         desc_2: Dict[str, str] = {
             "en-US": "TEXT",
-            "zh-CN": "TEXT",
+            "zh-CN": "文本",
         }
         value_list.append(ValueDefinition(fmt = DataFormat.UINT8, raw_value = 2, description = desc_2))
 

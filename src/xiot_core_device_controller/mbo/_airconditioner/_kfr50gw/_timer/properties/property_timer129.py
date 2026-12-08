@@ -1,0 +1,56 @@
+from typing import Optional, Dict
+
+from xiot_core.spec.typedef.definition.property.access import Access
+from xiot_core.spec.typedef.definition.property.data.data_format import DataFormat
+from xiot_core.spec.typedef.definition.property.data.value.vcombination import Vcombination
+from xiot_core.spec.typedef.definition.property.value_range import ValueRange
+from xiot_core.spec.typedef.definition.property.value_list import ValueList
+from xiot_core.spec.typedef.definition.property.value_definition import ValueDefinition
+from xiot_core.spec.typedef.definition.urn.property_type import PropertyType
+from xiot_core.support.typedef.controller.property_controller import PropertyController
+
+from .property_time import PropertyTime
+from .property_on import PropertyOn
+from .property_enabled import PropertyEnabled
+
+class PropertyTimer129Value:
+    property_time: PropertyTime = PropertyTime()
+    property_on: PropertyOn = PropertyOn()
+    property_enabled: PropertyEnabled = PropertyEnabled()
+
+    def __init__(self, value: Optional[Dict[int, object]]) -> None:
+        if value is not None:
+            self.property_time.put_value(value[PropertyTime.IID])
+            self.property_on.put_value(value[PropertyOn.IID])
+            self.property_enabled.put_value(value[PropertyEnabled.IID])
+        return
+
+    def to_map(self) -> Dict[int, object]:
+        _map: Dict[int, object] = {
+            PropertyTime.IID: self.property_time.get_value(),
+            PropertyOn.IID: self.property_on.get_value(),
+            PropertyEnabled.IID: self.property_enabled.get_value(),
+        }
+        return _map
+
+# 定时器20
+class PropertyTimer129(PropertyController[PropertyTimer129Value]):
+    IID: int = 29
+    TYPE: str = "urn:jd-spec:property:timer1:00000fc0:mbo:kfr-50gw:1"
+
+    def __init__(self):
+        super().__init__(
+            iid = self.IID,
+            type_ = PropertyType(string = self.TYPE),
+            access = Access(readable=True, writable=True, notifiable=True),
+            fmt = DataFormat.COMBINATION
+        )
+        self.description["en-US"] = "Timer20"
+        self.description["zh-CN"] = "定时器20"
+
+
+
+    def to_map(self, value: Optional[PropertyTimer129Value]) -> Dict[int, object]:
+        if value is not None:
+            return value.to_map()
+        return {}

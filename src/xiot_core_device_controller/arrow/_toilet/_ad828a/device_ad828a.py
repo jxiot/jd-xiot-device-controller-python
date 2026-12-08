@@ -7,6 +7,7 @@ from ._deviceinformation.service_device_information import ServiceDeviceInformat
 from ._mcuinformation.service_mcu_information import ServiceMcuInformation
 from ._wificonnectivity.service_wifi_connectivity import ServiceWifiConnectivity
 from ._otamanagement.service_ota_management import ServiceOtaManagement
+from ._heartbeat.service_heartbeat import ServiceHeartbeat
 from ._toilet.service_toilet import ServiceToilet
 
 # 箭牌马桶
@@ -24,6 +25,7 @@ class DeviceAd828a(DeviceController):
         self.services[ServiceMcuInformation.IID] = ServiceMcuInformation()
         self.services[ServiceWifiConnectivity.IID] = ServiceWifiConnectivity()
         self.services[ServiceOtaManagement.IID] = ServiceOtaManagement()
+        self.services[ServiceHeartbeat.IID] = ServiceHeartbeat()
         self.services[ServiceToilet.IID] = ServiceToilet()
 
     # 设备信息
@@ -41,6 +43,10 @@ class DeviceAd828a(DeviceController):
     # ota管理服务
     def service_ota_management(self) -> ServiceOtaManagement:
         return self.services[ServiceOtaManagement.IID] # type: ignore[no-any-return]
+
+    # 蓝牙心跳
+    def service_heartbeat(self) -> ServiceHeartbeat:
+        return self.services[ServiceHeartbeat.IID] # type: ignore[no-any-return]
 
     # 马桶
     def service_toilet(self) -> ServiceToilet:

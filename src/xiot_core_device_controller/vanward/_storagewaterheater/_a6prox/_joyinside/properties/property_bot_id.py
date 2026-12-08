@@ -1,0 +1,29 @@
+from typing import Optional, Dict
+
+from xiot_core.spec.typedef.definition.property.access import Access
+from xiot_core.spec.typedef.definition.property.data.data_format import DataFormat
+from xiot_core.spec.typedef.definition.property.value_range import ValueRange
+from xiot_core.spec.typedef.definition.property.value_list import ValueList
+from xiot_core.spec.typedef.definition.property.value_definition import ValueDefinition
+from xiot_core.spec.typedef.definition.urn.property_type import PropertyType
+from xiot_core.support.typedef.controller.property_controller import PropertyController
+
+
+
+# 机器人ID
+class PropertyBotId(PropertyController[str]):
+    IID: int = 21
+    TYPE: str = "urn:jd-spec:property:bot-id:0000044e:vanward:a6prox:1"
+
+    def __init__(self):
+        super().__init__(
+            iid = self.IID,
+            type_ = PropertyType(string = self.TYPE),
+            access = Access(readable=True, writable=False, notifiable=True),
+            fmt = DataFormat.STRING
+        )
+        self.description["en-US"] = "Bot Id"
+        self.description["zh-CN"] = "机器人ID"
+
+
+

@@ -1,0 +1,55 @@
+from typing import Optional, Dict
+
+from xiot_core.spec.typedef.definition.property.access import Access
+from xiot_core.spec.typedef.definition.property.data.data_format import DataFormat
+from xiot_core.spec.typedef.definition.property.value_range import ValueRange
+from xiot_core.spec.typedef.definition.property.value_list import ValueList
+from xiot_core.spec.typedef.definition.property.value_definition import ValueDefinition
+from xiot_core.spec.typedef.definition.urn.property_type import PropertyType
+from xiot_core.support.typedef.controller.property_controller import PropertyController
+
+
+
+# 洗涤剂上筒投放档位
+class PropertyDetergentLevel(PropertyController[int]):
+    IID: int = 18
+    TYPE: str = "urn:jd-spec:property:detergent-level:00007f06:skyworth:xqgf170dhi:1"
+
+    def __init__(self):
+        super().__init__(
+            iid = self.IID,
+            type_ = PropertyType(string = self.TYPE),
+            access = Access(readable=True, writable=True, notifiable=True),
+            fmt = DataFormat.UINT8
+        )
+        self.description["en-US"] = "Detergent Upper Level"
+        self.description["zh-CN"] = "洗涤剂上筒投放档位"
+
+        value_list: list[ValueDefinition[int]] = []
+        desc_0: Dict[str, str] = {
+            "en-US": "Light",
+            "zh-CN": "少量",
+        }
+        value_list.append(ValueDefinition(fmt = DataFormat.UINT8, raw_value = 1, description = desc_0))
+
+        desc_1: Dict[str, str] = {
+            "en-US": "Standard",
+            "zh-CN": "标准",
+        }
+        value_list.append(ValueDefinition(fmt = DataFormat.UINT8, raw_value = 2, description = desc_1))
+
+        desc_2: Dict[str, str] = {
+            "en-US": "Heavy",
+            "zh-CN": "多量",
+        }
+        value_list.append(ValueDefinition(fmt = DataFormat.UINT8, raw_value = 3, description = desc_2))
+
+        desc_3: Dict[str, str] = {
+            "en-US": "Extra Heavy",
+            "zh-CN": "大量",
+        }
+        value_list.append(ValueDefinition(fmt = DataFormat.UINT8, raw_value = 4, description = desc_3))
+
+        self.constraint_value = ValueList(value_list)
+
+

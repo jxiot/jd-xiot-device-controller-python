@@ -10,7 +10,7 @@ from xiot_core.support.typedef.controller.property_controller import PropertyCon
 
 
 
-# 静音
+# 音频开关
 class PropertyMute(PropertyController[bool]):
     IID: int = 2
     TYPE: str = "urn:jd-spec:property:mute:00000040:jd:d1-max-150:1"
@@ -22,8 +22,8 @@ class PropertyMute(PropertyController[bool]):
             access = Access(readable=True, writable=True, notifiable=True),
             fmt = DataFormat.BOOL
         )
-        self.description["en-US"] = "Mute"
-        self.description["zh-CN"] = "静音"
+        self.description["en-US"] = "Switch"
+        self.description["zh-CN"] = "音频开关"
 
 
 

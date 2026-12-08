@@ -1,13 +1,17 @@
 from xiot_core.spec.typedef.definition.urn.service_type import ServiceType
 from xiot_core.support.typedef.controller.service_controller import ServiceController
 
-from .actions.action_add_rule import ActionAddRule
-from .actions.action_edit_rule import ActionEditRule
+from .actions.action_add_rule1 import ActionAddRule1
+from .actions.action_edit_rule2 import ActionEditRule2
 from .actions.action_enable_rule import ActionEnableRule
 from .actions.action_trigger_rule import ActionTriggerRule
 from .actions.action_remove_rule import ActionRemoveRule
 from .actions.action_get_rules6 import ActionGetRules6
 from .actions.action_get_rules7 import ActionGetRules7
+from .actions.action_edit_rule_additional_v2 import ActionEditRuleAdditionalV2
+from .actions.action_edit_rule9_v2 import ActionEditRule9V2
+from .actions.action_add_rule10_v2 import ActionAddRule10V2
+from .actions.action_get_rules11_v2 import ActionGetRules11V2
 
 from .events.event_rule_removed import EventRuleRemoved
 from .events.event_rule_added import EventRuleAdded
@@ -22,7 +26,7 @@ from .properties.property_rule_id import PropertyRuleId
 from .properties.property_rule_enable import PropertyRuleEnable
 from .properties.property_rule_content import PropertyRuleContent
 from .properties.property_content_formatter import PropertyContentFormatter
-from .properties.property_rule_info_c import PropertyRuleInfoC
+from .properties.property_rule_info_c6 import PropertyRuleInfoC6
 from .properties.property_roomid import PropertyRoomid
 from .properties.property_timestamp import PropertyTimestamp
 from .properties.property_operation_type import PropertyOperationType
@@ -34,9 +38,11 @@ from .properties.property_r_description import PropertyRDescription
 from .properties.property_progress import PropertyProgress
 from .properties.property_iconid import PropertyIconid
 from .properties.property_delete_after_execution import PropertyDeleteAfterExecution
+from .properties.property_scene_display_config_v2 import PropertySceneDisplayConfigV2
+from .properties.property_rule_info_c19_v2 import PropertyRuleInfoC19V2
 
 # 场景管理服务
-class ServiceRuleManagement(ServiceController):
+class ServiceRuleManagementV2(ServiceController):
     IID: int = 8
     TYPE: str = "urn:jd-spec:service:rule-management:00000e78:jd:jdzhp01qs:1"
 
@@ -51,7 +57,7 @@ class ServiceRuleManagement(ServiceController):
         self.properties[PropertyRuleEnable.IID] = PropertyRuleEnable()
         self.properties[PropertyRuleContent.IID] = PropertyRuleContent()
         self.properties[PropertyContentFormatter.IID] = PropertyContentFormatter()
-        self.properties[PropertyRuleInfoC.IID] = PropertyRuleInfoC()
+        self.properties[PropertyRuleInfoC6.IID] = PropertyRuleInfoC6()
         self.properties[PropertyRoomid.IID] = PropertyRoomid()
         self.properties[PropertyTimestamp.IID] = PropertyTimestamp()
         self.properties[PropertyOperationType.IID] = PropertyOperationType()
@@ -63,14 +69,20 @@ class ServiceRuleManagement(ServiceController):
         self.properties[PropertyProgress.IID] = PropertyProgress()
         self.properties[PropertyIconid.IID] = PropertyIconid()
         self.properties[PropertyDeleteAfterExecution.IID] = PropertyDeleteAfterExecution()
+        self.properties[PropertySceneDisplayConfigV2.IID] = PropertySceneDisplayConfigV2()
+        self.properties[PropertyRuleInfoC19V2.IID] = PropertyRuleInfoC19V2()
 
-        self.actions[ActionAddRule.IID] = ActionAddRule()
-        self.actions[ActionEditRule.IID] = ActionEditRule()
+        self.actions[ActionAddRule1.IID] = ActionAddRule1()
+        self.actions[ActionEditRule2.IID] = ActionEditRule2()
         self.actions[ActionEnableRule.IID] = ActionEnableRule()
         self.actions[ActionTriggerRule.IID] = ActionTriggerRule()
         self.actions[ActionRemoveRule.IID] = ActionRemoveRule()
         self.actions[ActionGetRules6.IID] = ActionGetRules6()
         self.actions[ActionGetRules7.IID] = ActionGetRules7()
+        self.actions[ActionEditRuleAdditionalV2.IID] = ActionEditRuleAdditionalV2()
+        self.actions[ActionEditRule9V2.IID] = ActionEditRule9V2()
+        self.actions[ActionAddRule10V2.IID] = ActionAddRule10V2()
+        self.actions[ActionGetRules11V2.IID] = ActionGetRules11V2()
 
         self.events[EventRuleRemoved.IID] = EventRuleRemoved()
         self.events[EventRuleAdded.IID] = EventRuleAdded()
@@ -101,8 +113,8 @@ class ServiceRuleManagement(ServiceController):
         return self.properties[PropertyContentFormatter.IID] # type: ignore[no-any-return]
 
     # 规则信息
-    def property_rule_info_c(self) -> PropertyRuleInfoC:
-        return self.properties[PropertyRuleInfoC.IID] # type: ignore[no-any-return]
+    def property_rule_info_c6(self) -> PropertyRuleInfoC6:
+        return self.properties[PropertyRuleInfoC6.IID] # type: ignore[no-any-return]
 
     # 房间id
     def property_roomid(self) -> PropertyRoomid:
@@ -148,14 +160,22 @@ class ServiceRuleManagement(ServiceController):
     def property_delete_after_execution(self) -> PropertyDeleteAfterExecution:
         return self.properties[PropertyDeleteAfterExecution.IID] # type: ignore[no-any-return]
 
+    # 场景展示配置
+    def property_scene_display_config_v2(self) -> PropertySceneDisplayConfigV2:
+        return self.properties[PropertySceneDisplayConfigV2.IID] # type: ignore[no-any-return]
+
+    # 规则信息V2
+    def property_rule_info_c19_v2(self) -> PropertyRuleInfoC19V2:
+        return self.properties[PropertyRuleInfoC19V2.IID] # type: ignore[no-any-return]
+
 
     # 添加场景
-    def action_add_rule(self) -> ActionAddRule:
-        return self.actions[ActionAddRule.IID] # type: ignore[no-any-return]
+    def action_add_rule1(self) -> ActionAddRule1:
+        return self.actions[ActionAddRule1.IID] # type: ignore[no-any-return]
 
     # 修改场景
-    def action_edit_rule(self) -> ActionEditRule:
-        return self.actions[ActionEditRule.IID] # type: ignore[no-any-return]
+    def action_edit_rule2(self) -> ActionEditRule2:
+        return self.actions[ActionEditRule2.IID] # type: ignore[no-any-return]
 
     # 使能场景
     def action_enable_rule(self) -> ActionEnableRule:
@@ -176,6 +196,22 @@ class ServiceRuleManagement(ServiceController):
     # 查询场景列表
     def action_get_rules7(self) -> ActionGetRules7:
         return self.actions[ActionGetRules7.IID] # type: ignore[no-any-return]
+
+    # 编辑场景附加信息
+    def action_edit_rule_additional_v2(self) -> ActionEditRuleAdditionalV2:
+        return self.actions[ActionEditRuleAdditionalV2.IID] # type: ignore[no-any-return]
+
+    # 修改场景V2
+    def action_edit_rule9_v2(self) -> ActionEditRule9V2:
+        return self.actions[ActionEditRule9V2.IID] # type: ignore[no-any-return]
+
+    # 添加场景V2
+    def action_add_rule10_v2(self) -> ActionAddRule10V2:
+        return self.actions[ActionAddRule10V2.IID] # type: ignore[no-any-return]
+
+    # 查询场景列表V2
+    def action_get_rules11_v2(self) -> ActionGetRules11V2:
+        return self.actions[ActionGetRules11V2.IID] # type: ignore[no-any-return]
 
 
     # 场景删除

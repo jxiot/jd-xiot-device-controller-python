@@ -34,7 +34,7 @@ class PropertyMode(PropertyController[int]):
 
         desc_1: Dict[str, str] = {
             "en-US": "constant illumination",
-            "zh-CN": "常亮模式",
+            "zh-CN": "AI调光模式",
         }
         value_list.append(ValueDefinition(fmt = DataFormat.UINT8, raw_value = 1, description = desc_1))
 
@@ -46,7 +46,7 @@ class PropertyMode(PropertyController[int]):
 
         desc_3: Dict[str, str] = {
             "en-US": "night",
-            "zh-CN": "夜间模式",
+            "zh-CN": "夜灯模式",
         }
         value_list.append(ValueDefinition(fmt = DataFormat.UINT8, raw_value = 3, description = desc_3))
 

@@ -26,7 +26,7 @@ class ServiceSpeaker(ServiceController):
     def property_volume(self) -> PropertyVolume:
         return self.properties[PropertyVolume.IID] # type: ignore[no-any-return]
 
-    # 静音
+    # 音频开关
     def property_mute(self) -> PropertyMute:
         return self.properties[PropertyMute.IID] # type: ignore[no-any-return]
 

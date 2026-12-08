@@ -1,0 +1,34 @@
+from typing import Optional, Dict
+
+from xiot_core.spec.typedef.definition.property.access import Access
+from xiot_core.spec.typedef.definition.property.data.data_format import DataFormat
+from xiot_core.spec.typedef.definition.property.value_range import ValueRange
+from xiot_core.spec.typedef.definition.property.value_list import ValueList
+from xiot_core.spec.typedef.definition.property.value_definition import ValueDefinition
+from xiot_core.spec.typedef.definition.urn.property_type import PropertyType
+from xiot_core.support.typedef.controller.property_controller import PropertyController
+
+
+
+# 烹饪时间
+class PropertyCookingDuration(PropertyController[int]):
+    IID: int = 7
+    TYPE: str = "urn:jd-spec:property:cooking-duration:00000009:changdi:tc42w2j:1"
+
+    def __init__(self):
+        super().__init__(
+            iid = self.IID,
+            type_ = PropertyType(string = self.TYPE),
+            access = Access(readable=True, writable=True, notifiable=True),
+            fmt = DataFormat.UINT16
+        )
+        self.description["en-US"] = "Cooking Duration"
+        self.description["zh-CN"] = "烹饪时间"
+
+        self.constraint_value = ValueRange(DataFormat.UINT16,
+            min_ = 1,
+            max_ = 599,
+            step_ = 1
+        )
+
+

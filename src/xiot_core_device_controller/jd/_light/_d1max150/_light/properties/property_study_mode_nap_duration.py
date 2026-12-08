@@ -23,7 +23,6 @@ class PropertyStudyModeNapDuration(PropertyController[int]):
             fmt = DataFormat.UINT8
         )
         self.description["en-US"] = "Study Mode Nap Duration"
-        self.description["zh-TW"] = ""
         self.description["zh-CN"] = "学习模式休息时间"
 
         self.constraint_value = ValueRange(DataFormat.UINT8,

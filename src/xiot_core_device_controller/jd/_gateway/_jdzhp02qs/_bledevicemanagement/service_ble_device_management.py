@@ -7,7 +7,7 @@ from .actions.action_get_scan_result import ActionGetScanResult
 from .actions.action_add_device import ActionAddDevice
 from .actions.action_remove_device import ActionRemoveDevice
 from .actions.action_get_device_rssi import ActionGetDeviceRssi
-from .actions.action_add_devices import ActionAddDevices
+from .actions.action_add_devices_v2 import ActionAddDevicesV2
 
 from .events.event_device_removed import EventDeviceRemoved
 from .events.event_device_added import EventDeviceAdded
@@ -22,7 +22,7 @@ from .properties.property_device_rssi_c import PropertyDeviceRssiC
 from .properties.property_status_code import PropertyStatusCode
 
 # 蓝牙设备管理服务
-class ServiceBleDeviceManagement(ServiceController):
+class ServiceBleDeviceManagementV2(ServiceController):
     IID: int = 6
     TYPE: str = "urn:jd-spec:service:ble-device-management:00000e76:jd:jdzhp02qs:1"
 
@@ -47,7 +47,7 @@ class ServiceBleDeviceManagement(ServiceController):
         self.actions[ActionAddDevice.IID] = ActionAddDevice()
         self.actions[ActionRemoveDevice.IID] = ActionRemoveDevice()
         self.actions[ActionGetDeviceRssi.IID] = ActionGetDeviceRssi()
-        self.actions[ActionAddDevices.IID] = ActionAddDevices()
+        self.actions[ActionAddDevicesV2.IID] = ActionAddDevicesV2()
 
         self.events[EventDeviceRemoved.IID] = EventDeviceRemoved()
         self.events[EventDeviceAdded.IID] = EventDeviceAdded()
@@ -110,8 +110,8 @@ class ServiceBleDeviceManagement(ServiceController):
         return self.actions[ActionGetDeviceRssi.IID] # type: ignore[no-any-return]
 
     # 批量添加设备
-    def action_add_devices(self) -> ActionAddDevices:
-        return self.actions[ActionAddDevices.IID] # type: ignore[no-any-return]
+    def action_add_devices_v2(self) -> ActionAddDevicesV2:
+        return self.actions[ActionAddDevicesV2.IID] # type: ignore[no-any-return]
 
 
     # 设备删除

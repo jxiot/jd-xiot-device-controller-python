@@ -27,7 +27,7 @@ class PropertyHeartbeatIntertval(PropertyController[int]):
 
         self.constraint_value = ValueRange(DataFormat.UINT16,
             min_ = 1,
-            max_ = 86400,
+            max_ = 65535,
             step_ = 1
         )
 

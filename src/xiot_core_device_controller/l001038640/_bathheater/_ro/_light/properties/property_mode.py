@@ -1,0 +1,44 @@
+from typing import Optional, Dict
+
+from xiot_core.spec.typedef.definition.property.access import Access
+from xiot_core.spec.typedef.definition.property.data.data_format import DataFormat
+from xiot_core.spec.typedef.definition.property.value_range import ValueRange
+from xiot_core.spec.typedef.definition.property.value_list import ValueList
+from xiot_core.spec.typedef.definition.property.value_definition import ValueDefinition
+from xiot_core.spec.typedef.definition.urn.property_type import PropertyType
+from xiot_core.support.typedef.controller.property_controller import PropertyController
+
+
+
+# 掌拍模式
+class PropertyMode(PropertyController[int]):
+    IID: int = 10
+    TYPE: str = "urn:jd-spec:property:mode:00000007:l001038640:ro:1"
+
+    def __init__(self):
+        super().__init__(
+            iid = self.IID,
+            type_ = PropertyType(string = self.TYPE),
+            access = Access(readable=True, writable=True, notifiable=True),
+            fmt = DataFormat.UINT8
+        )
+        self.description["en-US"] = "Mode"
+        self.description["zh-CN"] = "掌拍模式"
+
+        value_list: list[ValueDefinition[int]] = []
+        desc_0: Dict[str, str] = {
+            "en-US": "Brightness",
+            "zh-CN": "照明",
+        }
+        value_list.append(ValueDefinition(fmt = DataFormat.UINT8, raw_value = 1, description = desc_0))
+
+        desc_1: Dict[str, str] = {
+            "en-US": "Night Light",
+            "zh-CN": "夜灯",
+        }
+        value_list.append(ValueDefinition(fmt = DataFormat.UINT8, raw_value = 2, description = desc_1))
+
+        self.constraint_value = ValueList(value_list)
+
+        self.defaultValue = 1
+

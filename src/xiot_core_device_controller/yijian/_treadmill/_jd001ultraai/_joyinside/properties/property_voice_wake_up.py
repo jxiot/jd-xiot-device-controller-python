@@ -1,0 +1,29 @@
+from typing import Optional, Dict
+
+from xiot_core.spec.typedef.definition.property.access import Access
+from xiot_core.spec.typedef.definition.property.data.data_format import DataFormat
+from xiot_core.spec.typedef.definition.property.value_range import ValueRange
+from xiot_core.spec.typedef.definition.property.value_list import ValueList
+from xiot_core.spec.typedef.definition.property.value_definition import ValueDefinition
+from xiot_core.spec.typedef.definition.urn.property_type import PropertyType
+from xiot_core.support.typedef.controller.property_controller import PropertyController
+
+
+
+# 语音唤醒
+class PropertyVoiceWakeUp(PropertyController[bool]):
+    IID: int = 12
+    TYPE: str = "urn:jd-spec:property:voice-wake-up:0000081f:yijian:jd001ultra_ai:1"
+
+    def __init__(self):
+        super().__init__(
+            iid = self.IID,
+            type_ = PropertyType(string = self.TYPE),
+            access = Access(readable=True, writable=True, notifiable=True),
+            fmt = DataFormat.BOOL
+        )
+        self.description["en-US"] = "Voice Wake-up"
+        self.description["zh-CN"] = "语音唤醒"
+
+
+

@@ -12,6 +12,7 @@ from .properties.property_on4 import PropertyOn4
 from .properties.property_on5 import PropertyOn5
 from .properties.property_on6 import PropertyOn6
 from .properties.property_on8 import PropertyOn8
+from .properties.property_on9 import PropertyOn9
 
 # 马桶
 class ServiceToilet(ServiceController):
@@ -31,6 +32,7 @@ class ServiceToilet(ServiceController):
         self.properties[PropertyOn5.IID] = PropertyOn5()
         self.properties[PropertyOn6.IID] = PropertyOn6()
         self.properties[PropertyOn8.IID] = PropertyOn8()
+        self.properties[PropertyOn9.IID] = PropertyOn9()
 
         self.actions[ActionFullFlush.IID] = ActionFullFlush()
         self.actions[ActionPartialFlush.IID] = ActionPartialFlush()
@@ -63,6 +65,10 @@ class ServiceToilet(ServiceController):
     # 脚感开关
     def property_on8(self) -> PropertyOn8:
         return self.properties[PropertyOn8.IID] # type: ignore[no-any-return]
+
+    # 落座状态
+    def property_on9(self) -> PropertyOn9:
+        return self.properties[PropertyOn9.IID] # type: ignore[no-any-return]
 
 
     # 大冲
