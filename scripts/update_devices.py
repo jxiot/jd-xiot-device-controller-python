@@ -347,6 +347,33 @@ def plan_namespace_versions(selected: "dict[str, str]") -> "dict[str, int]":
     return namespaces
 
 
+def collect_product_meta(products: list[dict]) -> "dict[str, tuple[str, str, str]]":
+    """返回 type -> (brand, model, name)，取自产品档案。
+
+    优先用产品档案里的 brand，因为 URN 里的组织字段（如 jd）并不总是真实品牌
+    （京东生活家的产品 URN 是 jd，档案 brand 是 jdshj）；model 两者一致。
+    name 是产品的友好名称（如「京东生活家智能磁吸轨道射灯」）。
+    """
+    meta: dict[str, tuple[str, str, str]] = {}
+    for product in products:
+        brand = (product.get("brand") or "").strip()
+        model = (product.get("model") or "").strip()
+        name = (product.get("name") or "").strip()
+        for instance in product.get("instances") or []:
+            device_type = instance.get("type")
+            if device_type:
+                meta.setdefault(device_type, (brand, model, name))
+    return meta
+
+
+def urn_brand_model(device_type: str) -> "tuple[str, str]":
+    """从 xiot 风格 URN 中兜底解析 (组织, 型号)；其它风格返回空串。"""
+    parts = device_type.split(":")
+    if len(parts) >= 8:
+        return parts[5], parts[6]
+    return "", ""
+
+
 def fetch_specs(client: JoyClient, selected: dict[str, str]) -> "dict[str, dict]":
     """拉取功能定义。返回 type -> spec。"""
     specs: dict[str, dict] = {}
@@ -432,8 +459,21 @@ def apply_outputs(
     return entries
 
 
-def render_devices_doc(devices: "dict[str, str]") -> str:
-    """渲染设备类型清单文档，devices 为 device type（URN）-> lifecycle。"""
+def _md_cell(value: str) -> str:
+    """转义 Markdown 表格单元格中的竖线，空值显示为 -。"""
+    value = (value or "").replace("|", "\\|").strip()
+    return value or "-"
+
+
+def render_devices_doc(
+    devices: "dict[str, str]",
+    product_meta: "dict[str, tuple[str, str, str]] | None" = None,
+) -> str:
+    """渲染设备类型清单文档，devices 为 device type（URN）-> lifecycle。
+
+    product_meta 为 type -> (brand, model, name)；缺失时从 URN 兜底解析品牌与型号。
+    """
+    meta = product_meta or {}
     lines = [
         "# Device types",
         "",
@@ -441,17 +481,25 @@ def render_devices_doc(devices: "dict[str, str]") -> str:
         "",
         f"Currently supported device types ({len(devices)}), i.e. the `urn:` strings:",
         "",
-        "| # | Device type | Lifecycle |",
-        "|---|-------------|-----------|",
+        "| # | Brand | Model | Product | Device type | Lifecycle |",
+        "|---|-------|-------|---------|-------------|-----------|",
     ]
     for index, (device_type, lifecycle) in enumerate(sorted(devices.items()), 1):
-        lines.append(f"| {index} | `{device_type}` | {lifecycle} |")
+        brand, model, name = meta.get(device_type) or (*urn_brand_model(device_type), "")
+        lines.append(
+            f"| {index} | {_md_cell(brand)} | {_md_cell(model)} | {_md_cell(name)} | "
+            f"`{device_type}` | {lifecycle} |"
+        )
     return "\n".join(lines) + "\n"
 
 
-def write_devices_doc(path: Path, devices: "dict[str, str]") -> None:
+def write_devices_doc(
+    path: Path,
+    devices: "dict[str, str]",
+    product_meta: "dict[str, tuple[str, str, str]] | None" = None,
+) -> None:
     """写入设备类型清单文档（内容不变时不改动文件，避免无意义 diff）。"""
-    content = render_devices_doc(devices)
+    content = render_devices_doc(devices, product_meta)
     if path.is_file() and path.read_text(encoding="utf-8") == content:
         return
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -473,6 +521,7 @@ def main(argv: list[str] | None = None) -> int:
     log(f"共 {len(products)} 个产品")
 
     selected = select_instances(products, args.lifecycles, args.orgs)
+    product_meta = collect_product_meta(products)
     if not selected:
         raise SystemExit("没有符合 lifecycle 条件的功能定义，未做任何修改。")
     log(f"命中 {len(selected)} 个功能定义")
@@ -536,7 +585,7 @@ def main(argv: list[str] | None = None) -> int:
                     "为避免误删已中止；确认无误可加 --force。"
                 )
             apply_outputs(out_dir, args.out, entries)
-            write_devices_doc(args.doc, doc_devices)
+            write_devices_doc(args.doc, doc_devices, product_meta)
             log(f"已写入 {len(entries)} 个设备到 {args.out}，设备类型清单 {args.doc}")
 
         if args.keep_temp:

@@ -74,5 +74,5 @@ Notes:
   deleted; `__init__.py` is rebuilt and `device_mapping.py` is overwritten by
   the generated result.
 - The device type list in [`DEVICES.md`](DEVICES.md) is regenerated as well,
-  one row per generated device type (the `urn:` URN) with its lifecycle. Use
-  `--doc PATH` to write it elsewhere.
+  one row per generated device type (the `urn:` URN) with its brand, model,
+  product name and lifecycle. Use `--doc PATH` to write it elsewhere.

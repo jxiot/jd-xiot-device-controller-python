@@ -4,81 +4,81 @@
 
 Currently supported device types (76), i.e. the `urn:` strings:
 
-| # | Device type | Lifecycle |
-|---|-------------|-----------|
-| 1 | `urn:jd-spec:device:air-conditioner:00000005:frestec:kfr-35gw-j22bpd22-1:1` | released |
-| 2 | `urn:jd-spec:device:air-conditioner:00000005:frestec:kfr-51lw-j11bpd11-1:1` | released |
-| 3 | `urn:jd-spec:device:air-conditioner:00000005:frestec:kfr-72lw_j11bpd11-1:1` | released |
-| 4 | `urn:jd-spec:device:air-conditioner:00000005:jd:e5f1b76:1` | released |
-| 5 | `urn:jd-spec:device:air-conditioner:00000005:mbo:kfr-50gw:1` | released |
-| 6 | `urn:jd-spec:device:air-conditioner:00000005:mbo:mbo001:1` | released |
-| 7 | `urn:jd-spec:device:air-conditioner:00000005:tcl:f1-pro:1` | released |
-| 8 | `urn:jd-spec:device:air-purifier:0000a00c:meitai:kj900f-x99:1` | released |
-| 9 | `urn:jd-spec:device:air-sterilizer:0000dd01:shinva:space-y-d60-n1:1` | released |
-| 10 | `urn:jd-spec:device:bath-heater:0000a028:fszckj008:zc2336033-02:1` | released |
-| 11 | `urn:jd-spec:device:bath-heater:0000a028:l001038640:ro:1` | released |
-| 12 | `urn:jd-spec:device:bath-heater:0000a028:zc688:jz-ai1:1` | released |
-| 13 | `urn:jd-spec:device:bath-heater:0000a028:zc688:jz-m1:1` | released |
-| 14 | `urn:jd-spec:device:bathroom-cabinet:0000a0f1:jingheng:6888:1` | released |
-| 15 | `urn:jd-spec:device:coffee-machine:00000ff1:kaxfree:sa03d:1` | released |
-| 16 | `urn:jd-spec:device:cooker:0000a00b:changdi:cd7002:1` | released |
-| 17 | `urn:jd-spec:device:curtain:00000010:jd:jdzncl01dy:1` | released |
-| 18 | `urn:jd-spec:device:fan:0000000e:uascent:20176:1` | released |
-| 19 | `urn:jd-spec:device:fan:0000000e:uascent:fs-dc35d1r:1` | released |
-| 20 | `urn:jd-spec:device:gateway:0000012d:jd:jdzhp01qs:1` | released |
-| 21 | `urn:jd-spec:device:gateway:0000012d:jd:jdzhp01qs:2` | released |
-| 22 | `urn:jd-spec:device:gateway:0000012d:jd:jdzhp02qs:1` | released |
-| 23 | `urn:jd-spec:device:gateway:0000012d:jd:jdzhp02qs:2` | released |
-| 24 | `urn:jd-spec:device:hood:0000a01b:vatti:cxw-200-j6058:1` | released |
-| 25 | `urn:jd-spec:device:ice-maker:0000134a:hicon:hzbq-0255-jd:1` | released |
-| 26 | `urn:jd-spec:device:light:00000012:fsl:jz_fy:1` | released |
-| 27 | `urn:jd-spec:device:light:00000012:fsl:jz_fy_jx:1` | released |
-| 28 | `urn:jd-spec:device:light:00000012:fsl:jz_fy_qk:1` | released |
-| 29 | `urn:jd-spec:device:light:00000012:jd:d1-max-150:1` | released |
-| 30 | `urn:jd-spec:device:light:00000012:jd:jd-fl31:1` | released |
-| 31 | `urn:jd-spec:device:light:00000012:jd:jdznsd01sy:1` | released |
-| 32 | `urn:jd-spec:device:light:00000012:jd:jdznsd02sy:1` | released |
-| 33 | `urn:jd-spec:device:light:00000012:jd:jdznsd03sy:1` | released |
-| 34 | `urn:jd-spec:device:light:00000012:jd:jdznsd04sy:1` | released |
-| 35 | `urn:jd-spec:device:light:00000012:jd:jdzntd01sy:1` | released |
-| 36 | `urn:jd-spec:device:light:00000012:jd:jdzntd02sy:1` | released |
-| 37 | `urn:jd-spec:device:light:00000012:jd:jdznxtd01sy:1` | released |
-| 38 | `urn:jd-spec:device:light:00000012:jd:jdznxtd02sy:1` | released |
-| 39 | `urn:jd-spec:device:light:00000012:jd:jdznxtd03sy:1` | released |
-| 40 | `urn:jd-spec:device:light:00000012:jd:qil-led_ai:1` | released |
-| 41 | `urn:jd-spec:device:light:00000012:jdsjxx:jdo-20:1` | released |
-| 42 | `urn:jd-spec:device:light:00000012:pmfbj:hhlt0706:1` | released |
-| 43 | `urn:jd-spec:device:massage-chair:0000a001:irest:a3250:1` | released |
-| 44 | `urn:jd-spec:device:outlet:00000601:xihuan:l2:1` | released |
-| 45 | `urn:jd-spec:device:oven:00000031:changdi:tc42w2j:1` | released |
-| 46 | `urn:jd-spec:device:radiator:0000df21:midea:hyr22xgr:1` | released |
-| 47 | `urn:jd-spec:device:scale:000040a1:zssjwsm:in4905whr:1` | released |
-| 48 | `urn:jd-spec:device:shower:0000a0ed:41192832:hzwb9100-p01gd:1` | released |
-| 49 | `urn:jd-spec:device:shower:0000a0ed:canpro:sh3xc-02n:1` | released |
-| 50 | `urn:jd-spec:device:smart-bed:0000a401:luffabenz:luffabenz-xpro:1` | released |
-| 51 | `urn:jd-spec:device:smart-bed:0000a401:tecforcare:tk_care_pro_v1:1` | released |
-| 52 | `urn:jd-spec:device:smart-cup:0000d201:haers:hdm_450_16_debug:1` | released |
-| 53 | `urn:jd-spec:device:smart-towel-rack:00000a41:jdsjxx:jz-m10d:1` | released |
-| 54 | `urn:jd-spec:device:smart-towel-rack:00000a41:jdsjxx:jz-m18pro:1` | released |
-| 55 | `urn:jd-spec:device:steam-oven:0000b301:depelec:td55i:1` | released |
-| 56 | `urn:jd-spec:device:steam-oven:0000b301:depelec:td55ultrai:1` | released |
-| 57 | `urn:jd-spec:device:storage-water-heater:00502a01:deerma:awh1286:1` | released |
-| 58 | `urn:jd-spec:device:storage-water-heater:00502a01:deerma:awh1289:1` | released |
-| 59 | `urn:jd-spec:device:storage-water-heater:00502a01:hisense:es60-e7ai:1` | released |
-| 60 | `urn:jd-spec:device:storage-water-heater:00502a01:vanward:a6prox:1` | released |
-| 61 | `urn:jd-spec:device:switch:0000000a:jd:jdzn1kg01lf:1` | released |
-| 62 | `urn:jd-spec:device:switch:0000000a:jd:jdzn1kg04lf:1` | released |
-| 63 | `urn:jd-spec:device:switch:0000000a:jd:jdzn2kg02lf:1` | released |
-| 64 | `urn:jd-spec:device:switch:0000000a:jd:jdzn2kg05lf:1` | released |
-| 65 | `urn:jd-spec:device:switch:0000000a:jd:jdzn3kg03lf:1` | released |
-| 66 | `urn:jd-spec:device:switch:0000000a:jd:jdzn3kg06lf:1` | released |
-| 67 | `urn:jd-spec:device:teabar:0000a0eb:chiarune:my-dan7009:1` | released |
-| 68 | `urn:jd-spec:device:teabar:0000a0eb:chiarune:my-dan7009b:1` | released |
-| 69 | `urn:jd-spec:device:toilet:0000a02e:41192832:hdz309lb-max:1` | released |
-| 70 | `urn:jd-spec:device:toilet:0000a02e:arrow:ad828a:1` | released |
-| 71 | `urn:jd-spec:device:toilet:0000a02e:hegii:jce723a-jd:1` | released |
-| 72 | `urn:jd-spec:device:treadmill:00000fd1:yijian:jd001ultra_ai:1` | released |
-| 73 | `urn:jd-spec:device:washing-machine:00000001:tcl:jzxy1:1` | released |
-| 74 | `urn:jd-spec:device:washing-machine:00000001:tcl:jzxy1s:1` | released |
-| 75 | `urn:jd-spec:device:washing-machine:0000a002:skyworth:xqgf170dhi:1` | released |
-| 76 | `urn:jd-spec:device:water-purifier:00000020:jd:jdznjsq01ol:1` | released |
+| # | Brand | Model | Product | Device type | Lifecycle |
+|---|-------|-------|---------|-------------|-----------|
+| 1 | Frestech | kfr-35gw-j22bpd22-1 | 新飞 大1.5匹 AI语音款空调 | `urn:jd-spec:device:air-conditioner:00000005:frestec:kfr-35gw-j22bpd22-1:1` | released |
+| 2 | Frestech | kfr-51lw-j11bpd11-1 | 新飞空调 2匹柜机 AI语音款 | `urn:jd-spec:device:air-conditioner:00000005:frestec:kfr-51lw-j11bpd11-1:1` | released |
+| 3 | Frestech | kfr-72lw_j11bpd11-1 | 新飞空调 大3匹柜机 AI语音款 | `urn:jd-spec:device:air-conditioner:00000005:frestec:kfr-72lw_j11bpd11-1:1` | released |
+| 4 | Konka | e5f1b76 | 康佳YB1系列挂机空调 | `urn:jd-spec:device:air-conditioner:00000005:jd:e5f1b76:1` | released |
+| 5 | Wanbao | kfr-50gw | 2匹冰速侠AI语音空调 | `urn:jd-spec:device:air-conditioner:00000005:mbo:kfr-50gw:1` | released |
+| 6 | Wanbao | mbo001 | 万宝冰速侠系列柜机 | `urn:jd-spec:device:air-conditioner:00000005:mbo:mbo001:1` | released |
+| 7 | tcl | f1-pro | 空调-挂机 | `urn:jd-spec:device:air-conditioner:00000005:tcl:f1-pro:1` | released |
+| 8 | telamon | kj900f-x99 | 泰拉蒙空气净化器X99 | `urn:jd-spec:device:air-purifier:0000a00c:meitai:kj900f-x99:1` | released |
+| 9 | ZHINVA | space-y-d60-n1 | 新华牌SPace-Y-D60-N1型医用等离子体空气净化消毒器 | `urn:jd-spec:device:air-sterilizer:0000dd01:shinva:space-y-d60-n1:1` | released |
+| 10 | jdshj | zc2336033-02 | 生活家智能浴霸 | `urn:jd-spec:device:bath-heater:0000a028:fszckj008:zc2336033-02:1` | released |
+| 11 | Midea | ro | 美的浴霸 X1 Air | `urn:jd-spec:device:bath-heater:0000a028:l001038640:ro:1` | released |
+| 12 | J.Zao | jz-ai1 | 京东京造AI浴霸JZ-AI1 | `urn:jd-spec:device:bath-heater:0000a028:zc688:jz-ai1:1` | released |
+| 13 | J.Zao | jz-m1 | 京造JZ-M1 | `urn:jd-spec:device:bath-heater:0000a028:zc688:jz-m1:1` | released |
+| 14 | HUIDA | 6888 | 惠达AI浴室柜 | `urn:jd-spec:device:bathroom-cabinet:0000a0f1:jingheng:6888:1` | released |
+| 15 | KAxFREE | sa03d | 智能全自动咖啡机 | `urn:jd-spec:device:coffee-machine:00000ff1:kaxfree:sa03d:1` | released |
+| 16 | Changdi | cd7002 | 长帝厨师机 | `urn:jd-spec:device:cooker:0000a00b:changdi:cd7002:1` | released |
+| 17 | jdshj | jdzncl01dy | 京东生活家智能窗帘电机 | `urn:jd-spec:device:curtain:00000010:jd:jdzncl01dy:1` | released |
+| 18 | AIRMATE | 20176 | 艾美特Ai智能风扇 | `urn:jd-spec:device:fan:0000000e:uascent:20176:1` | released |
+| 19 | Philips | fs-dc35d1r | 飞利浦AI风扇 | `urn:jd-spec:device:fan:0000000e:uascent:fs-dc35d1r:1` | released |
+| 20 | jdshj | jdzhp01qs | 京东生活家智慧屏4英寸 | `urn:jd-spec:device:gateway:0000012d:jd:jdzhp01qs:1` | released |
+| 21 | jdshj | jdzhp01qs | 京东生活家智慧屏4英寸 | `urn:jd-spec:device:gateway:0000012d:jd:jdzhp01qs:2` | released |
+| 22 | jdshj | jdzhp02qs | 京东生活家智慧屏12英寸 | `urn:jd-spec:device:gateway:0000012d:jd:jdzhp02qs:1` | released |
+| 23 | jdshj | jdzhp02qs | 京东生活家智慧屏12英寸 | `urn:jd-spec:device:gateway:0000012d:jd:jdzhp02qs:2` | released |
+| 24 | HUADI | cxw-200-j6058 | 吸油烟机 | `urn:jd-spec:device:hood:0000a01b:vatti:cxw-200-j6058:1` | released |
+| 25 | Hicon | hzbq-0255-jd | 球冰制冰机 | `urn:jd-spec:device:ice-maker:0000134a:hicon:hzbq-0255-jd:1` | released |
+| 26 | FSL | jz_fy | AI智能语音小夜灯 | `urn:jd-spec:device:light:00000012:fsl:jz_fy:1` | released |
+| 27 | FSL | jz_fy_jx | AI智能语音小夜灯 | `urn:jd-spec:device:light:00000012:fsl:jz_fy_jx:1` | released |
+| 28 | FSL | jz_fy_qk | AI智能语音小夜灯 | `urn:jd-spec:device:light:00000012:fsl:jz_fy_qk:1` | released |
+| 29 | kidsv | d1-max-150 | 童视界大路灯 | `urn:jd-spec:device:light:00000012:jd:d1-max-150:1` | released |
+| 30 | EYESPRO | jd-fl31 | 孩视宝AI读写立式路灯 | `urn:jd-spec:device:light:00000012:jd:jd-fl31:1` | released |
+| 31 | jdshj | jdznsd01sy | 京东生活家智能嵌入式射灯 | `urn:jd-spec:device:light:00000012:jd:jdznsd01sy:1` | released |
+| 32 | jdshj | jdznsd02sy | 京东生活家智能嵌入式深防眩射灯 | `urn:jd-spec:device:light:00000012:jd:jdznsd02sy:1` | released |
+| 33 | jdshj | jdznsd03sy | 京东生活家智能嵌入式深防眩射灯 | `urn:jd-spec:device:light:00000012:jd:jdznsd03sy:1` | released |
+| 34 | jdshj | jdznsd04sy | 京东生活家智能磁吸轨道射灯 | `urn:jd-spec:device:light:00000012:jd:jdznsd04sy:1` | released |
+| 35 | jdshj | jdzntd01sy | 京东生活家智能嵌入式筒灯 | `urn:jd-spec:device:light:00000012:jd:jdzntd01sy:1` | released |
+| 36 | jdshj | jdzntd02sy | 京东生活家智能明装筒灯 | `urn:jd-spec:device:light:00000012:jd:jdzntd02sy:1` | released |
+| 37 | jdshj | jdznxtd01sy | 京东生活家智能磁吸轨道线条灯 | `urn:jd-spec:device:light:00000012:jd:jdznxtd01sy:1` | released |
+| 38 | jdshj | jdznxtd02sy | 京东生活家智能磁吸轨道格栅灯 | `urn:jd-spec:device:light:00000012:jd:jdznxtd02sy:1` | released |
+| 39 | jdshj | jdznxtd03sy | 京东生活家智能磁吸轨道折叠格栅灯 | `urn:jd-spec:device:light:00000012:jd:jdznxtd03sy:1` | released |
+| 40 | hp | qil-led_ai | 惠普Ai 大路灯 | `urn:jd-spec:device:light:00000012:jd:qil-led_ai:1` | released |
+| 41 | J.Zao | jdo-20 | 京东京造AI小夜灯 | `urn:jd-spec:device:light:00000012:jdsjxx:jdo-20:1` | released |
+| 42 | Panasonic | hhlt0706 | 松下智能桌路灯 | `urn:jd-spec:device:light:00000012:pmfbj:hhlt0706:1` | released |
+| 43 | iRest | a3250 | 御摩师S730maxAI智能按摩椅 | `urn:jd-spec:device:massage-chair:0000a001:irest:a3250:1` | released |
+| 44 | MLS | l2 | joyinside智能轨道插座 | `urn:jd-spec:device:outlet:00000601:xihuan:l2:1` | released |
+| 45 | Changdi | tc42w2j | 长帝电烤箱 | `urn:jd-spec:device:oven:00000031:changdi:tc42w2j:1` | released |
+| 46 | Midea | hyr22xgr | 美的油汀HYR22XGR | `urn:jd-spec:device:radiator:0000df21:midea:hyr22xgr:1` | released |
+| 47 | SENSSUN | in4905whr | 香山AI语音智能营养秤 | `urn:jd-spec:device:scale:000040a1:zssjwsm:in4905whr:1` | released |
+| 48 | HUIDA | hzwb9100-p01gd | 惠达小京灵AI智能花洒1.0 | `urn:jd-spec:device:shower:0000a0ed:41192832:hzwb9100-p01gd:1` | released |
+| 49 | CANPRO | sh3xc-02n | 佳普乐星辰SE智联淋浴花洒 | `urn:jd-spec:device:shower:0000a0ed:canpro:sh3xc-02n:1` | released |
+| 50 | LUFFABENZ | luffabenz-xpro | 路福AI智能床XPro X JoyInside | `urn:jd-spec:device:smart-bed:0000a401:luffabenz:luffabenz-xpro:1` | released |
+| 51 | TFC | tk_care_pro_v1 | 添康E3智悦AI床 | `urn:jd-spec:device:smart-bed:0000a401:tecforcare:tk_care_pro_v1:1` | released |
+| 52 | HAERS | hdm_450_16_debug | 哈尔斯聆爱（LinkLove) AI智能水杯 | `urn:jd-spec:device:smart-cup:0000d201:haers:hdm_450_16_debug:1` | released |
+| 53 | J.Zao | jz-m10d | 电热毛巾架暖云Neo | `urn:jd-spec:device:smart-towel-rack:00000a41:jdsjxx:jz-m10d:1` | released |
+| 54 | J.Zao | jz-m18pro | 电热毛巾架暖云Max | `urn:jd-spec:device:smart-towel-rack:00000a41:jdsjxx:jz-m18pro:1` | released |
+| 55 | depelec | td55i | 德普TD55X AI | `urn:jd-spec:device:steam-oven:0000b301:depelec:td55i:1` | released |
+| 56 | depelec | td55ultrai | 德普TD55Ultra AI | `urn:jd-spec:device:steam-oven:0000b301:depelec:td55ultrai:1` | released |
+| 57 | Philips | awh1286 | Cyber 赛博 | `urn:jd-spec:device:storage-water-heater:00502a01:deerma:awh1286:1` | released |
+| 58 | Philips | awh1289 | Cyber 赛博系列储水式电热水器 | `urn:jd-spec:device:storage-water-heater:00502a01:deerma:awh1289:1` | released |
+| 59 | Hisense | es60-e7ai | 海信智能语音电热水器 | `urn:jd-spec:device:storage-water-heater:00502a01:hisense:es60-e7ai:1` | released |
+| 60 | Vanward | a6prox | 万和AI语音电热水器-小音符A6ProX | `urn:jd-spec:device:storage-water-heater:00502a01:vanward:a6prox:1` | released |
+| 61 | jdshj | jdzn1kg01lf | 京东生活家智能开关单开 | `urn:jd-spec:device:switch:0000000a:jd:jdzn1kg01lf:1` | released |
+| 62 | jdshj | jdzn1kg04lf | 京东生活家智能开关Pro单开 | `urn:jd-spec:device:switch:0000000a:jd:jdzn1kg04lf:1` | released |
+| 63 | jdshj | jdzn2kg02lf | 京东生活家智能开关双开 | `urn:jd-spec:device:switch:0000000a:jd:jdzn2kg02lf:1` | released |
+| 64 | jdshj | jdzn2kg05lf | 京东生活家智能开关Pro双开 | `urn:jd-spec:device:switch:0000000a:jd:jdzn2kg05lf:1` | released |
+| 65 | jdshj | jdzn3kg03lf | 京东生活家智能开关三开 | `urn:jd-spec:device:switch:0000000a:jd:jdzn3kg03lf:1` | released |
+| 66 | jdshj | jdzn3kg06lf | 京东生活家智能开关Pro三开 | `urn:jd-spec:device:switch:0000000a:jd:jdzn3kg06lf:1` | released |
+| 67 | MEILING | my-dan7009 | 美菱茶吧机（普通款） | `urn:jd-spec:device:teabar:0000a0eb:chiarune:my-dan7009:1` | released |
+| 68 | MEILING | my-dan7009b | 美菱茶吧机（制冷款） | `urn:jd-spec:device:teabar:0000a0eb:chiarune:my-dan7009b:1` | released |
+| 69 | HUIDA | hdz309lb-max | 惠达小京灵AI智能马桶1.0 | `urn:jd-spec:device:toilet:0000a02e:41192832:hdz309lb-max:1` | released |
+| 70 | ARROW | ad828a | 箭牌轻智能坐便器 | `urn:jd-spec:device:toilet:0000a02e:arrow:ad828a:1` | released |
+| 71 | HEGII | jce723a-jd | 恒洁智能坐便器 | `urn:jd-spec:device:toilet:0000a02e:hegii:jce723a-jd:1` | released |
+| 72 | YIJIAN | jd001ultra_ai | 亿健（YIJIAN）跑步机家庭用智能可折叠减震健身器械爬坡机JD001Ultra_AI款 | `urn:jd-spec:device:treadmill:00000fd1:yijian:jd001ultra_ai:1` | released |
+| 73 | J.Zao | jzxy1 | 滚筒洗衣机- | `urn:jd-spec:device:washing-machine:00000001:tcl:jzxy1:1` | released |
+| 74 | J.Zao | jzxy1s | 滚筒洗衣机- | `urn:jd-spec:device:washing-machine:00000001:tcl:jzxy1s:1` | released |
+| 75 | skyworth | xqgf170dhi | 创维AIoT智能洗衣机 | `urn:jd-spec:device:washing-machine:0000a002:skyworth:xqgf170dhi:1` | released |
+| 76 | SHJOULIN | jdznjsq01ol | 京东生活家x欧琳智能净水水槽 | `urn:jd-spec:device:water-purifier:00000020:jd:jdznjsq01ol:1` | released |

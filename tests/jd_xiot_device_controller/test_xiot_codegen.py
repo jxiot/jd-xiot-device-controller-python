@@ -145,8 +145,35 @@ class TestDevicesDoc(unittest.TestCase):
         doc = update_devices.render_devices_doc({v2: "released", v1: "preview"})
 
         self.assertIn("Currently supported device types (2)", doc)
-        self.assertIn(f"| 1 | `{v1}` | preview |", doc)
-        self.assertIn(f"| 2 | `{v2}` | released |", doc)
+        # 没有产品档案时用 URN 里的组织/型号兜底
+        self.assertIn(f"| 1 | demo | demo | - | `{v1}` | preview |", doc)
+        self.assertIn(f"| 2 | demo | demo | - | `{v2}` | released |", doc)
+
+    def test_render_prefers_product_meta(self) -> None:
+        v1 = "urn:jd-spec:device:light:00000012:jd:jdznsd04sy:1"
+        meta = update_devices.collect_product_meta(
+            [
+                {
+                    "brand": "jdshj",
+                    "model": "jdznsd04sy",
+                    "name": "京东生活家智能磁吸轨道射灯",
+                    "instances": [{"type": v1, "lifecycle": "released"}],
+                }
+            ]
+        )
+
+        doc = update_devices.render_devices_doc({v1: "released"}, meta)
+
+        self.assertIn("| Brand | Model | Product |", doc)
+        self.assertIn(
+            f"| 1 | jdshj | jdznsd04sy | 京东生活家智能磁吸轨道射灯 | `{v1}` | released |",
+            doc,
+        )
+
+    def test_render_escapes_pipes_and_blank_cells(self) -> None:
+        legacy = "urn:miot-spec-v2:device:demo:0000A001:1"
+        doc = update_devices.render_devices_doc({legacy: "released"})
+        self.assertIn(f"| 1 | - | - | - | `{legacy}` | released |", doc)
 
     def test_write_is_idempotent(self) -> None:
         devices = {"urn:jd-spec:device:demo:00000001:demo:demo:1": "released"}
