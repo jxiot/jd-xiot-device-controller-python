@@ -1,0 +1,938 @@
+<title>JD xIoT Device Registry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F4F6F8;
+    --surface: #FFFFFF;
+    --surface-2: #EDF1F5;
+    --ink: #12161C;
+    --ink-2: #5A6472;
+    --ink-3: #8B95A3;
+    --line: #DBE1E8;
+    --line-strong: #C3CCD6;
+    --accent: #C8102E;
+    --accent-soft: #FBEAEC;
+    --good: #1F7A4D;
+    --good-soft: #E7F4EC;
+    --shadow: 0 1px 2px rgba(18, 22, 28, .04), 0 14px 34px rgba(18, 22, 28, .06);
+    --sans: "IBM Plex Sans", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #0D1015;
+      --surface: #151A21;
+      --surface-2: #1B222B;
+      --ink: #E9EDF3;
+      --ink-2: #A2ACBA;
+      --ink-3: #6F7A89;
+      --line: #252D38;
+      --line-strong: #33404F;
+      --accent: #FF6B75;
+      --accent-soft: rgba(255, 107, 117, .13);
+      --good: #57D19B;
+      --good-soft: rgba(87, 209, 155, .13);
+      --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 18px 40px rgba(0, 0, 0, .28);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0D1015;
+    --surface: #151A21;
+    --surface-2: #1B222B;
+    --ink: #E9EDF3;
+    --ink-2: #A2ACBA;
+    --ink-3: #6F7A89;
+    --line: #252D38;
+    --line-strong: #33404F;
+    --accent: #FF6B75;
+    --accent-soft: rgba(255, 107, 117, .13);
+    --good: #57D19B;
+    --good-soft: rgba(87, 209, 155, .13);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 18px 40px rgba(0, 0, 0, .28);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .wrap {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding-left: clamp(16px, 3vw, 32px);
+    padding-right: clamp(16px, 3vw, 32px);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* ---------- masthead ---------- */
+  .masthead {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(44px, 7vw, 76px) 0 clamp(22px, 3.5vw, 32px);
+  }
+
+  .masthead::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, var(--line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    opacity: .6;
+    -webkit-mask-image: radial-gradient(ellipse 70% 95% at 8% 0%, #000 10%, transparent 68%);
+    mask-image: radial-gradient(ellipse 70% 95% at 8% 0%, #000 10%, transparent 68%);
+    pointer-events: none;
+  }
+
+  .masthead > * { position: relative; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .17em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
+    border-radius: 1px;
+  }
+
+  h1 {
+    margin: 12px 0 0;
+    font-size: clamp(2.1rem, 4.4vw, 3.15rem);
+    font-weight: 600;
+    letter-spacing: -.028em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  .lede {
+    margin: 14px 0 0;
+    max-width: 62ch;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 18px clamp(24px, 4vw, 44px);
+    margin-top: clamp(26px, 4vw, 38px);
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  .stat-value {
+    display: block;
+    font-family: var(--mono);
+    font-size: 22px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.02em;
+    line-height: 1.1;
+  }
+
+  .stat-label {
+    display: block;
+    margin-top: 3px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .stat--lifecycle {
+    margin-left: auto;
+    padding-bottom: 2px;
+  }
+
+  .stat--lifecycle .stat-value {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .life-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--good);
+    box-shadow: 0 0 0 4px var(--good-soft);
+  }
+
+  /* ---------- toolbar ---------- */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--bg);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .toolbar .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .search {
+    position: relative;
+    flex: 1 1 300px;
+    max-width: 460px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    transform: translateY(-50%);
+    color: var(--ink-3);
+    pointer-events: none;
+  }
+
+  .search input {
+    width: 100%;
+    height: 38px;
+    padding: 0 42px 0 36px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14px;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+
+  .search input::placeholder { color: var(--ink-3); }
+
+  .search input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .search kbd {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 1px 6px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--surface-2);
+    color: var(--ink-3);
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .select-wrap {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .select-wrap::after {
+    content: "";
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid var(--ink-3);
+    border-bottom: 1.5px solid var(--ink-3);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+
+  .select-wrap select {
+    height: 38px;
+    min-width: 150px;
+    padding: 0 32px 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: var(--sans);
+    font-size: 13.5px;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+  }
+
+  .select-wrap select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .reset {
+    height: 38px;
+    padding: 0 13px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color .15s ease, border-color .15s ease;
+  }
+
+  .reset:hover { color: var(--accent); border-color: var(--accent); }
+
+  .count {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .count strong { color: var(--ink); font-weight: 500; }
+
+  /* ---------- table ---------- */
+  main { padding-top: 22px; }
+
+  .table-wrap {
+    max-height: calc(100vh - 190px);
+    overflow: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+  }
+
+  col.c-num { width: 46px; }
+  col.c-product { width: 22%; }
+  col.c-brand { width: 9%; }
+  col.c-model { width: 15%; }
+  col.c-type { width: 150px; }
+  col.c-life { width: 104px; }
+
+  th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--line-strong);
+    background: var(--surface);
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+    font-size: 13.5px;
+  }
+
+  tbody tr { transition: background-color .12s ease; }
+  tbody tr:hover { background: var(--surface-2); }
+  tbody tr:last-child td { border-bottom: none; }
+
+  .num {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .product-name {
+    font-weight: 500;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .brand { color: var(--ink); }
+  .model { font-family: var(--mono); font-size: 12px; color: var(--ink-2); overflow-wrap: anywhere; }
+
+  .type-chip {
+    display: inline-block;
+    padding: 2px 7px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--surface-2);
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: .05em;
+    color: var(--ink-2);
+    white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+  }
+
+  .urn-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .urn {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    overflow-wrap: anywhere;
+  }
+
+  .copy {
+    flex: none;
+    padding: 3px 8px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color .15s ease, border-color .15s ease;
+  }
+
+  .copy:hover { color: var(--accent); border-color: var(--accent); }
+  .copy.is-done { color: var(--good); border-color: var(--good); }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--good-soft);
+    color: var(--good);
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .pill::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .empty {
+    padding: 64px 24px;
+    text-align: center;
+    color: var(--ink-2);
+  }
+
+  .empty p { margin: 0 0 14px; font-size: 14px; }
+
+  .empty button {
+    height: 34px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  /* ---------- footer ---------- */
+  footer {
+    margin: 30px 0 52px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    font-size: 12.5px;
+    color: var(--ink-3);
+  }
+
+  footer code { font-family: var(--mono); font-size: 12px; color: var(--ink-2); }
+
+  footer a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+  footer a:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ---------- toast ---------- */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    z-index: 50;
+    padding: 9px 16px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 12.5px;
+    transform: translate(-50%, 10px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .18s ease, transform .18s ease;
+  }
+
+  .toast.is-shown { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 820px) {
+    .stat--lifecycle { margin-left: 0; }
+
+    .toolbar .wrap { gap: 8px; }
+    .search { flex: 1 1 100%; max-width: none; }
+    .select-wrap { flex: 1 1 0; }
+    .select-wrap select { width: 100%; min-width: 0; }
+    .count { margin-left: 0; flex: 1 1 100%; }
+
+    main { padding-top: 16px; }
+
+    .table-wrap {
+      max-height: none;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      overflow: visible;
+    }
+
+    table { display: block; table-layout: auto; }
+    thead { display: none; }
+    tbody { display: block; }
+
+    tbody tr {
+      display: block;
+      margin-bottom: 10px;
+      padding: 13px 15px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+
+    tbody tr:hover { background: var(--surface); }
+
+    td {
+      display: grid;
+      grid-template-columns: 84px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 4px 0;
+      border: 0;
+      font-size: 13px;
+    }
+
+    td::before {
+      content: attr(data-label);
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+
+    td[data-col="num"] { display: none; }
+
+    td.product-cell { display: block; padding-bottom: 8px; }
+    td.product-cell::before { display: none; }
+    td.product-cell .product-name { font-size: 15px; font-weight: 600; }
+
+    td.urn-td { grid-template-columns: 1fr; gap: 6px; padding-top: 8px; }
+
+    td.type-td .type-chip,
+    td.life-td .pill { justify-self: start; }
+
+    td.life-td { grid-template-columns: 84px 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow">JD xIoT · Device registry</p>
+    <h1>Supported devices</h1>
+    <p class="lede">
+      Every device type the Python controller can bind to, in one searchable index.
+      Filter by brand or category, then copy the URN straight into your code.
+    </p>
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-value">76</span>
+        <span class="stat-label">Device types</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">37</span>
+        <span class="stat-label">Brands</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">30</span>
+        <span class="stat-label">Categories</span>
+      </div>
+      <div class="stat stat--lifecycle">
+        <span class="stat-value"><span class="life-dot" aria-hidden="true"></span>released</span>
+        <span class="stat-label">Lifecycle</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <div class="search">
+      <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <circle cx="9" cy="9" r="5.5"></circle>
+        <path d="M13.2 13.2 17 17"></path>
+      </svg>
+      <input id="search" type="search" placeholder="Search name, brand, model or URN" aria-label="Search devices" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+    </div>
+    <span class="select-wrap">
+      <select id="brand-filter" aria-label="Filter by brand">
+        <option value="">All brands</option>
+      </select>
+    </span>
+    <span class="select-wrap">
+      <select id="type-filter" aria-label="Filter by category">
+        <option value="">All categories</option>
+      </select>
+    </span>
+    <button id="reset" class="reset" type="button" hidden>Reset</button>
+    <span id="count" class="count" aria-live="polite"></span>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="table-wrap" id="table-wrap">
+    <table>
+      <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Supported JD xIoT device types</caption>
+      <colgroup>
+        <col class="c-num">
+        <col class="c-product">
+        <col class="c-brand">
+        <col class="c-model">
+        <col class="c-type">
+        <col>
+        <col class="c-life">
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">Product</th>
+          <th scope="col">Brand</th>
+          <th scope="col">Model</th>
+          <th scope="col">Category</th>
+          <th scope="col">Device type</th>
+          <th scope="col">Lifecycle</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div class="empty" id="empty" hidden>
+    <p id="empty-text">No devices match your filters.</p>
+    <button type="button" id="empty-reset">Clear filters</button>
+  </div>
+</main>
+
+<footer class="wrap">
+  <span>Generated by <code>./update</code> from <code>DEVICES.md</code> · 76 entries</span>
+  <a href="https://github.com/jxiot/jd-xiot-device-controller-python" target="_blank" rel="noreferrer">jd-xiot-device-controller-python</a>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">URN copied to clipboard</div>
+
+<script>
+  const DEVICES = [
+    {"n":1,"brand":"Frestech","model":"kfr-35gw-j22bpd22-1","product":"新飞 大1.5匹 AI语音款空调","category":"air-conditioner","urn":"urn:jd-spec:device:air-conditioner:00000005:frestec:kfr-35gw-j22bpd22-1:1"},
+    {"n":2,"brand":"Frestech","model":"kfr-51lw-j11bpd11-1","product":"新飞空调 2匹柜机 AI语音款","category":"air-conditioner","urn":"urn:jd-spec:device:air-conditioner:00000005:frestec:kfr-51lw-j11bpd11-1:1"},
+    {"n":3,"brand":"Frestech","model":"kfr-72lw_j11bpd11-1","product":"新飞空调 大3匹柜机 AI语音款","category":"air-conditioner","urn":"urn:jd-spec:device:air-conditioner:00000005:frestec:kfr-72lw_j11bpd11-1:1"},
+    {"n":4,"brand":"Konka","model":"e5f1b76","product":"康佳YB1系列挂机空调","category":"air-conditioner","urn":"urn:jd-spec:device:air-conditioner:00000005:jd:e5f1b76:1"},
+    {"n":5,"brand":"Wanbao","model":"kfr-50gw","product":"2匹冰速侠AI语音空调","category":"air-conditioner","urn":"urn:jd-spec:device:air-conditioner:00000005:mbo:kfr-50gw:1"},
+    {"n":6,"brand":"Wanbao","model":"mbo001","product":"万宝冰速侠系列柜机","category":"air-conditioner","urn":"urn:jd-spec:device:air-conditioner:00000005:mbo:mbo001:1"},
+    {"n":7,"brand":"tcl","model":"f1-pro","product":"空调-挂机","category":"air-conditioner","urn":"urn:jd-spec:device:air-conditioner:00000005:tcl:f1-pro:1"},
+    {"n":8,"brand":"telamon","model":"kj900f-x99","product":"泰拉蒙空气净化器X99","category":"air-purifier","urn":"urn:jd-spec:device:air-purifier:0000a00c:meitai:kj900f-x99:1"},
+    {"n":9,"brand":"ZHINVA","model":"space-y-d60-n1","product":"新华牌SPace-Y-D60-N1型医用等离子体空气净化消毒器","category":"air-sterilizer","urn":"urn:jd-spec:device:air-sterilizer:0000dd01:shinva:space-y-d60-n1:1"},
+    {"n":10,"brand":"jdshj","model":"zc2336033-02","product":"生活家智能浴霸","category":"bath-heater","urn":"urn:jd-spec:device:bath-heater:0000a028:fszckj008:zc2336033-02:1"},
+    {"n":11,"brand":"Midea","model":"ro","product":"美的浴霸 X1 Air","category":"bath-heater","urn":"urn:jd-spec:device:bath-heater:0000a028:l001038640:ro:1"},
+    {"n":12,"brand":"J.Zao","model":"jz-ai1","product":"京东京造AI浴霸JZ-AI1","category":"bath-heater","urn":"urn:jd-spec:device:bath-heater:0000a028:zc688:jz-ai1:1"},
+    {"n":13,"brand":"J.Zao","model":"jz-m1","product":"京造JZ-M1","category":"bath-heater","urn":"urn:jd-spec:device:bath-heater:0000a028:zc688:jz-m1:1"},
+    {"n":14,"brand":"HUIDA","model":"6888","product":"惠达AI浴室柜","category":"bathroom-cabinet","urn":"urn:jd-spec:device:bathroom-cabinet:0000a0f1:jingheng:6888:1"},
+    {"n":15,"brand":"KAxFREE","model":"sa03d","product":"智能全自动咖啡机","category":"coffee-machine","urn":"urn:jd-spec:device:coffee-machine:00000ff1:kaxfree:sa03d:1"},
+    {"n":16,"brand":"Changdi","model":"cd7002","product":"长帝厨师机","category":"cooker","urn":"urn:jd-spec:device:cooker:0000a00b:changdi:cd7002:1"},
+    {"n":17,"brand":"jdshj","model":"jdzncl01dy","product":"京东生活家智能窗帘电机","category":"curtain","urn":"urn:jd-spec:device:curtain:00000010:jd:jdzncl01dy:1"},
+    {"n":18,"brand":"AIRMATE","model":"20176","product":"艾美特Ai智能风扇","category":"fan","urn":"urn:jd-spec:device:fan:0000000e:uascent:20176:1"},
+    {"n":19,"brand":"Philips","model":"fs-dc35d1r","product":"飞利浦AI风扇","category":"fan","urn":"urn:jd-spec:device:fan:0000000e:uascent:fs-dc35d1r:1"},
+    {"n":20,"brand":"jdshj","model":"jdzhp01qs","product":"京东生活家智慧屏4英寸","category":"gateway","urn":"urn:jd-spec:device:gateway:0000012d:jd:jdzhp01qs:1"},
+    {"n":21,"brand":"jdshj","model":"jdzhp01qs","product":"京东生活家智慧屏4英寸","category":"gateway","urn":"urn:jd-spec:device:gateway:0000012d:jd:jdzhp01qs:2"},
+    {"n":22,"brand":"jdshj","model":"jdzhp02qs","product":"京东生活家智慧屏12英寸","category":"gateway","urn":"urn:jd-spec:device:gateway:0000012d:jd:jdzhp02qs:1"},
+    {"n":23,"brand":"jdshj","model":"jdzhp02qs","product":"京东生活家智慧屏12英寸","category":"gateway","urn":"urn:jd-spec:device:gateway:0000012d:jd:jdzhp02qs:2"},
+    {"n":24,"brand":"HUADI","model":"cxw-200-j6058","product":"吸油烟机","category":"hood","urn":"urn:jd-spec:device:hood:0000a01b:vatti:cxw-200-j6058:1"},
+    {"n":25,"brand":"Hicon","model":"hzbq-0255-jd","product":"球冰制冰机","category":"ice-maker","urn":"urn:jd-spec:device:ice-maker:0000134a:hicon:hzbq-0255-jd:1"},
+    {"n":26,"brand":"FSL","model":"jz_fy","product":"AI智能语音小夜灯","category":"light","urn":"urn:jd-spec:device:light:00000012:fsl:jz_fy:1"},
+    {"n":27,"brand":"FSL","model":"jz_fy_jx","product":"AI智能语音小夜灯","category":"light","urn":"urn:jd-spec:device:light:00000012:fsl:jz_fy_jx:1"},
+    {"n":28,"brand":"FSL","model":"jz_fy_qk","product":"AI智能语音小夜灯","category":"light","urn":"urn:jd-spec:device:light:00000012:fsl:jz_fy_qk:1"},
+    {"n":29,"brand":"kidsv","model":"d1-max-150","product":"童视界大路灯","category":"light","urn":"urn:jd-spec:device:light:00000012:jd:d1-max-150:1"},
+    {"n":30,"brand":"EYESPRO","model":"jd-fl31","product":"孩视宝AI读写立式路灯","category":"light","urn":"urn:jd-spec:device:light:00000012:jd:jd-fl31:1"},
+    {"n":31,"brand":"jdshj","model":"jdznsd01sy","product":"京东生活家智能嵌入式射灯","category":"light","urn":"urn:jd-spec:device:light:00000012:jd:jdznsd01sy:1"},
+    {"n":32,"brand":"jdshj","model":"jdznsd02sy","product":"京东生活家智能嵌入式深防眩射灯","category":"light","urn":"urn:jd-spec:device:light:00000012:jd:jdznsd02sy:1"},
+    {"n":33,"brand":"jdshj","model":"jdznsd03sy","product":"京东生活家智能嵌入式深防眩射灯","category":"light","urn":"urn:jd-spec:device:light:00000012:jd:jdznsd03sy:1"},
+    {"n":34,"brand":"jdshj","model":"jdznsd04sy","product":"京东生活家智能磁吸轨道射灯","category":"light","urn":"urn:jd-spec:device:light:00000012:jd:jdznsd04sy:1"},
+    {"n":35,"brand":"jdshj","model":"jdzntd01sy","product":"京东生活家智能嵌入式筒灯","category":"light","urn":"urn:jd-spec:device:light:00000012:jd:jdzntd01sy:1"},
+    {"n":36,"brand":"jdshj","model":"jdzntd02sy","product":"京东生活家智能明装筒灯","category":"light","urn":"urn:jd-spec:device:light:00000012:jd:jdzntd02sy:1"},
+    {"n":37,"brand":"jdshj","model":"jdznxtd01sy","product":"京东生活家智能磁吸轨道线条灯","category":"light","urn":"urn:jd-spec:device:light:00000012:jd:jdznxtd01sy:1"},
+    {"n":38,"brand":"jdshj","model":"jdznxtd02sy","product":"京东生活家智能磁吸轨道格栅灯","category":"light","urn":"urn:jd-spec:device:light:00000012:jd:jdznxtd02sy:1"},
+    {"n":39,"brand":"jdshj","model":"jdznxtd03sy","product":"京东生活家智能磁吸轨道折叠格栅灯","category":"light","urn":"urn:jd-spec:device:light:00000012:jd:jdznxtd03sy:1"},
+    {"n":40,"brand":"hp","model":"qil-led_ai","product":"惠普Ai 大路灯","category":"light","urn":"urn:jd-spec:device:light:00000012:jd:qil-led_ai:1"},
+    {"n":41,"brand":"J.Zao","model":"jdo-20","product":"京东京造AI小夜灯","category":"light","urn":"urn:jd-spec:device:light:00000012:jdsjxx:jdo-20:1"},
+    {"n":42,"brand":"Panasonic","model":"hhlt0706","product":"松下智能桌路灯","category":"light","urn":"urn:jd-spec:device:light:00000012:pmfbj:hhlt0706:1"},
+    {"n":43,"brand":"iRest","model":"a3250","product":"御摩师S730maxAI智能按摩椅","category":"massage-chair","urn":"urn:jd-spec:device:massage-chair:0000a001:irest:a3250:1"},
+    {"n":44,"brand":"MLS","model":"l2","product":"joyinside智能轨道插座","category":"outlet","urn":"urn:jd-spec:device:outlet:00000601:xihuan:l2:1"},
+    {"n":45,"brand":"Changdi","model":"tc42w2j","product":"长帝电烤箱","category":"oven","urn":"urn:jd-spec:device:oven:00000031:changdi:tc42w2j:1"},
+    {"n":46,"brand":"Midea","model":"hyr22xgr","product":"美的油汀HYR22XGR","category":"radiator","urn":"urn:jd-spec:device:radiator:0000df21:midea:hyr22xgr:1"},
+    {"n":47,"brand":"SENSSUN","model":"in4905whr","product":"香山AI语音智能营养秤","category":"scale","urn":"urn:jd-spec:device:scale:000040a1:zssjwsm:in4905whr:1"},
+    {"n":48,"brand":"HUIDA","model":"hzwb9100-p01gd","product":"惠达小京灵AI智能花洒1.0","category":"shower","urn":"urn:jd-spec:device:shower:0000a0ed:41192832:hzwb9100-p01gd:1"},
+    {"n":49,"brand":"CANPRO","model":"sh3xc-02n","product":"佳普乐星辰SE智联淋浴花洒","category":"shower","urn":"urn:jd-spec:device:shower:0000a0ed:canpro:sh3xc-02n:1"},
+    {"n":50,"brand":"LUFFABENZ","model":"luffabenz-xpro","product":"路福AI智能床XPro X JoyInside","category":"smart-bed","urn":"urn:jd-spec:device:smart-bed:0000a401:luffabenz:luffabenz-xpro:1"},
+    {"n":51,"brand":"TFC","model":"tk_care_pro_v1","product":"添康E3智悦AI床","category":"smart-bed","urn":"urn:jd-spec:device:smart-bed:0000a401:tecforcare:tk_care_pro_v1:1"},
+    {"n":52,"brand":"HAERS","model":"hdm_450_16_debug","product":"哈尔斯聆爱（LinkLove) AI智能水杯","category":"smart-cup","urn":"urn:jd-spec:device:smart-cup:0000d201:haers:hdm_450_16_debug:1"},
+    {"n":53,"brand":"J.Zao","model":"jz-m10d","product":"电热毛巾架暖云Neo","category":"smart-towel-rack","urn":"urn:jd-spec:device:smart-towel-rack:00000a41:jdsjxx:jz-m10d:1"},
+    {"n":54,"brand":"J.Zao","model":"jz-m18pro","product":"电热毛巾架暖云Max","category":"smart-towel-rack","urn":"urn:jd-spec:device:smart-towel-rack:00000a41:jdsjxx:jz-m18pro:1"},
+    {"n":55,"brand":"depelec","model":"td55i","product":"德普TD55X AI","category":"steam-oven","urn":"urn:jd-spec:device:steam-oven:0000b301:depelec:td55i:1"},
+    {"n":56,"brand":"depelec","model":"td55ultrai","product":"德普TD55Ultra AI","category":"steam-oven","urn":"urn:jd-spec:device:steam-oven:0000b301:depelec:td55ultrai:1"},
+    {"n":57,"brand":"Philips","model":"awh1286","product":"Cyber 赛博","category":"storage-water-heater","urn":"urn:jd-spec:device:storage-water-heater:00502a01:deerma:awh1286:1"},
+    {"n":58,"brand":"Philips","model":"awh1289","product":"Cyber 赛博系列储水式电热水器","category":"storage-water-heater","urn":"urn:jd-spec:device:storage-water-heater:00502a01:deerma:awh1289:1"},
+    {"n":59,"brand":"Hisense","model":"es60-e7ai","product":"海信智能语音电热水器","category":"storage-water-heater","urn":"urn:jd-spec:device:storage-water-heater:00502a01:hisense:es60-e7ai:1"},
+    {"n":60,"brand":"Vanward","model":"a6prox","product":"万和AI语音电热水器-小音符A6ProX","category":"storage-water-heater","urn":"urn:jd-spec:device:storage-water-heater:00502a01:vanward:a6prox:1"},
+    {"n":61,"brand":"jdshj","model":"jdzn1kg01lf","product":"京东生活家智能开关单开","category":"switch","urn":"urn:jd-spec:device:switch:0000000a:jd:jdzn1kg01lf:1"},
+    {"n":62,"brand":"jdshj","model":"jdzn1kg04lf","product":"京东生活家智能开关Pro单开","category":"switch","urn":"urn:jd-spec:device:switch:0000000a:jd:jdzn1kg04lf:1"},
+    {"n":63,"brand":"jdshj","model":"jdzn2kg02lf","product":"京东生活家智能开关双开","category":"switch","urn":"urn:jd-spec:device:switch:0000000a:jd:jdzn2kg02lf:1"},
+    {"n":64,"brand":"jdshj","model":"jdzn2kg05lf","product":"京东生活家智能开关Pro双开","category":"switch","urn":"urn:jd-spec:device:switch:0000000a:jd:jdzn2kg05lf:1"},
+    {"n":65,"brand":"jdshj","model":"jdzn3kg03lf","product":"京东生活家智能开关三开","category":"switch","urn":"urn:jd-spec:device:switch:0000000a:jd:jdzn3kg03lf:1"},
+    {"n":66,"brand":"jdshj","model":"jdzn3kg06lf","product":"京东生活家智能开关Pro三开","category":"switch","urn":"urn:jd-spec:device:switch:0000000a:jd:jdzn3kg06lf:1"},
+    {"n":67,"brand":"MEILING","model":"my-dan7009","product":"美菱茶吧机（普通款）","category":"teabar","urn":"urn:jd-spec:device:teabar:0000a0eb:chiarune:my-dan7009:1"},
+    {"n":68,"brand":"MEILING","model":"my-dan7009b","product":"美菱茶吧机（制冷款）","category":"teabar","urn":"urn:jd-spec:device:teabar:0000a0eb:chiarune:my-dan7009b:1"},
+    {"n":69,"brand":"HUIDA","model":"hdz309lb-max","product":"惠达小京灵AI智能马桶1.0","category":"toilet","urn":"urn:jd-spec:device:toilet:0000a02e:41192832:hdz309lb-max:1"},
+    {"n":70,"brand":"ARROW","model":"ad828a","product":"箭牌轻智能坐便器","category":"toilet","urn":"urn:jd-spec:device:toilet:0000a02e:arrow:ad828a:1"},
+    {"n":71,"brand":"HEGII","model":"jce723a-jd","product":"恒洁智能坐便器","category":"toilet","urn":"urn:jd-spec:device:toilet:0000a02e:hegii:jce723a-jd:1"},
+    {"n":72,"brand":"YIJIAN","model":"jd001ultra_ai","product":"亿健（YIJIAN）跑步机家庭用智能可折叠减震健身器械爬坡机JD001Ultra_AI款","category":"treadmill","urn":"urn:jd-spec:device:treadmill:00000fd1:yijian:jd001ultra_ai:1"},
+    {"n":73,"brand":"J.Zao","model":"jzxy1","product":"滚筒洗衣机-","category":"washing-machine","urn":"urn:jd-spec:device:washing-machine:00000001:tcl:jzxy1:1"},
+    {"n":74,"brand":"J.Zao","model":"jzxy1s","product":"滚筒洗衣机-","category":"washing-machine","urn":"urn:jd-spec:device:washing-machine:00000001:tcl:jzxy1s:1"},
+    {"n":75,"brand":"skyworth","model":"xqgf170dhi","product":"创维AIoT智能洗衣机","category":"washing-machine","urn":"urn:jd-spec:device:washing-machine:0000a002:skyworth:xqgf170dhi:1"},
+    {"n":76,"brand":"SHJOULIN","model":"jdznjsq01ol","product":"京东生活家x欧琳智能净水水槽","category":"water-purifier","urn":"urn:jd-spec:device:water-purifier:00000020:jd:jdznjsq01ol:1"}
+  ];
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[c]);
+
+  const rowsEl = document.getElementById("rows");
+  const searchEl = document.getElementById("search");
+  const brandEl = document.getElementById("brand-filter");
+  const typeEl = document.getElementById("type-filter");
+  const countEl = document.getElementById("count");
+  const resetEl = document.getElementById("reset");
+  const emptyEl = document.getElementById("empty");
+  const tableWrap = document.getElementById("table-wrap");
+  const toast = document.getElementById("toast");
+  const total = DEVICES.length;
+
+  const entries = DEVICES.map((d) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML =
+      '<td class="num" data-col="num" data-label="#">' + esc(d.n) + "</td>" +
+      '<td class="product-cell" data-label="Product"><span class="product-name">' + esc(d.product) + "</span></td>" +
+      '<td class="brand" data-label="Brand">' + esc(d.brand) + "</td>" +
+      '<td class="model" data-label="Model">' + esc(d.model) + "</td>" +
+      '<td class="type-td" data-label="Category"><span class="type-chip">' + esc(d.category) + "</span></td>" +
+      '<td class="urn-td" data-label="Device type"><div class="urn-cell">' +
+        '<span class="urn" title="' + esc(d.urn) + '">' + esc(d.urn) + "</span>" +
+        '<button type="button" class="copy" data-copy="' + esc(d.urn) + '" aria-label="Copy URN for ' + esc(d.product) + '">Copy</button>' +
+      "</div></td>" +
+      '<td class="life-td" data-label="Lifecycle"><span class="pill">released</span></td>';
+    return { el: tr, d };
+  });
+  rowsEl.append(...entries.map((entry) => entry.el));
+
+  [...new Set(DEVICES.map((d) => d.brand))]
+    .sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" }))
+    .forEach((brand) => brandEl.append(new Option(brand, brand)));
+
+  [...new Set(DEVICES.map((d) => d.category))]
+    .sort((a, b) => a.localeCompare(b))
+    .forEach((type) => typeEl.append(new Option(type, type)));
+
+  function applyFilters() {
+    const q = searchEl.value.trim().toLowerCase();
+    const brand = brandEl.value;
+    const type = typeEl.value;
+    let shown = 0;
+
+    for (const { el, d } of entries) {
+      const matches =
+        (!brand || d.brand === brand) &&
+        (!type || d.category === type) &&
+        (!q || (d.product + " " + d.brand + " " + d.model + " " + d.urn + " " + d.category).toLowerCase().includes(q));
+      el.hidden = !matches;
+      if (matches) shown += 1;
+    }
+
+    countEl.innerHTML = "<strong>" + shown + "</strong> of " + total + " devices";
+    const active = Boolean(q || brand || type);
+    resetEl.hidden = !active;
+    tableWrap.hidden = shown === 0;
+    emptyEl.hidden = shown !== 0;
+    if (shown === 0) {
+      document.getElementById("empty-text").textContent =
+        q ? 'No devices match "' + searchEl.value.trim() + '".' : "No devices match these filters.";
+    }
+  }
+
+  function resetFilters() {
+    searchEl.value = "";
+    brandEl.value = "";
+    typeEl.value = "";
+    applyFilters();
+    searchEl.focus();
+  }
+
+  let toastTimer;
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("is-shown");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("is-shown"), 1600);
+  }
+
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (err) {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      area.remove();
+      return ok;
+    }
+  }
+
+  rowsEl.addEventListener("click", async (event) => {
+    const button = event.target.closest(".copy");
+    if (!button) return;
+    const ok = await copyText(button.dataset.copy);
+    if (!ok) {
+      showToast("Copy failed — select the URN manually");
+      return;
+    }
+    const label = button.textContent;
+    button.textContent = "Copied";
+    button.classList.add("is-done");
+    showToast("URN copied to clipboard");
+    setTimeout(() => {
+      button.textContent = label;
+      button.classList.remove("is-done");
+    }, 1400);
+  });
+
+  searchEl.addEventListener("input", applyFilters);
+  brandEl.addEventListener("change", applyFilters);
+  typeEl.addEventListener("change", applyFilters);
+  resetEl.addEventListener("click", resetFilters);
+  document.getElementById("empty-reset").addEventListener("click", resetFilters);
+
+  document.addEventListener("keydown", (event) => {
+    const target = event.target;
+    const typing = target instanceof HTMLElement &&
+      (target.tagName === "INPUT" || target.tagName === "SELECT" || target.tagName === "TEXTAREA");
+
+    if (event.key === "/" && !typing) {
+      event.preventDefault();
+      searchEl.focus();
+      return;
+    }
+    if (event.key === "Escape") {
+      if (searchEl.value || brandEl.value || typeEl.value) {
+        event.preventDefault();
+        resetFilters();
+      }
+    }
+  });
+
+  applyFilters();
+</script>
